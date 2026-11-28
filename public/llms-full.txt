@@ -5,7 +5,7 @@
 
 # A Major
 
-A Major is a software company for the agent era, based in Singapore. Our flagship product is Ryu.
+A Major is a software company for the agent era, based in Singapore. We build Ryu and Backstage.
 
 **Website:** https://amajor.ai
 **Email:** contact@amajor.ai
@@ -31,18 +31,37 @@ Ryu is a managed platform for AI agents, built on open-source infrastructure. St
 
 ---
 
+## Backstage
+
+> The open-source YouTube thumbnail studio.
+
+Backstage is a free, open-source desktop app for making YouTube thumbnails. Edit with layers, extract frames from video, remove backgrounds with local AI, and generate or remix images with Gemini.
+
+- Layer-based editor with drag, resize, rotate, undo/redo, and auto-save
+- Video frame extraction
+- Background removal
+- AI image generation with Gemini (bring your own API key)
+- Carousel generator for multi-page thumbnail layouts
+- Gallery with search, sort, bulk operations, and 30-day trash
+- Export to PNG, JPEG, WebP, APNG, and GIF
+
+- **Status:** Available Now
+- **Platforms:** Windows, macOS, Linux
+- **Product page:** https://amajor.ai/products/backstage
+- **Homepage:** https://backstage.amajor.ai
+- **Source:** https://github.com/amajorai/backstage
+
+---
+
 ## Products
 
 > Most AI agents didn't deliver. We build the ones that do.
 
-Industry research puts real enterprise value from AI agents under 10%. A Major builds the platform that makes delivering real value repeatable — starting with Ryu.
+Industry research puts real enterprise value from AI agents under 10%. A Major builds the platform that makes delivering real value repeatable, starting with Ryu.
 
-### Backstage
-
-The open-source YouTube thumbnail studio. A free, cross-platform desktop app for designing YouTube thumbnails, with layer-based editing, AI background removal, video frame extraction, and AI image generation running locally.
-
-- **Product page:** https://amajor.ai/products/backstage
-- **Source:** https://github.com/amajorai/backstage
+- **Ryu:** https://amajor.ai/products/ryu
+- **Backstage:** https://amajor.ai/products/backstage
+- **All products:** https://amajor.ai/products
 
 ---
 

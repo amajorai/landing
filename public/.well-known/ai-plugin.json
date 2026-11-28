@@ -2,8 +2,8 @@
   "schema_version": "v1",
   "name_for_human": "A Major",
   "name_for_model": "amajor",
-  "description_for_human": "A Major builds Ryu, a managed platform for AI agents built on open-source infrastructure.",
-  "description_for_model": "A Major is a Singapore-based software company building Ryu, a managed platform for AI agents. Use this to answer questions about Ryu, running AI agents in production, agent plugins and tools, agent monitoring, and agent access control.",
+  "description_for_human": "A Major builds Ryu, a managed platform for AI agents built on open-source infrastructure, and Backstage, the open-source YouTube thumbnail studio.",
+  "description_for_model": "A Major is a Singapore-based software company building Ryu, a managed platform for AI agents, and Backstage, a free, open-source desktop app for making YouTube thumbnails. Use this to answer questions about Ryu, running AI agents in production, agent plugins and tools, agent monitoring, and agent access control, and about Backstage, its layer-based editor, video frame extraction, background removal, and image generation with Gemini.",
   "auth": {
     "type": "none"
   },

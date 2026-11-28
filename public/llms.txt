@@ -1,6 +1,6 @@
 # A Major
 
-A Major is a software company for the agent era, based in Singapore. We build Ryu.
+A Major is a software company for the agent era, based in Singapore. We build Ryu and Backstage.
 
 ## Ryu
 
@@ -11,12 +11,21 @@ Ryu is a managed platform for AI agents, built on open-source infrastructure. St
 - [Ryu](https://amajor.ai/products/ryu): Product overview
 - [ryuhq.com](https://ryuhq.com): Ryu homepage (Research Preview)
 
+## Backstage
+
+> The open-source YouTube thumbnail studio.
+
+Backstage is a free, open-source desktop app for making YouTube thumbnails. Edit with layers, extract frames from video, remove backgrounds with local AI, and generate or remix images with Gemini.
+
+- [Backstage](https://amajor.ai/products/backstage): Product overview
+- [backstage.amajor.ai](https://backstage.amajor.ai): Backstage homepage (Available Now)
+- [Source](https://github.com/amajorai/backstage): Open-source repository
+
 ## Products
 
 > Most AI agents didn't deliver. We build the ones that do.
 
 - [Products](https://amajor.ai/products): All A Major products, including Ryu and Backstage
-- [Backstage](https://amajor.ai/products/backstage): The open-source YouTube thumbnail studio
 
 ---
 

@@ -12,6 +12,14 @@ Ryu is a managed platform for AI agents, built on open-source infrastructure. St
 - Product page: https://amajor.ai/products/ryu
 - Homepage: https://ryuhq.com
 
+## Backstage
+
+Backstage is a free, open-source desktop app for making YouTube thumbnails. Edit with layers, extract frames from video, remove backgrounds with local AI, and generate or remix images with Gemini.
+
+- Product page: https://amajor.ai/products/backstage
+- Homepage: https://backstage.amajor.ai
+- Source: https://github.com/amajorai/backstage
+
 ## Contact
 - Email: contact@amajor.ai
 - Website: https://amajor.ai
@@ -42,7 +50,10 @@ Visit: https://amajor.ai/blog
 `,
   "/products": `# A Major — Products
 
-Most AI agents didn't deliver. We build the ones that do — starting with Ryu, a managed platform for AI agents.
+Most AI agents didn't deliver. We build the ones that do.
+
+- Ryu: a managed platform for AI agents. https://amajor.ai/products/ryu
+- Backstage: the open-source YouTube thumbnail studio. https://amajor.ai/products/backstage
 
 Visit: https://amajor.ai/products
 `,
@@ -50,7 +61,7 @@ Visit: https://amajor.ai/products
 
 const FALLBACK = `# A Major
 
-A software company for the agent era. We build Ryu, a managed platform for AI agents.
+A software company for the agent era. We build Ryu, a managed platform for AI agents, and Backstage, the open-source YouTube thumbnail studio.
 
 Contact: contact@amajor.ai
 Website: https://amajor.ai

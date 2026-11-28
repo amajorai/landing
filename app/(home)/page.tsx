@@ -10,13 +10,18 @@ import { CrossMark } from "@/components/ui/cross-mark";
 import { DotGridBackground } from "@/components/ui/dot-grid-background";
 import { FadeIn } from "@/components/ui/fade-in";
 import { PageHeader } from "@/components/ui/page-header";
+import {
+  BACKSTAGE_PITCH,
+  BACKSTAGE_STATUS,
+  BACKSTAGE_TAGLINE,
+} from "@/lib/backstage";
 import { generateMetadata } from "@/lib/metadata";
 import { RYU_PITCH, RYU_STATUS } from "@/lib/ryu";
 
 export const metadata = generateMetadata({
   title: "The foundation for AI agents",
   description:
-    "A Major builds Ryu, a managed platform for AI agents built on open-source infrastructure. Start without building from scratch, add tools with plugins, and turn your agents into apps.",
+    "A Major builds Ryu, a managed platform for AI agents built on open-source infrastructure, and Backstage, the open-source YouTube thumbnail studio.",
   url: "/",
 });
 
@@ -50,7 +55,7 @@ export default function RootPage() {
         <HomeHeroCta />
       </FadeIn>
 
-      {/* Four selector panels */}
+      {/* Product panels */}
       <FadeIn
         className="relative z-10 mx-auto w-full max-w-5xl pb-14"
         delay={0.25}
@@ -107,8 +112,45 @@ export default function RootPage() {
             </div>
           </Link>
 
+          {/* Backstage panel */}
+          <Link
+            className="group relative flex flex-col justify-center overflow-hidden border-border border-r border-b border-dashed px-10 py-12 transition-colors duration-200 hover:bg-muted/10"
+            href="/products/backstage"
+          >
+            <DotGridBackground
+              className="text-zinc-950 opacity-[0.05] dark:text-white dark:opacity-[0.09]"
+              dotRadius={1}
+              spacing={28}
+            />
+            <div className="relative z-10">
+              <span className="mb-4 inline-flex items-center gap-1.5 px-0 py-1 font-medium text-[10px] text-muted-foreground uppercase tracking-wider">
+                <span className="relative flex size-1.5">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400/75" />
+                  <span className="relative inline-flex size-1.5 rounded-full bg-emerald-400" />
+                </span>
+                {BACKSTAGE_STATUS}
+              </span>
+              <PageHeader
+                as="div"
+                line1="Backstage"
+                line2={BACKSTAGE_TAGLINE}
+                size="xl"
+                tag={
+                  <img
+                    alt="Backstage"
+                    className="h-5 w-5 object-contain dark:invert"
+                    src="/logos/backstage.png"
+                  />
+                }
+              />
+              <p className="mt-3 max-w-xs text-muted-foreground text-sm leading-relaxed">
+                {BACKSTAGE_PITCH}
+              </p>
+            </div>
+          </Link>
+
           {/* Teaser panel */}
-          <div className="flex flex-col justify-center border-border border-r border-b border-dashed px-10 py-12">
+          <div className="flex flex-col justify-center border-border border-r border-b border-dashed px-10 py-12 sm:col-span-2">
             <p className="mb-4 font-medium text-[10px] text-muted-foreground/50 uppercase tracking-widest">
               Coming soon
             </p>

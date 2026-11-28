@@ -1,3 +1,9 @@
+import {
+  BACKSTAGE_PITCH,
+  BACKSTAGE_REPO_URL,
+  BACKSTAGE_URL,
+} from "@/lib/backstage";
+
 const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
@@ -13,7 +19,7 @@ const organizationSchema = {
   ],
   founder: { "@id": "https://amajor.ai/#founder" },
   description:
-    "A Major is a software company for the agent era. We build Ryu, a managed platform for AI agents built on open-source infrastructure.",
+    "A Major is a software company for the agent era. We build Ryu, a managed platform for AI agents built on open-source infrastructure, and Backstage, the open-source YouTube thumbnail studio.",
   hasPart: [
     // Agency — temporarily disabled while we focus on Ryu.
     // {
@@ -28,7 +34,7 @@ const organizationSchema = {
       name: "A Major Products",
       url: "https://amajor.ai/products",
       description:
-        "Most AI agents didn't deliver. A Major builds the ones that do — starting with Ryu, a managed platform for AI agents.",
+        "Products from A Major: Ryu, a managed platform for AI agents, and Backstage, the open-source YouTube thumbnail studio.",
     },
   ],
   contactPoint: {
@@ -157,7 +163,7 @@ const localBusinessSchema = {
   image: "https://amajor.ai/og/index.png",
   url: "https://amajor.ai",
   description:
-    "Singapore-based software company for the agent era, building Ryu, a managed platform for AI agents.",
+    "Singapore-based software company for the agent era, building Ryu, a managed platform for AI agents, and Backstage, the open-source YouTube thumbnail studio.",
   priceRange: "$$$",
   areaServed: [
     { "@type": "Country", name: "Singapore" },
@@ -191,6 +197,23 @@ const ryuSchema = {
     "Ryu is a managed platform for AI agents, built on open-source infrastructure. Start without building from scratch, add tools with plugins, and turn your agents into apps. Monitor every run and control what your agents can access.",
   url: "https://amajor.ai/products/ryu",
   operatingSystem: "Web",
+  author: {
+    "@type": "Organization",
+    name: "A Major",
+    url: "https://amajor.ai",
+  },
+};
+
+const backstageSchema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "Backstage",
+  applicationCategory: "MultimediaApplication",
+  description: BACKSTAGE_PITCH,
+  url: "https://amajor.ai/products/backstage",
+  sameAs: [BACKSTAGE_URL, BACKSTAGE_REPO_URL],
+  operatingSystem: "Windows, macOS, Linux",
+  isAccessibleForFree: true,
   author: {
     "@type": "Organization",
     name: "A Major",
@@ -237,6 +260,10 @@ export default function StructuredData() {
       />
       <script
         dangerouslySetInnerHTML={{ __html: JSON.stringify(ryuSchema) }}
+        type="application/ld+json"
+      />
+      <script
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(backstageSchema) }}
         type="application/ld+json"
       />
       <script

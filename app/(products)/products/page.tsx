@@ -4,13 +4,18 @@ import { TriggerResize } from "@/components/trigger-resize";
 import { CrossMark } from "@/components/ui/cross-mark";
 import { FadeIn } from "@/components/ui/fade-in";
 import { PageHeader } from "@/components/ui/page-header";
+import {
+  BACKSTAGE_REPO_URL,
+  BACKSTAGE_STATUS,
+  BACKSTAGE_TAGLINE,
+} from "@/lib/backstage";
 import { generateMetadata as genMeta } from "@/lib/metadata";
 import { RYU_STATUS, RYU_TAGLINE, RYU_URL } from "@/lib/ryu";
 
 export const metadata = genMeta({
   title: "Products",
   description:
-    "Most AI agents didn't deliver. A Major builds the ones that do — starting with Ryu, a managed platform for AI agents.",
+    "Products from A Major: Ryu, a managed platform for AI agents, and Backstage, the open-source YouTube thumbnail studio.",
   url: "/products",
   tags: [
     "AI agents",
@@ -40,18 +45,20 @@ const PRODUCTS = [
     href: "/products/ryu",
     externalUrl: RYU_URL,
     logo: "/logos/ryu.png",
+    logoClassName: "",
   },
   {
     slug: "backstage",
     name: "Backstage",
-    tagline: "The open-source YouTube thumbnail studio",
+    tagline: BACKSTAGE_TAGLINE,
     description:
-      "A free, cross-platform desktop app for designing high-performing YouTube thumbnails. Layer-based editing, AI background removal, video frame extraction, and AI image generation — all running locally on your machine.",
-    status: "Available Now",
+      "A free, open-source desktop app for making YouTube thumbnails. Edit with layers, extract frames from video, remove backgrounds with local AI, and generate or remix images with Gemini.",
+    status: BACKSTAGE_STATUS,
     statusType: "live" as const,
     href: "/products/backstage",
-    externalUrl: "https://github.com/amajorai/backstage",
-    logo: "/logos/youtube.svg",
+    externalUrl: BACKSTAGE_REPO_URL,
+    logo: "/logos/backstage.png",
+    logoClassName: "dark:invert",
   },
 ];
 
@@ -114,7 +121,7 @@ export default function ProductsPage() {
 
               {PRODUCTS.map((product) => (
                 <Link
-                  className="group relative flex flex-col justify-center overflow-hidden border-border border-r border-b border-dashed px-10 py-12 transition-colors duration-200 hover:bg-muted/10"
+                  className="group relative flex flex-col justify-start overflow-hidden border-border border-r border-b border-dashed px-10 py-12 transition-colors duration-200 hover:bg-muted/10"
                   href={product.href as any}
                   key={product.slug}
                 >
@@ -139,7 +146,7 @@ export default function ProductsPage() {
                         product.logo && (
                           <img
                             alt={product.name}
-                            className="h-5 w-5 object-contain"
+                            className={`h-5 w-5 object-contain ${product.logoClassName}`}
                             src={product.logo}
                           />
                         )

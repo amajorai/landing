@@ -4,7 +4,7 @@ import type { BlogPost, Page } from "@/lib/content";
 export const siteConfig = {
   name: "A Major",
   description:
-    "A Major is a software company for the agent era. We build Ryu, a managed platform for AI agents built on open-source infrastructure.",
+    "A Major is a software company for the agent era. We build Ryu, a managed platform for AI agents built on open-source infrastructure, and Backstage, the open-source YouTube thumbnail studio.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://amajor.ai",
   ogImage: "https://amajor.ai/og/index.png",
   links: {
@@ -56,6 +56,10 @@ export const siteConfig = {
     "agentic apps",
     "agent observability",
     "agent access control",
+    "Backstage",
+    "Backstage thumbnail studio",
+    "open-source YouTube thumbnail studio",
+    "YouTube thumbnail maker",
     // "web design",
     // "software development",
     // "digital solutions",

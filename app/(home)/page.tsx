@@ -2,7 +2,7 @@
 import Link from "next/link";
 // import { GridScan } from "@/components/GridScan";
 import { HomeHeroCta } from "@/components/home-hero-cta";
-// import PixelBlast from "@/components/PixelBlast";
+import PixelBlast from "@/components/PixelBlast";
 // import Prism from "@/components/reactbits/prism";
 // import SilkDynamic from "@/components/silk-dynamic";
 // import { TriggerResize } from "@/components/trigger-resize";
@@ -10,6 +10,12 @@ import { CrossMark } from "@/components/ui/cross-mark";
 import { DotGridBackground } from "@/components/ui/dot-grid-background";
 import { FadeIn } from "@/components/ui/fade-in";
 import { PageHeader } from "@/components/ui/page-header";
+import {
+  ALCHEMY_EARLY_ACCESS_URL,
+  ALCHEMY_PITCH,
+  ALCHEMY_STATUS,
+  ALCHEMY_TAGLINE,
+} from "@/lib/alchemy";
 import {
   BACKSTAGE_PITCH,
   BACKSTAGE_STATUS,
@@ -21,14 +27,14 @@ import { RYU_PITCH, RYU_STATUS } from "@/lib/ryu";
 export const metadata = generateMetadata({
   title: "The foundation for AI agents",
   description:
-    "A Major builds Ryu, a managed platform for AI agents built on open-source infrastructure, and Backstage, the open-source YouTube thumbnail studio.",
+    "A Major is a company building the foundation for AI agents, a software company for the agent era. We build Ryu, Backstage and Alchemy, now in beta.",
   url: "/",
 });
 
 export default function RootPage() {
   return (
     <main className="relative flex min-h-screen flex-col justify-center">
-      {/* Page background — temporarily disabled.
+      {/* Page background: dithered pixel field */}
       <div aria-hidden className="fixed inset-0 z-0 opacity-10">
         <PixelBlast
           color="#B497CF"
@@ -45,9 +51,8 @@ export default function RootPage() {
           variant="square"
         />
       </div>
-      */}
       {/* Hero */}
-      <FadeIn className="relative z-10 mx-auto flex min-h-[50vh] w-full max-w-5xl flex-col justify-center px-6 py-24 sm:block sm:min-h-0 sm:py-14">
+      <FadeIn className="relative z-10 mx-auto flex min-h-[50vh] w-full max-w-5xl flex-col justify-center px-6 py-24 sm:block sm:min-h-0 sm:pt-28 sm:pb-14">
         <PageHeader
           line1="The foundation for AI agents"
           line2="A software company for the agent era"
@@ -149,17 +154,56 @@ export default function RootPage() {
             </div>
           </Link>
 
-          {/* Teaser panel */}
-          <div className="flex flex-col justify-center border-border border-r border-b border-dashed px-10 py-12 sm:col-span-2">
-            <p className="mb-4 font-medium text-[10px] text-muted-foreground/50 uppercase tracking-widest">
-              Coming soon
-            </p>
-            <p className="font-semibold text-muted-foreground/40 text-xl tracking-tighter">
-              Something&apos;s brewing.
-            </p>
-            <p className="font-semibold text-muted-foreground/30 text-xl tracking-tighter">
-              We&apos;re not ready to talk about it yet.
-            </p>
+          {/* Alchemy panel (beta, early access) */}
+          <div className="group relative flex flex-col justify-center overflow-hidden border-border border-r border-b border-dashed px-10 py-12 transition-colors duration-200 hover:bg-muted/10 sm:col-span-2">
+            <DotGridBackground
+              className="text-zinc-950 opacity-[0.05] dark:text-white dark:opacity-[0.09]"
+              dotRadius={1}
+              spacing={28}
+            />
+            <div className="relative z-10">
+              <span className="mb-4 inline-flex items-center gap-1.5 px-0 py-1 font-medium text-[10px] text-muted-foreground uppercase tracking-wider">
+                <span className="relative flex size-1.5">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sky-400/75" />
+                  <span className="relative inline-flex size-1.5 rounded-full bg-sky-400" />
+                </span>
+                {ALCHEMY_STATUS}
+                <span aria-hidden>·</span>
+                Early access
+              </span>
+              <PageHeader
+                as="div"
+                line1="Alchemy"
+                line2={ALCHEMY_TAGLINE}
+                size="xl"
+                tag={
+                  <img
+                    alt="Alchemy"
+                    className="h-5 w-5 rounded-[5px] object-contain"
+                    height={20}
+                    src="/logos/alchemy.png"
+                    width={20}
+                  />
+                }
+              />
+              <p className="mt-3 max-w-md text-muted-foreground text-sm leading-relaxed">
+                {ALCHEMY_PITCH}
+              </p>
+              <div className="mt-6 flex flex-wrap items-center gap-4">
+                <a
+                  className="inline-flex h-9 items-center rounded-full bg-foreground px-4 font-medium text-background text-sm transition-opacity hover:opacity-80"
+                  href={ALCHEMY_EARLY_ACCESS_URL}
+                >
+                  Request early access
+                </a>
+                <Link
+                  className="text-muted-foreground text-sm underline-offset-4 transition-colors hover:text-foreground hover:underline"
+                  href="/products/alchemy"
+                >
+                  Learn more
+                </Link>
+              </div>
+            </div>
           </div>
 
           {/* Products panel

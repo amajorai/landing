@@ -1,11 +1,11 @@
 # A Major — Full Content Corpus
-# Source: https://amajor.ai | Generated: 2026-10-13
+# Source: https://amajor.ai | Generated: 2026-11-29
 
 ---
 
 # A Major
 
-A Major is a software company for the agent era, based in Singapore. We build Ryu and Backstage.
+A Major is a company building the foundation for AI agents, a software company for the agent era, based in Singapore. We build Ryu, Backstage and Alchemy.
 
 **Website:** https://amajor.ai
 **Email:** contact@amajor.ai
@@ -33,7 +33,7 @@ Ryu is a managed platform for AI agents, built on open-source infrastructure. St
 
 ## Backstage
 
-> The open-source YouTube thumbnail studio.
+> The open-source YouTube thumbnail maker.
 
 Backstage is a free, open-source desktop app for making YouTube thumbnails. Edit with layers, extract frames from video, remove backgrounds with local AI, and generate or remix images with Gemini.
 
@@ -53,6 +53,26 @@ Backstage is a free, open-source desktop app for making YouTube thumbnails. Edit
 
 ---
 
+## Alchemy
+
+> Open-source game server hosting.
+
+Alchemy is an open-source game server hosting platform. Deploy Minecraft, Team Fortress 2 and Counter-Strike 2 servers that sleep when nobody plays. Each server runs on its own cloud VM, managed from a web panel.
+
+- Games: Minecraft Java and Bedrock, Team Fortress 2, Counter-Strike 2
+- Idle servers hibernate: the VM is removed and the data volume is kept
+- Its own cloud VM per server
+- Web panel, mobile app and browser extension
+- Open source under AGPL-3.0: run it yourself or use the hosted service
+- New servers start in EU regions
+
+- **Status:** Beta, early access
+- **Product page:** https://amajor.ai/products/alchemy
+- **Source:** https://github.com/amajorai/alchemy
+- **Early access:** contact@amajor.ai (subject: Alchemy early access)
+
+---
+
 ## Products
 
 > Most AI agents didn't deliver. We build the ones that do.
@@ -61,6 +81,7 @@ Industry research puts real enterprise value from AI agents under 10%. A Major b
 
 - **Ryu:** https://amajor.ai/products/ryu
 - **Backstage:** https://amajor.ai/products/backstage
+- **Alchemy (Beta):** https://amajor.ai/products/alchemy
 - **All products:** https://amajor.ai/products
 
 ---

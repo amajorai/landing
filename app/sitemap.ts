@@ -19,6 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/products` },
     { url: `${baseUrl}/products/ryu` },
     { url: `${baseUrl}/products/backstage` },
+    { url: `${baseUrl}/products/alchemy` },
     { url: `${baseUrl}/consultancy` },
     { url: `${baseUrl}/compare` },
   ];

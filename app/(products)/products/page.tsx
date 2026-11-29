@@ -5,6 +5,11 @@ import { CrossMark } from "@/components/ui/cross-mark";
 import { FadeIn } from "@/components/ui/fade-in";
 import { PageHeader } from "@/components/ui/page-header";
 import {
+  ALCHEMY_REPO_URL,
+  ALCHEMY_STATUS,
+  ALCHEMY_TAGLINE,
+} from "@/lib/alchemy";
+import {
   BACKSTAGE_REPO_URL,
   BACKSTAGE_STATUS,
   BACKSTAGE_TAGLINE,
@@ -15,7 +20,7 @@ import { RYU_STATUS, RYU_TAGLINE, RYU_URL } from "@/lib/ryu";
 export const metadata = genMeta({
   title: "Products",
   description:
-    "Products from A Major: Ryu, a managed platform for AI agents, and Backstage, the open-source YouTube thumbnail studio.",
+    "Products from A Major: Ryu, a managed platform for AI agents, Backstage, the open-source YouTube thumbnail maker, and Alchemy, open-source game server hosting, now in beta.",
   url: "/products",
   tags: [
     "AI agents",
@@ -28,7 +33,9 @@ export const metadata = genMeta({
     "LLM integration",
     "MCP server",
     "Backstage",
-    "YouTube thumbnail studio",
+    "YouTube thumbnail maker",
+    "Alchemy",
+    "game server hosting",
     "A Major Products",
   ],
 });
@@ -46,6 +53,7 @@ const PRODUCTS = [
     externalUrl: RYU_URL,
     logo: "/logos/ryu.png",
     logoClassName: "",
+    cardClassName: "",
   },
   {
     slug: "backstage",
@@ -59,8 +67,29 @@ const PRODUCTS = [
     externalUrl: BACKSTAGE_REPO_URL,
     logo: "/logos/backstage.png",
     logoClassName: "dark:invert",
+    cardClassName: "",
+  },
+  {
+    slug: "alchemy",
+    name: "Alchemy",
+    tagline: ALCHEMY_TAGLINE,
+    description:
+      "Deploy Minecraft, Team Fortress 2 and Counter-Strike 2 servers that sleep when nobody plays. Open source under AGPL-3.0. Now in beta, with early access for the hosted service.",
+    status: `${ALCHEMY_STATUS} · Early access`,
+    statusType: "beta" as const,
+    href: "/products/alchemy",
+    externalUrl: ALCHEMY_REPO_URL,
+    logo: "/logos/alchemy.png",
+    logoClassName: "rounded-[5px]",
+    cardClassName: "sm:col-span-2",
   },
 ];
+
+const STATUS_DOT = {
+  live: { ping: "bg-emerald-400/75", dot: "bg-emerald-400" },
+  upcoming: { ping: "bg-amber-400/75", dot: "bg-amber-400" },
+  beta: { ping: "bg-sky-400/75", dot: "bg-sky-400" },
+};
 
 export default function ProductsPage() {
   return (
@@ -121,7 +150,7 @@ export default function ProductsPage() {
 
               {PRODUCTS.map((product) => (
                 <Link
-                  className="group relative flex flex-col justify-start overflow-hidden border-border border-r border-b border-dashed px-10 py-12 transition-colors duration-200 hover:bg-muted/10"
+                  className={`group relative flex flex-col justify-start overflow-hidden border-border border-r border-b border-dashed px-10 py-12 transition-colors duration-200 hover:bg-muted/10 ${product.cardClassName}`}
                   href={product.href as any}
                   key={product.slug}
                 >
@@ -129,10 +158,10 @@ export default function ProductsPage() {
                     <span className="mb-5 inline-flex items-center gap-1.5 px-0 py-1 font-medium text-[10px] text-muted-foreground uppercase tracking-wider">
                       <span className="relative flex size-1.5">
                         <span
-                          className={`absolute inline-flex h-full w-full animate-ping rounded-full ${product.statusType === "live" ? "bg-emerald-400/75" : "bg-amber-400/75"}`}
+                          className={`absolute inline-flex h-full w-full animate-ping rounded-full ${STATUS_DOT[product.statusType].ping}`}
                         />
                         <span
-                          className={`relative inline-flex size-1.5 rounded-full ${product.statusType === "live" ? "bg-emerald-400" : "bg-amber-400"}`}
+                          className={`relative inline-flex size-1.5 rounded-full ${STATUS_DOT[product.statusType].dot}`}
                         />
                       </span>
                       {product.status}
@@ -160,18 +189,6 @@ export default function ProductsPage() {
                   </div>
                 </Link>
               ))}
-
-              {/* Mystery teaser */}
-              <div className="flex flex-col justify-center border-border border-r border-b border-dashed px-10 py-12 sm:col-span-2">
-                <div className="relative z-10">
-                  <p className="font-semibold text-muted-foreground/40 text-xl tracking-tighter">
-                    Something's brewing.
-                  </p>
-                  <p className="font-semibold text-muted-foreground/30 text-xl tracking-tighter">
-                    We're not ready to talk about it yet.
-                  </p>
-                </div>
-              </div>
             </div>
           </div>
         </FadeIn>

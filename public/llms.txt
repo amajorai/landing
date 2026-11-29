@@ -1,6 +1,6 @@
 # A Major
 
-A Major is a software company for the agent era, based in Singapore. We build Ryu and Backstage.
+A Major is a company building the foundation for AI agents, a software company for the agent era, based in Singapore. We build Ryu, Backstage and Alchemy.
 
 ## Ryu
 
@@ -13,7 +13,7 @@ Ryu is a managed platform for AI agents, built on open-source infrastructure. St
 
 ## Backstage
 
-> The open-source YouTube thumbnail studio.
+> The open-source YouTube thumbnail maker.
 
 Backstage is a free, open-source desktop app for making YouTube thumbnails. Edit with layers, extract frames from video, remove backgrounds with local AI, and generate or remix images with Gemini.
 
@@ -21,11 +21,21 @@ Backstage is a free, open-source desktop app for making YouTube thumbnails. Edit
 - [backstage.amajor.ai](https://backstage.amajor.ai): Backstage homepage (Available Now)
 - [Source](https://github.com/amajorai/backstage): Open-source repository
 
+## Alchemy
+
+> Open-source game server hosting. Beta, early access.
+
+Alchemy is an open-source game server hosting platform. Deploy Minecraft, Team Fortress 2 and Counter-Strike 2 servers that sleep when nobody plays. Each server runs on its own cloud VM, managed from a web panel.
+
+- [Alchemy](https://amajor.ai/products/alchemy): Product overview (Beta)
+- [Source](https://github.com/amajorai/alchemy): Open-source repository (AGPL-3.0)
+- Early access: email contact@amajor.ai with the subject "Alchemy early access"
+
 ## Products
 
 > Most AI agents didn't deliver. We build the ones that do.
 
-- [Products](https://amajor.ai/products): All A Major products, including Ryu and Backstage
+- [Products](https://amajor.ai/products): All A Major products, including Ryu, Backstage and Alchemy
 
 ---
 

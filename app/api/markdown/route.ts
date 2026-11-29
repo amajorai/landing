@@ -3,7 +3,7 @@ import type { NextRequest } from "next/server";
 const MARKDOWN: Record<string, string> = {
   "/": `# A Major
 
-A Major is a software company for the agent era, based in Singapore.
+A Major is a company building the foundation for AI agents, a software company for the agent era, based in Singapore.
 
 ## Ryu
 
@@ -19,6 +19,14 @@ Backstage is a free, open-source desktop app for making YouTube thumbnails. Edit
 - Product page: https://amajor.ai/products/backstage
 - Homepage: https://backstage.amajor.ai
 - Source: https://github.com/amajorai/backstage
+
+## Alchemy (Beta, early access)
+
+Alchemy is an open-source game server hosting platform. Deploy Minecraft, Team Fortress 2 and Counter-Strike 2 servers that sleep when nobody plays. Each server runs on its own cloud VM, managed from a web panel.
+
+- Product page: https://amajor.ai/products/alchemy
+- Source: https://github.com/amajorai/alchemy
+- Early access: contact@amajor.ai (subject: Alchemy early access)
 
 ## Contact
 - Email: contact@amajor.ai
@@ -53,7 +61,8 @@ Visit: https://amajor.ai/blog
 Most AI agents didn't deliver. We build the ones that do.
 
 - Ryu: a managed platform for AI agents. https://amajor.ai/products/ryu
-- Backstage: the open-source YouTube thumbnail studio. https://amajor.ai/products/backstage
+- Backstage: the open-source YouTube thumbnail maker. https://amajor.ai/products/backstage
+- Alchemy (Beta, early access): open-source game server hosting. https://amajor.ai/products/alchemy
 
 Visit: https://amajor.ai/products
 `,
@@ -61,7 +70,7 @@ Visit: https://amajor.ai/products
 
 const FALLBACK = `# A Major
 
-A software company for the agent era. We build Ryu, a managed platform for AI agents, and Backstage, the open-source YouTube thumbnail studio.
+A Major is a company building the foundation for AI agents, a software company for the agent era. We build Ryu, a managed platform for AI agents, Backstage, the open-source YouTube thumbnail maker, and Alchemy, open-source game server hosting, now in beta.
 
 Contact: contact@amajor.ai
 Website: https://amajor.ai

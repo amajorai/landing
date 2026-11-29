@@ -2,7 +2,7 @@ import { generateMetadata as genMeta } from "@/lib/metadata";
 import BackstagePage from "./backstage-page";
 
 export const metadata = genMeta({
-  title: "Backstage — The Open-Source YouTube Thumbnail Studio",
+  title: "Backstage: The Open-Source YouTube Thumbnail Maker",
   description:
     "A free, cross-platform desktop app for designing high-performing YouTube thumbnails. Layer-based editing, AI background removal, video frame extraction — all local.",
   url: "/products/backstage",

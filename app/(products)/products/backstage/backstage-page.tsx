@@ -14,6 +14,7 @@ import { useEffect, useState } from "react";
 import { DotGridBackground } from "@/components/ui/dot-grid-background";
 import { FadeIn } from "@/components/ui/fade-in";
 import { StarMark } from "@/components/ui/star-mark";
+import { BACKSTAGE_TAGLINE } from "@/lib/backstage";
 
 // ── Feature cards ─────────────────────────────────────────────────────────────
 
@@ -353,7 +354,7 @@ export default function BackstagePage() {
                     </span>
                   </div>
                   <p className="text-muted-foreground text-sm">
-                    The open-source YouTube thumbnail studio
+                    {BACKSTAGE_TAGLINE}
                   </p>
                 </div>
               </div>

@@ -1,3 +1,4 @@
+import { ALCHEMY_PITCH, ALCHEMY_REPO_URL, ALCHEMY_STATUS } from "@/lib/alchemy";
 import {
   BACKSTAGE_PITCH,
   BACKSTAGE_REPO_URL,
@@ -19,7 +20,7 @@ const organizationSchema = {
   ],
   founder: { "@id": "https://amajor.ai/#founder" },
   description:
-    "A Major is a software company for the agent era. We build Ryu, a managed platform for AI agents built on open-source infrastructure, and Backstage, the open-source YouTube thumbnail studio.",
+    "A Major is a company building the foundation for AI agents, a software company for the agent era. We build Ryu, a managed platform for AI agents, Backstage, the open-source YouTube thumbnail maker, and Alchemy, open-source game server hosting, now in beta.",
   hasPart: [
     // Agency — temporarily disabled while we focus on Ryu.
     // {
@@ -34,7 +35,7 @@ const organizationSchema = {
       name: "A Major Products",
       url: "https://amajor.ai/products",
       description:
-        "Products from A Major: Ryu, a managed platform for AI agents, and Backstage, the open-source YouTube thumbnail studio.",
+        "Products from A Major: Ryu, a managed platform for AI agents, Backstage, the open-source YouTube thumbnail maker, and Alchemy, open-source game server hosting, now in beta.",
     },
   ],
   contactPoint: {
@@ -163,7 +164,7 @@ const localBusinessSchema = {
   image: "https://amajor.ai/og/index.png",
   url: "https://amajor.ai",
   description:
-    "Singapore-based software company for the agent era, building Ryu, a managed platform for AI agents, and Backstage, the open-source YouTube thumbnail studio.",
+    "Singapore-based company building the foundation for AI agents, a software company for the agent era. We build Ryu, a managed platform for AI agents, Backstage, the open-source YouTube thumbnail maker, and Alchemy, open-source game server hosting, now in beta.",
   priceRange: "$$$",
   areaServed: [
     { "@type": "Country", name: "Singapore" },
@@ -221,6 +222,25 @@ const backstageSchema = {
   },
 };
 
+const alchemySchema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "Alchemy",
+  applicationCategory: "GameApplication",
+  applicationSubCategory: "Game server hosting",
+  description: ALCHEMY_PITCH,
+  url: "https://amajor.ai/products/alchemy",
+  sameAs: [ALCHEMY_REPO_URL],
+  operatingSystem: "Web",
+  releaseNotes: `${ALCHEMY_STATUS}: early access`,
+  license: "https://www.gnu.org/licenses/agpl-3.0.html",
+  author: {
+    "@type": "Organization",
+    name: "A Major",
+    url: "https://amajor.ai",
+  },
+};
+
 const founderSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
@@ -264,6 +284,10 @@ export default function StructuredData() {
       />
       <script
         dangerouslySetInnerHTML={{ __html: JSON.stringify(backstageSchema) }}
+        type="application/ld+json"
+      />
+      <script
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(alchemySchema) }}
         type="application/ld+json"
       />
       <script

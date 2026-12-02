@@ -23,13 +23,15 @@ Backstage is a free, open-source desktop app for making YouTube thumbnails. Edit
 
 ## Alchemy
 
-> Open-source game server hosting. Beta, early access.
+> Programmable game server infrastructure. Beta.
 
-Alchemy is an open-source game server hosting platform. Deploy Minecraft, Team Fortress 2 and Counter-Strike 2 servers that sleep when nobody plays. Each server runs on its own cloud VM, managed from a web panel.
+Alchemy is open-source, programmable game server infrastructure. Build Minecraft, Team Fortress 2 and Counter-Strike 2 servers with one click, the API or your AI agent. Each server runs on its own cloud VM and sleeps when nobody plays, so you only pay for the hours you play.
 
 - [Alchemy](https://amajor.ai/products/alchemy): Product overview (Beta)
 - [Source](https://github.com/amajorai/alchemy): Open-source repository (AGPL-3.0)
-- Early access: email contact@amajor.ai with the subject "Alchemy early access"
+- App: https://alchemy.titan.tf
+- Docs: https://alchemy-docs.titan.tf
+- Status: https://alchemy.titan.tf/status
 
 ## Products
 

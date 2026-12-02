@@ -20,13 +20,15 @@ Backstage is a free, open-source desktop app for making YouTube thumbnails. Edit
 - Homepage: https://backstage.amajor.ai
 - Source: https://github.com/amajorai/backstage
 
-## Alchemy (Beta, early access)
+## Alchemy (Beta)
 
-Alchemy is an open-source game server hosting platform. Deploy Minecraft, Team Fortress 2 and Counter-Strike 2 servers that sleep when nobody plays. Each server runs on its own cloud VM, managed from a web panel.
+Alchemy is open-source, programmable game server infrastructure. Build Minecraft, Team Fortress 2 and Counter-Strike 2 servers with one click, the API or your AI agent. Each server runs on its own cloud VM and sleeps when nobody plays, so you only pay for the hours you play.
 
 - Product page: https://amajor.ai/products/alchemy
 - Source: https://github.com/amajorai/alchemy
-- Early access: contact@amajor.ai (subject: Alchemy early access)
+- App: https://alchemy.titan.tf
+- Docs: https://alchemy-docs.titan.tf
+- Status: https://alchemy.titan.tf/status
 
 ## Contact
 - Email: contact@amajor.ai
@@ -62,7 +64,7 @@ Most AI agents didn't deliver. We build the ones that do.
 
 - Ryu: a managed platform for AI agents. https://amajor.ai/products/ryu
 - Backstage: the open-source YouTube thumbnail maker. https://amajor.ai/products/backstage
-- Alchemy (Beta, early access): open-source game server hosting. https://amajor.ai/products/alchemy
+- Alchemy (Beta): programmable game server infrastructure. https://amajor.ai/products/alchemy
 
 Visit: https://amajor.ai/products
 `,
@@ -70,7 +72,7 @@ Visit: https://amajor.ai/products
 
 const FALLBACK = `# A Major
 
-A Major is a company building the foundation for AI agents, a software company for the agent era. We build Ryu, a managed platform for AI agents, Backstage, the open-source YouTube thumbnail maker, and Alchemy, open-source game server hosting, now in beta.
+A Major is a company building the foundation for AI agents, a software company for the agent era. We build Ryu, a managed platform for AI agents, Backstage, the open-source YouTube thumbnail maker, and Alchemy, programmable game server infrastructure, now in beta.
 
 Contact: contact@amajor.ai
 Website: https://amajor.ai

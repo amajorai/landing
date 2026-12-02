@@ -50,7 +50,7 @@ const PRODUCTS: {
     name: "Backstage",
     line: BACKSTAGE_SHORT,
     logo: "/logos/backstage.png",
-    logoClassName: "rounded-[5px]",
+    logoClassName: "rounded-[22%]",
     status: BACKSTAGE_STATUS_KIND,
     href: "/products/backstage",
   },
@@ -58,7 +58,7 @@ const PRODUCTS: {
     name: "Alchemy",
     line: ALCHEMY_SHORT,
     logo: "/logos/alchemy.png",
-    logoClassName: "rounded-[5px]",
+    logoClassName: "rounded-[22%]",
     status: ALCHEMY_STATUS_KIND,
     href: "/products/alchemy",
   },
@@ -66,7 +66,7 @@ const PRODUCTS: {
     name: "Update Night",
     line: UPDATENIGHT_SHORT,
     logo: UPDATENIGHT_LOGO,
-    logoClassName: "rounded-[5px]",
+    logoClassName: "rounded-[22%]",
     status: UPDATENIGHT_STATUS_KIND,
     href: UPDATENIGHT_URL,
   },
@@ -134,16 +134,14 @@ export default function AboutPage() {
                 href={product.href as never}
               >
                 <div className="flex items-center justify-between gap-3">
-                  <span className="flex size-11 items-center justify-center rounded-2xl bg-background">
-                    <Image
-                      alt=""
-                      className={`size-6 object-contain ${product.logoClassName ?? ""}`}
-                      height={24}
-                      src={product.logo}
-                      unoptimized
-                      width={24}
-                    />
-                  </span>
+                  <Image
+                    alt=""
+                    className={`size-10 object-contain ${product.logoClassName ?? ""}`}
+                    height={40}
+                    src={product.logo}
+                    unoptimized
+                    width={40}
+                  />
                   <ArrowUpRight className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </div>
                 <h3 className="mt-6 font-medium text-xl tracking-tight">

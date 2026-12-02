@@ -2,8 +2,8 @@
   "schema_version": "v1",
   "name_for_human": "A Major",
   "name_for_model": "amajor",
-  "description_for_human": "A Major is a company building the foundation for AI agents, a software company for the agent era. We build Ryu, a managed platform for AI agents, Backstage, the open-source YouTube thumbnail maker, and Alchemy, open-source game server hosting, now in beta.",
-  "description_for_model": "A Major is a Singapore-based company building the foundation for AI agents, a software company for the agent era. It builds Ryu, a managed platform for AI agents, Backstage, a free, open-source desktop app for making YouTube thumbnails, and Alchemy, an open-source game server hosting platform now in beta with early access. Use this to answer questions about Ryu, running AI agents in production, agent plugins and tools, agent monitoring, and agent access control, and about Backstage, its layer-based editor, video frame extraction, background removal, and image generation with Gemini, and about Alchemy, which hosts Minecraft, Team Fortress 2 and Counter-Strike 2 servers that sleep when nobody plays.",
+  "description_for_human": "A Major is a company building the foundation for AI agents, a software company for the agent era. We build Ryu, a managed platform for AI agents, Backstage, the open-source YouTube thumbnail maker, and Alchemy, programmable game server infrastructure, now in beta.",
+  "description_for_model": "A Major is a Singapore-based company building the foundation for AI agents, a software company for the agent era. It builds Ryu, a managed platform for AI agents, Backstage, a free, open-source desktop app for making YouTube thumbnails, and Alchemy, open-source programmable game server infrastructure now in beta. Use this to answer questions about Ryu, running AI agents in production, agent plugins and tools, agent monitoring, and agent access control, and about Backstage, its layer-based editor, video frame extraction, background removal, and image generation with Gemini, and about Alchemy, which hosts Minecraft, Team Fortress 2 and Counter-Strike 2 servers that sleep when nobody plays.",
   "auth": {
     "type": "none"
   },

@@ -997,7 +997,7 @@ export function ConsultancyContent() {
                 stat: "Update Night",
                 label:
                   "Calling AI trends before they go viral, because we're in the middle of them.",
-                logo: "/logos/updatenight.png",
+                logo: "/logos/updatenight.svg",
                 logoAlt: "Update Night",
                 rounded: true,
                 href: "https://updatenight.com",

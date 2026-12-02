@@ -30,7 +30,7 @@ import {
 export const metadata = genMeta({
   title: "Products",
   description:
-    "Products from A Major: Ryu, a managed platform for AI agents, Backstage, the open-source YouTube thumbnail maker, Alchemy, open-source game server hosting, and Update Night, AI news next to build updates from people making software. Alchemy and Update Night are in beta.",
+    "Products from A Major: Ryu, a managed platform for AI agents, Backstage, the open-source YouTube thumbnail maker, Alchemy, programmable game server infrastructure, and Update Night, AI news next to build updates from people making software. Alchemy and Update Night are in beta.",
   url: "/products",
   tags: [
     "AI agents",
@@ -86,7 +86,7 @@ const PRODUCTS: {
     href: "/products/backstage",
     externalUrl: BACKSTAGE_REPO_URL,
     logo: "/logos/backstage.png",
-    logoClassName: "rounded-[5px]",
+    logoClassName: "rounded-[22%]",
     cardClassName: "",
   },
   {
@@ -95,11 +95,10 @@ const PRODUCTS: {
     tagline: ALCHEMY_TAGLINE,
     description: ALCHEMY_SHORT,
     status: ALCHEMY_STATUS_KIND,
-    statusNote: "Early access",
     href: "/products/alchemy",
     externalUrl: ALCHEMY_REPO_URL,
     logo: "/logos/alchemy.png",
-    logoClassName: "rounded-[5px]",
+    logoClassName: "rounded-[22%]",
     cardClassName: "",
   },
   {
@@ -111,7 +110,7 @@ const PRODUCTS: {
     href: UPDATENIGHT_URL,
     externalUrl: UPDATENIGHT_URL,
     logo: UPDATENIGHT_LOGO,
-    logoClassName: "rounded-[5px]",
+    logoClassName: "rounded-[22%]",
     cardClassName: "",
   },
 ];

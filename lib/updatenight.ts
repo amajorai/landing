@@ -6,7 +6,7 @@ export const UPDATENIGHT_URL = "https://app.updatenight.com";
 
 export const UPDATENIGHT_STATUS_KIND = "beta" as const;
 
-export const UPDATENIGHT_LOGO = "/logos/updatenight-256.png";
+export const UPDATENIGHT_LOGO = "/logos/updatenight.svg";
 
 // One line for cards and the home page.
 export const UPDATENIGHT_SHORT =

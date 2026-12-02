@@ -20,7 +20,7 @@ const organizationSchema = {
   ],
   founder: { "@id": "https://amajor.ai/#founder" },
   description:
-    "A Major is a company building the foundation for AI agents, a software company for the agent era. We build Ryu, a managed platform for AI agents, Backstage, the open-source YouTube thumbnail maker, and Alchemy, open-source game server hosting, now in beta.",
+    "A Major is a company building the foundation for AI agents, a software company for the agent era. We build Ryu, a managed platform for AI agents, Backstage, the open-source YouTube thumbnail maker, and Alchemy, programmable game server infrastructure, now in beta.",
   hasPart: [
     // Agency — temporarily disabled while we focus on Ryu.
     // {
@@ -35,7 +35,7 @@ const organizationSchema = {
       name: "A Major Products",
       url: "https://amajor.ai/products",
       description:
-        "Products from A Major: Ryu, a managed platform for AI agents, Backstage, the open-source YouTube thumbnail maker, and Alchemy, open-source game server hosting, now in beta.",
+        "Products from A Major: Ryu, a managed platform for AI agents, Backstage, the open-source YouTube thumbnail maker, and Alchemy, programmable game server infrastructure, now in beta.",
     },
   ],
   contactPoint: {
@@ -164,7 +164,7 @@ const localBusinessSchema = {
   image: "https://amajor.ai/og/index.png",
   url: "https://amajor.ai",
   description:
-    "Singapore-based company building the foundation for AI agents, a software company for the agent era. We build Ryu, a managed platform for AI agents, Backstage, the open-source YouTube thumbnail maker, and Alchemy, open-source game server hosting, now in beta.",
+    "Singapore-based company building the foundation for AI agents, a software company for the agent era. We build Ryu, a managed platform for AI agents, Backstage, the open-source YouTube thumbnail maker, and Alchemy, programmable game server infrastructure, now in beta.",
   priceRange: "$$$",
   areaServed: [
     { "@type": "Country", name: "Singapore" },
@@ -232,7 +232,7 @@ const alchemySchema = {
   url: "https://amajor.ai/products/alchemy",
   sameAs: [ALCHEMY_REPO_URL],
   operatingSystem: "Web",
-  releaseNotes: `${ALCHEMY_STATUS}: early access`,
+  releaseNotes: ALCHEMY_STATUS,
   license: "https://www.gnu.org/licenses/agpl-3.0.html",
   author: {
     "@type": "Organization",

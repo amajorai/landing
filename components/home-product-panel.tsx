@@ -33,16 +33,14 @@ function PanelBody({
   return (
     <div className="relative z-10">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-        <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-foreground/[0.06] dark:bg-white/[0.08]">
-          <Image
-            alt=""
-            className={cn("size-5 object-contain", logoClassName)}
-            height={20}
-            src={logo}
-            unoptimized
-            width={20}
-          />
-        </span>
+        <Image
+          alt=""
+          className={cn("size-8 shrink-0 object-contain", logoClassName)}
+          height={32}
+          src={logo}
+          unoptimized
+          width={32}
+        />
         <span className="font-medium text-xl tracking-tighter">{name}</span>
         <StatusPill note={statusNote} status={status} />
       </div>

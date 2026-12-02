@@ -1,5 +1,4 @@
 // import { Check } from "lucide-react";
-import Link from "next/link";
 // import { GridScan } from "@/components/GridScan";
 import { HomeHeroCta } from "@/components/home-hero-cta";
 // import Prism from "@/components/reactbits/prism";
@@ -11,7 +10,6 @@ import { CrossMark } from "@/components/ui/cross-mark";
 import { FadeIn } from "@/components/ui/fade-in";
 import { PageHeader } from "@/components/ui/page-header";
 import {
-  ALCHEMY_EARLY_ACCESS_URL,
   ALCHEMY_SHORT,
   ALCHEMY_STATUS_KIND,
   ALCHEMY_TAGLINE,
@@ -100,36 +98,19 @@ export default function RootPage() {
             href="/products/backstage"
             line={BACKSTAGE_SHORT}
             logo="/logos/backstage.png"
-            logoClassName="rounded-[5px]"
+            logoClassName="rounded-[22%]"
             name="Backstage"
             status={BACKSTAGE_STATUS_KIND}
             tagline={BACKSTAGE_TAGLINE}
           />
 
           <HomeProductPanel
-            actions={
-              <>
-                <a
-                  className="inline-flex h-9 items-center rounded-full bg-foreground px-4 font-medium text-background text-sm transition-opacity hover:opacity-80"
-                  href={ALCHEMY_EARLY_ACCESS_URL}
-                >
-                  Request early access
-                </a>
-                <Link
-                  className="text-muted-foreground text-sm underline-offset-4 transition-colors hover:text-foreground hover:underline"
-                  href="/products/alchemy"
-                >
-                  Learn more
-                </Link>
-              </>
-            }
             href="/products/alchemy"
             line={ALCHEMY_SHORT}
             logo="/logos/alchemy.png"
-            logoClassName="rounded-[5px]"
+            logoClassName="rounded-[22%]"
             name="Alchemy"
             status={ALCHEMY_STATUS_KIND}
-            statusNote="Early access"
             tagline={ALCHEMY_TAGLINE}
           />
 
@@ -137,7 +118,7 @@ export default function RootPage() {
             href={UPDATENIGHT_URL}
             line={UPDATENIGHT_SHORT}
             logo={UPDATENIGHT_LOGO}
-            logoClassName="rounded-[5px]"
+            logoClassName="rounded-[22%]"
             name="Update Night"
             status={UPDATENIGHT_STATUS_KIND}
             tagline={UPDATENIGHT_TAGLINE}

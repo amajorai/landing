@@ -2,9 +2,9 @@ import { generateMetadata as genMeta } from "@/lib/metadata";
 import AlchemyPage from "./alchemy-page";
 
 export const metadata = genMeta({
-  title: "Alchemy: Open-Source Game Server Hosting (Beta)",
+  title: "Alchemy: Programmable Game Server Infrastructure (Beta)",
   description:
-    "Alchemy is an open-source game server hosting platform from A Major, now in beta. Deploy Minecraft, Team Fortress 2 and Counter-Strike 2 servers that sleep when nobody plays. Request early access.",
+    "Alchemy is open-source, programmable game server infrastructure from A Major, now in beta. Build Minecraft, Team Fortress 2 and Counter-Strike 2 servers with one click, the API or your AI agent. They sleep when nobody plays.",
   url: "/products/alchemy",
   tags: [
     "Alchemy",

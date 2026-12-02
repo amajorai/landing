@@ -1,12 +1,14 @@
 import type { LucideIcon } from "lucide-react";
 import {
+  Activity,
+  BookOpen,
   ExternalLink,
   Gamepad2,
   GitFork,
   Globe,
-  Mail,
   Moon,
   PanelsTopLeft,
+  Rocket,
   Server,
 } from "lucide-react";
 import Link from "next/link";
@@ -15,11 +17,13 @@ import { DotGridBackground } from "@/components/ui/dot-grid-background";
 import { FadeIn } from "@/components/ui/fade-in";
 import { StarMark } from "@/components/ui/star-mark";
 import {
-  ALCHEMY_EARLY_ACCESS_URL,
+  ALCHEMY_DOCS_URL,
   ALCHEMY_PITCH,
   ALCHEMY_REPO_URL,
   ALCHEMY_STATUS_KIND,
+  ALCHEMY_STATUS_URL,
   ALCHEMY_TAGLINE,
+  ALCHEMY_URL,
 } from "@/lib/alchemy";
 
 // Every point below comes from the Alchemy README. Keep it that way: no
@@ -64,18 +68,59 @@ const FEATURES: { title: string; description: string; icon: LucideIcon }[] = [
 ];
 
 function BetaBadge() {
-  return <StatusPill note="Early access" status={ALCHEMY_STATUS_KIND} />;
+  return <StatusPill status={ALCHEMY_STATUS_KIND} />;
 }
 
-function EarlyAccessButton({ label }: { label: string }) {
+const LINK_BUTTON =
+  "inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 font-medium text-sm transition-colors hover:bg-muted";
+
+/** Every way into Alchemy: the app first, then docs, status and source. */
+function AlchemyLinks({ centered = false }: { centered?: boolean }) {
   return (
-    <a
-      className="inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-2.5 font-medium text-background text-sm transition-opacity hover:opacity-80"
-      href={ALCHEMY_EARLY_ACCESS_URL}
+    <div
+      className={`flex flex-wrap items-center gap-3 ${centered ? "justify-center" : ""}`}
     >
-      <Mail className="h-3.5 w-3.5" />
-      {label}
-    </a>
+      <a
+        className="inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-2.5 font-medium text-background text-sm transition-opacity hover:opacity-80"
+        href={ALCHEMY_URL}
+        rel="noopener noreferrer"
+        target="_blank"
+      >
+        <Rocket className="h-3.5 w-3.5" />
+        Open Alchemy
+        <ExternalLink className="h-3.5 w-3.5" />
+      </a>
+      <a
+        className={LINK_BUTTON}
+        href={ALCHEMY_DOCS_URL}
+        rel="noopener noreferrer"
+        target="_blank"
+      >
+        <BookOpen className="h-3.5 w-3.5" />
+        Docs
+        <ExternalLink className="h-3.5 w-3.5" />
+      </a>
+      <a
+        className={LINK_BUTTON}
+        href={ALCHEMY_STATUS_URL}
+        rel="noopener noreferrer"
+        target="_blank"
+      >
+        <Activity className="h-3.5 w-3.5" />
+        Status
+        <ExternalLink className="h-3.5 w-3.5" />
+      </a>
+      <a
+        className={LINK_BUTTON}
+        href={ALCHEMY_REPO_URL}
+        rel="noopener noreferrer"
+        target="_blank"
+      >
+        <GitFork className="h-3.5 w-3.5" />
+        GitHub
+        <ExternalLink className="h-3.5 w-3.5" />
+      </a>
+    </div>
   );
 }
 
@@ -131,18 +176,8 @@ export default function AlchemyPage() {
                 {ALCHEMY_PITCH}
               </p>
 
-              <div className="flex flex-wrap items-center gap-4 pt-2">
-                <EarlyAccessButton label="Request early access" />
-                <a
-                  className="inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 font-medium text-sm transition-colors hover:bg-muted"
-                  href={ALCHEMY_REPO_URL}
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  <GitFork className="h-3.5 w-3.5" />
-                  View on GitHub
-                  <ExternalLink className="h-3.5 w-3.5" />
-                </a>
+              <div className="pt-2">
+                <AlchemyLinks />
               </div>
             </div>
           </FadeIn>
@@ -182,7 +217,7 @@ export default function AlchemyPage() {
       </FadeIn>
 
       <FadeIn>
-        <section className="relative overflow-hidden py-20" id="early-access">
+        <section className="relative overflow-hidden py-20" id="get-started">
           <StarMark
             style={{ top: 0, left: 0, transform: "translate(-50%, -50%)" }}
           />
@@ -204,11 +239,10 @@ export default function AlchemyPage() {
               Alchemy is in beta.
             </h2>
             <p className="mt-4 text-muted-foreground">
-              We are letting people in early. Tell us which game you want to
-              host and we will be in touch.
+              Build a server in one click, or from the API or your AI agent.
             </p>
-            <div className="mt-6 flex justify-center">
-              <EarlyAccessButton label="Request early access" />
+            <div className="mt-6">
+              <AlchemyLinks centered />
             </div>
           </div>
         </section>

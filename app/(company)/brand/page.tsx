@@ -149,7 +149,6 @@ const PRODUCTS: {
     name: "Alchemy",
     line: ALCHEMY_SHORT,
     status: ALCHEMY_STATUS_KIND,
-    statusNote: "Early access",
     logo: "/brand/alchemy-logo.png",
     surface: "bg-[#d9f2e3]",
     files: [{ label: "PNG", href: "/brand/alchemy-logo.png" }],

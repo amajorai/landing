@@ -282,7 +282,7 @@ export default function BrandPage() {
         lead="Everything you need to show A Major right. Free for press, partners and friends."
         title="Brand kit"
       />
-      <div className="-mt-6 flex flex-wrap items-center gap-x-4 gap-y-3 px-6 pb-4 sm:px-10">
+      <div className="relative z-10 -mt-6 flex flex-wrap items-center gap-x-4 gap-y-3 px-6 pb-4 sm:px-10">
         <a
           className="inline-flex h-10 items-center gap-2 rounded-full bg-foreground px-5 font-medium text-background text-sm transition-opacity hover:opacity-85"
           download

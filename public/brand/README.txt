@@ -12,7 +12,7 @@ logo/      The mark and the name together. Use this first.
 mark/      The mark alone, for when the name is already nearby.
            amajor-mark-black / -white           transparent background
            amajor-tile-black / -white           rounded tile for avatars and app icons
-products/  Logos for Ryu, Backstage and Alchemy.
+products/  Logos for Ryu, Backstage, Alchemy and Update Night.
            Backstage has its full kit at amajor.ai/brand. The others are
            building theirs.
 

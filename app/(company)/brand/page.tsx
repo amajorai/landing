@@ -15,6 +15,11 @@ import {
 import { generateMetadata as genMeta } from "@/lib/metadata";
 import { RYU_SHORT, RYU_STATUS_KIND, RYU_URL } from "@/lib/ryu";
 import type { ProductStatus } from "@/lib/status";
+import {
+  UPDATENIGHT_SHORT,
+  UPDATENIGHT_STATUS_KIND,
+  UPDATENIGHT_URL,
+} from "@/lib/updatenight";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = genMeta({
@@ -211,6 +216,18 @@ const PRODUCTS: {
     files: [{ label: "PNG", href: "/brand/alchemy-logo.png" }],
     site: { label: "About Alchemy", href: "/products/alchemy" },
   },
+  {
+    name: "Update Night",
+    line: UPDATENIGHT_SHORT,
+    status: UPDATENIGHT_STATUS_KIND,
+    logo: "/brand/updatenight-logo.svg",
+    surface: "bg-[#e4e8f4]",
+    files: [
+      { label: "SVG", href: "/brand/updatenight-logo.svg" },
+      { label: "PNG", href: "/brand/updatenight-logo.png" },
+    ],
+    site: { label: "app.updatenight.com", href: UPDATENIGHT_URL },
+  },
 ];
 
 const ACCENT_STOPS = [
@@ -373,7 +390,7 @@ export default function BrandPage() {
         intro="Each product is building its own kit. Backstage's is ready, at the end of this page. For the others, take the logo from here."
         title="Products"
       >
-        <div className="grid gap-3 md:grid-cols-3">
+        <div className="grid gap-3 md:grid-cols-2">
           {PRODUCTS.map((product, i) => (
             <FadeIn delay={i * 0.06} key={product.name}>
               <div className="flex h-full flex-col rounded-3xl bg-foreground/[0.04] p-3 dark:bg-white/[0.05]">

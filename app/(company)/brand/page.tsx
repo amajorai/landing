@@ -1,5 +1,6 @@
-import { ArrowUpRight, Check, Download, X } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Check, Download, X } from "lucide-react";
 import type { Metadata } from "next";
+import { Bricolage_Grotesque } from "next/font/google";
 import Image from "next/image";
 import { Swatch } from "@/components/brand/swatch";
 import { Chapter, CompanyHero, CompanyPage } from "@/components/company/kit";
@@ -23,7 +24,15 @@ export const metadata: Metadata = genMeta({
   url: "/brand",
 });
 
+// Backstage's headline face, only for its type sample below.
+const bricolage = Bricolage_Grotesque({
+  subsets: ["latin"],
+  weight: "700",
+  display: "swap",
+});
+
 const KIT_ZIP = "/brand/amajor-brand-kit.zip";
+const BACKSTAGE_KIT_ZIP = "/brand/backstage/backstage-kit.zip";
 
 interface Asset {
   name: string;
@@ -114,6 +123,51 @@ const MARKS: Asset[] = [
   },
 ];
 
+const BACKSTAGE_ASSETS: Asset[] = [
+  {
+    name: "App icon",
+    file: "backstage/backstage-icon",
+    surface: "bg-[#ffe9c2]",
+    use: "First choice anywhere: avatars, app stores, links",
+    preview: "size-28",
+    width: 112,
+    height: 112,
+  },
+  {
+    name: "Mark",
+    file: "backstage/backstage-mark-black",
+    surface: "bg-[#fbf6ec]",
+    use: "One colour, where the tile won't fit. White version in the kit",
+    preview: "size-28",
+    width: 112,
+    height: 112,
+  },
+  {
+    name: "Logo, light",
+    file: "backstage/backstage-logo-light",
+    surface: "bg-[#fbf6ec]",
+    use: "The b and the name on light backgrounds",
+    preview: "h-auto w-[62%]",
+    width: 806,
+    height: 182,
+  },
+  {
+    name: "Logo, dark",
+    file: "backstage/backstage-logo-dark",
+    surface: "bg-[#1c1a1a] dark:bg-[#2a2626]",
+    use: "The b and the name on dark backgrounds",
+    preview: "h-auto w-[62%]",
+    width: 806,
+    height: 182,
+  },
+];
+
+const BACKSTAGE_COLOURS = [
+  { name: "Ink", value: "#1C1A1A", note: "The tile and the name", dark: true },
+  { name: "Paper", value: "#FBF6EC", note: "The b" },
+  { name: "Shutter", value: "#FF5A47", note: "The shutter button, only there" },
+];
+
 const PRODUCTS: {
   name: string;
   line: string;
@@ -123,6 +177,8 @@ const PRODUCTS: {
   surface: string;
   files: { label: string; href: string }[];
   site: { label: string; href: string };
+  /** Anchor of the product's full kit on this page, once it has one. */
+  kit?: string;
 }[] = [
   {
     name: "Ryu",
@@ -144,6 +200,7 @@ const PRODUCTS: {
       { label: "PNG", href: "/brand/backstage-logo.png" },
     ],
     site: { label: "backstage.amajor.ai", href: BACKSTAGE_URL },
+    kit: "#backstage",
   },
   {
     name: "Alchemy",
@@ -313,7 +370,7 @@ export default function BrandPage() {
 
       <Chapter
         index={3}
-        intro="Each product is building its own kit. Until those land, take the logo from here."
+        intro="Each product is building its own kit. Backstage's is ready, at the end of this page. For the others, take the logo from here."
         title="Products"
       >
         <div className="grid gap-3 md:grid-cols-3">
@@ -346,9 +403,19 @@ export default function BrandPage() {
                   <p className="mt-2 text-muted-foreground text-sm leading-relaxed">
                     {product.line}
                   </p>
-                  <p className="mt-3 font-medium text-foreground/70 text-xs">
-                    Full kit coming soon
-                  </p>
+                  {product.kit ? (
+                    <a
+                      className="mt-3 inline-flex w-fit items-center gap-1 font-medium text-foreground text-xs underline-offset-4 hover:underline"
+                      href={product.kit}
+                    >
+                      See the full kit
+                      <ArrowDown className="size-3.5" />
+                    </a>
+                  ) : (
+                    <p className="mt-3 font-medium text-foreground/70 text-xs">
+                      Full kit coming soon
+                    </p>
+                  )}
                   <div className="mt-auto flex flex-wrap items-center gap-1.5 pt-4">
                     {product.files.map((file) => (
                       <DownloadPill
@@ -498,6 +565,60 @@ export default function BrandPage() {
           </a>
           .
         </p>
+      </Chapter>
+
+      <Chapter
+        id="backstage"
+        index={7}
+        intro="A small b that is also a camera. The stem carries the shutter button and the viewfinder, the bowl is the lens."
+        title="Backstage"
+      >
+        <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-3">
+          <a
+            className="inline-flex h-10 items-center gap-2 rounded-full bg-[#1c1a1a] px-5 font-medium text-[#fbf6ec] text-sm transition-opacity hover:opacity-85 dark:bg-[#fbf6ec] dark:text-[#1c1a1a]"
+            download
+            href={BACKSTAGE_KIT_ZIP}
+          >
+            <Download className="size-4" />
+            Download the Backstage kit
+          </a>
+          <p className="text-muted-foreground text-sm">
+            Icon, mark, logo and wordmark, light and dark, as SVG and PNG.
+          </p>
+        </div>
+        <AssetGrid assets={BACKSTAGE_ASSETS} />
+        <div className="mt-3 grid gap-3 rounded-[2rem] bg-foreground/[0.04] p-3 sm:grid-cols-3 dark:bg-white/[0.05]">
+          {BACKSTAGE_COLOURS.map((colour) => (
+            <Swatch
+              dark={colour.dark}
+              key={colour.name}
+              name={colour.name}
+              note={colour.note}
+              style={{ background: colour.value }}
+              value={colour.value}
+            />
+          ))}
+        </div>
+        <FadeIn>
+          <div className="mt-3 flex flex-wrap items-end justify-between gap-6 rounded-3xl bg-[#1c1a1a] p-6 text-[#fbf6ec] sm:p-8 dark:bg-[#2a2626]">
+            <p
+              className={cn(
+                bricolage.className,
+                "font-bold text-[3.25rem] leading-none tracking-[-0.04em] sm:text-[7rem] min-[420px]:text-[3.75rem]"
+              )}
+            >
+              Backstage
+            </p>
+            <div className="max-w-xs">
+              <p className="font-medium text-xl tracking-tight">
+                Bricolage Grotesque
+              </p>
+              <p className="mt-1 text-[#fbf6ec]/70 text-sm">
+                Bold for the name and headlines. Free on Google Fonts.
+              </p>
+            </div>
+          </div>
+        </FadeIn>
       </Chapter>
     </CompanyPage>
   );

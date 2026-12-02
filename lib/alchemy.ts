@@ -14,3 +14,9 @@ export const ALCHEMY_REPO_URL = "https://github.com/amajorai/alchemy";
 // company inbox already used across this site.
 export const ALCHEMY_EARLY_ACCESS_URL =
   "mailto:contact@amajor.ai?subject=Alchemy%20early%20access";
+
+export const ALCHEMY_STATUS_KIND = "beta" as const;
+
+// One line for cards and the home page.
+export const ALCHEMY_SHORT =
+  "Minecraft, TF2 and CS2 servers that sleep when nobody plays.";

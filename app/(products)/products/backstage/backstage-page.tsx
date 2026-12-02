@@ -11,10 +11,11 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { StatusPill } from "@/components/status-pill";
 import { DotGridBackground } from "@/components/ui/dot-grid-background";
 import { FadeIn } from "@/components/ui/fade-in";
 import { StarMark } from "@/components/ui/star-mark";
-import { BACKSTAGE_TAGLINE } from "@/lib/backstage";
+import { BACKSTAGE_STATUS_KIND, BACKSTAGE_TAGLINE } from "@/lib/backstage";
 
 // ── Feature cards ─────────────────────────────────────────────────────────────
 
@@ -345,13 +346,7 @@ export default function BackstagePage() {
                     <h1 className="font-semibold text-3xl tracking-tighter">
                       Backstage
                     </h1>
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 font-medium text-muted-foreground text-xs">
-                      <span className="relative flex size-1.5">
-                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400/75" />
-                        <span className="relative inline-flex size-1.5 rounded-full bg-emerald-400" />
-                      </span>
-                      Available Now
-                    </span>
+                    <StatusPill status={BACKSTAGE_STATUS_KIND} />
                   </div>
                   <p className="text-muted-foreground text-sm">
                     {BACKSTAGE_TAGLINE}

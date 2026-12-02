@@ -7,3 +7,9 @@ export const RYU_PITCH =
 export const RYU_STATUS = "Research Preview";
 
 export const RYU_URL = "https://ryuhq.com";
+
+export const RYU_STATUS_KIND = "preview" as const;
+
+// One line for cards and the home page.
+export const RYU_SHORT =
+  "Run, connect and watch your AI agents on open-source infrastructure.";

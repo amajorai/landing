@@ -26,7 +26,7 @@ export function PageHeader({
   return (
     <div className={className}>
       {eyebrow && (
-        <p className="mb-3 font-mono text-muted-foreground text-xs uppercase tracking-wider">
+        <p className="mb-3 font-medium text-muted-foreground text-xs uppercase tracking-wider">
           {eyebrow}
         </p>
       )}

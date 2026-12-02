@@ -2,27 +2,27 @@
 import Link from "next/link";
 // import { GridScan } from "@/components/GridScan";
 import { HomeHeroCta } from "@/components/home-hero-cta";
-import PixelBlast from "@/components/PixelBlast";
 // import Prism from "@/components/reactbits/prism";
 // import SilkDynamic from "@/components/silk-dynamic";
 // import { TriggerResize } from "@/components/trigger-resize";
+import { HomeProductPanel } from "@/components/home-product-panel";
+import PixelBlast from "@/components/PixelBlast";
 import { CrossMark } from "@/components/ui/cross-mark";
-import { DotGridBackground } from "@/components/ui/dot-grid-background";
 import { FadeIn } from "@/components/ui/fade-in";
 import { PageHeader } from "@/components/ui/page-header";
 import {
   ALCHEMY_EARLY_ACCESS_URL,
-  ALCHEMY_PITCH,
-  ALCHEMY_STATUS,
+  ALCHEMY_SHORT,
+  ALCHEMY_STATUS_KIND,
   ALCHEMY_TAGLINE,
 } from "@/lib/alchemy";
 import {
-  BACKSTAGE_PITCH,
-  BACKSTAGE_STATUS,
+  BACKSTAGE_SHORT,
+  BACKSTAGE_STATUS_KIND,
   BACKSTAGE_TAGLINE,
 } from "@/lib/backstage";
 import { generateMetadata } from "@/lib/metadata";
-import { RYU_PITCH, RYU_STATUS } from "@/lib/ryu";
+import { RYU_SHORT, RYU_STATUS_KIND, RYU_TAGLINE } from "@/lib/ryu";
 
 export const metadata = generateMetadata({
   title: "The foundation for AI agents",
@@ -80,116 +80,28 @@ export default function RootPage() {
             style={{ bottom: 0, right: 0, transform: "translate(50%, 50%)" }}
           />
 
-          {/* Ryu panel */}
-          <Link
-            className="group relative flex flex-col justify-center overflow-hidden border-border border-r border-b border-dashed px-10 py-12 transition-colors duration-200 hover:bg-muted/10"
+          <HomeProductPanel
             href="/products/ryu"
-          >
-            <DotGridBackground
-              className="text-zinc-950 opacity-[0.05] dark:text-white dark:opacity-[0.09]"
-              dotRadius={1}
-              spacing={28}
-            />
-            <div className="relative z-10">
-              <span className="mb-4 inline-flex items-center gap-1.5 px-0 py-1 font-medium text-[10px] text-muted-foreground uppercase tracking-wider">
-                <span className="relative flex size-1.5">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-400/75" />
-                  <span className="relative inline-flex size-1.5 rounded-full bg-amber-400" />
-                </span>
-                {RYU_STATUS}
-              </span>
-              <PageHeader
-                as="div"
-                line1="Ryu"
-                line2="A managed platform for AI agents"
-                size="xl"
-                tag={
-                  <img
-                    alt="Ryu"
-                    className="h-5 w-5 object-contain"
-                    src="/logos/ryu.png"
-                  />
-                }
-              />
-              <p className="mt-3 max-w-xs text-muted-foreground text-sm leading-relaxed">
-                {RYU_PITCH}
-              </p>
-            </div>
-          </Link>
+            line={RYU_SHORT}
+            logo="/logos/ryu.png"
+            name="Ryu"
+            status={RYU_STATUS_KIND}
+            tagline={RYU_TAGLINE}
+          />
 
-          {/* Backstage panel */}
-          <Link
-            className="group relative flex flex-col justify-center overflow-hidden border-border border-r border-b border-dashed px-10 py-12 transition-colors duration-200 hover:bg-muted/10"
+          <HomeProductPanel
             href="/products/backstage"
-          >
-            <DotGridBackground
-              className="text-zinc-950 opacity-[0.05] dark:text-white dark:opacity-[0.09]"
-              dotRadius={1}
-              spacing={28}
-            />
-            <div className="relative z-10">
-              <span className="mb-4 inline-flex items-center gap-1.5 px-0 py-1 font-medium text-[10px] text-muted-foreground uppercase tracking-wider">
-                <span className="relative flex size-1.5">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400/75" />
-                  <span className="relative inline-flex size-1.5 rounded-full bg-emerald-400" />
-                </span>
-                {BACKSTAGE_STATUS}
-              </span>
-              <PageHeader
-                as="div"
-                line1="Backstage"
-                line2={BACKSTAGE_TAGLINE}
-                size="xl"
-                tag={
-                  <img
-                    alt="Backstage"
-                    className="h-5 w-5 object-contain dark:invert"
-                    src="/logos/backstage.png"
-                  />
-                }
-              />
-              <p className="mt-3 max-w-xs text-muted-foreground text-sm leading-relaxed">
-                {BACKSTAGE_PITCH}
-              </p>
-            </div>
-          </Link>
+            line={BACKSTAGE_SHORT}
+            logo="/logos/backstage.png"
+            logoClassName="rounded-[5px]"
+            name="Backstage"
+            status={BACKSTAGE_STATUS_KIND}
+            tagline={BACKSTAGE_TAGLINE}
+          />
 
-          {/* Alchemy panel (beta, early access) */}
-          <div className="group relative flex flex-col justify-center overflow-hidden border-border border-r border-b border-dashed px-10 py-12 transition-colors duration-200 hover:bg-muted/10 sm:col-span-2">
-            <DotGridBackground
-              className="text-zinc-950 opacity-[0.05] dark:text-white dark:opacity-[0.09]"
-              dotRadius={1}
-              spacing={28}
-            />
-            <div className="relative z-10">
-              <span className="mb-4 inline-flex items-center gap-1.5 px-0 py-1 font-medium text-[10px] text-muted-foreground uppercase tracking-wider">
-                <span className="relative flex size-1.5">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sky-400/75" />
-                  <span className="relative inline-flex size-1.5 rounded-full bg-sky-400" />
-                </span>
-                {ALCHEMY_STATUS}
-                <span aria-hidden>·</span>
-                Early access
-              </span>
-              <PageHeader
-                as="div"
-                line1="Alchemy"
-                line2={ALCHEMY_TAGLINE}
-                size="xl"
-                tag={
-                  <img
-                    alt="Alchemy"
-                    className="h-5 w-5 rounded-[5px] object-contain"
-                    height={20}
-                    src="/logos/alchemy.png"
-                    width={20}
-                  />
-                }
-              />
-              <p className="mt-3 max-w-md text-muted-foreground text-sm leading-relaxed">
-                {ALCHEMY_PITCH}
-              </p>
-              <div className="mt-6 flex flex-wrap items-center gap-4">
+          <HomeProductPanel
+            actions={
+              <>
                 <a
                   className="inline-flex h-9 items-center rounded-full bg-foreground px-4 font-medium text-background text-sm transition-opacity hover:opacity-80"
                   href={ALCHEMY_EARLY_ACCESS_URL}
@@ -202,9 +114,18 @@ export default function RootPage() {
                 >
                   Learn more
                 </Link>
-              </div>
-            </div>
-          </div>
+              </>
+            }
+            className="sm:col-span-2"
+            href="/products/alchemy"
+            line={ALCHEMY_SHORT}
+            logo="/logos/alchemy.png"
+            logoClassName="rounded-[5px]"
+            name="Alchemy"
+            status={ALCHEMY_STATUS_KIND}
+            statusNote="Early access"
+            tagline={ALCHEMY_TAGLINE}
+          />
 
           {/* Products panel
           <Link

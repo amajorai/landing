@@ -27,6 +27,8 @@ export const pages = defineCollections({
     title: z.string(),
     description: z.string().optional(),
     cover: z.string().optional(),
+    // Shown under the title of legal pages, for example "3 May 2026".
+    updated: z.string().optional(),
     draft: z.boolean().default(false),
   }),
   postprocess: {

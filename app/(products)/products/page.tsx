@@ -1,21 +1,24 @@
-import Link from "next/link";
 import { GridScan } from "@/components/GridScan";
+import { HomeProductPanel } from "@/components/home-product-panel";
 import { TriggerResize } from "@/components/trigger-resize";
 import { CrossMark } from "@/components/ui/cross-mark";
 import { FadeIn } from "@/components/ui/fade-in";
 import { PageHeader } from "@/components/ui/page-header";
 import {
   ALCHEMY_REPO_URL,
-  ALCHEMY_STATUS,
+  ALCHEMY_SHORT,
+  ALCHEMY_STATUS_KIND,
   ALCHEMY_TAGLINE,
 } from "@/lib/alchemy";
 import {
   BACKSTAGE_REPO_URL,
-  BACKSTAGE_STATUS,
+  BACKSTAGE_SHORT,
+  BACKSTAGE_STATUS_KIND,
   BACKSTAGE_TAGLINE,
 } from "@/lib/backstage";
 import { generateMetadata as genMeta } from "@/lib/metadata";
-import { RYU_STATUS, RYU_TAGLINE, RYU_URL } from "@/lib/ryu";
+import { RYU_SHORT, RYU_STATUS_KIND, RYU_TAGLINE, RYU_URL } from "@/lib/ryu";
+import type { ProductStatus } from "@/lib/status";
 
 export const metadata = genMeta({
   title: "Products",
@@ -40,15 +43,25 @@ export const metadata = genMeta({
   ],
 });
 
-const PRODUCTS = [
+const PRODUCTS: {
+  slug: string;
+  name: string;
+  tagline: string;
+  description: string;
+  status: ProductStatus;
+  statusNote?: string;
+  href: string;
+  externalUrl: string;
+  logo: string;
+  logoClassName: string;
+  cardClassName: string;
+}[] = [
   {
     slug: "ryu",
     name: "Ryu",
     tagline: RYU_TAGLINE,
-    description:
-      "Built on open-source infrastructure. Start without building from scratch, add tools with plugins, and turn your agents into apps. Monitor every run and control what your agents can access.",
-    status: RYU_STATUS,
-    statusType: "upcoming" as const,
+    description: RYU_SHORT,
+    status: RYU_STATUS_KIND,
     href: "/products/ryu",
     externalUrl: RYU_URL,
     logo: "/logos/ryu.png",
@@ -59,24 +72,21 @@ const PRODUCTS = [
     slug: "backstage",
     name: "Backstage",
     tagline: BACKSTAGE_TAGLINE,
-    description:
-      "A free, open-source desktop app for making YouTube thumbnails. Edit with layers, extract frames from video, remove backgrounds with local AI, and generate or remix images with Gemini.",
-    status: BACKSTAGE_STATUS,
-    statusType: "live" as const,
+    description: BACKSTAGE_SHORT,
+    status: BACKSTAGE_STATUS_KIND,
     href: "/products/backstage",
     externalUrl: BACKSTAGE_REPO_URL,
     logo: "/logos/backstage.png",
-    logoClassName: "dark:invert",
+    logoClassName: "rounded-[5px]",
     cardClassName: "",
   },
   {
     slug: "alchemy",
     name: "Alchemy",
     tagline: ALCHEMY_TAGLINE,
-    description:
-      "Deploy Minecraft, Team Fortress 2 and Counter-Strike 2 servers that sleep when nobody plays. Open source under AGPL-3.0. Now in beta, with early access for the hosted service.",
-    status: `${ALCHEMY_STATUS} · Early access`,
-    statusType: "beta" as const,
+    description: ALCHEMY_SHORT,
+    status: ALCHEMY_STATUS_KIND,
+    statusNote: "Early access",
     href: "/products/alchemy",
     externalUrl: ALCHEMY_REPO_URL,
     logo: "/logos/alchemy.png",
@@ -84,12 +94,6 @@ const PRODUCTS = [
     cardClassName: "sm:col-span-2",
   },
 ];
-
-const STATUS_DOT = {
-  live: { ping: "bg-emerald-400/75", dot: "bg-emerald-400" },
-  upcoming: { ping: "bg-amber-400/75", dot: "bg-amber-400" },
-  beta: { ping: "bg-sky-400/75", dot: "bg-sky-400" },
-};
 
 export default function ProductsPage() {
   return (
@@ -149,45 +153,18 @@ export default function ProductsPage() {
               />
 
               {PRODUCTS.map((product) => (
-                <Link
-                  className={`group relative flex flex-col justify-start overflow-hidden border-border border-r border-b border-dashed px-10 py-12 transition-colors duration-200 hover:bg-muted/10 ${product.cardClassName}`}
-                  href={product.href as any}
+                <HomeProductPanel
+                  className={product.cardClassName}
+                  href={product.href}
                   key={product.slug}
-                >
-                  <div className="relative z-10">
-                    <span className="mb-5 inline-flex items-center gap-1.5 px-0 py-1 font-medium text-[10px] text-muted-foreground uppercase tracking-wider">
-                      <span className="relative flex size-1.5">
-                        <span
-                          className={`absolute inline-flex h-full w-full animate-ping rounded-full ${STATUS_DOT[product.statusType].ping}`}
-                        />
-                        <span
-                          className={`relative inline-flex size-1.5 rounded-full ${STATUS_DOT[product.statusType].dot}`}
-                        />
-                      </span>
-                      {product.status}
-                    </span>
-                    <PageHeader
-                      as="div"
-                      line1={product.name}
-                      line2={product.tagline}
-                      size="xl"
-                      tag={
-                        product.logo && (
-                          <img
-                            alt={product.name}
-                            className={`h-5 w-5 object-contain ${product.logoClassName}`}
-                            src={product.logo}
-                          />
-                        )
-                      }
-                    />
-                    {product.description && (
-                      <p className="mt-3 max-w-xs text-muted-foreground text-sm leading-relaxed">
-                        {product.description}
-                      </p>
-                    )}
-                  </div>
-                </Link>
+                  line={product.description}
+                  logo={product.logo}
+                  logoClassName={product.logoClassName}
+                  name={product.name}
+                  status={product.status}
+                  statusNote={product.statusNote}
+                  tagline={product.tagline}
+                />
               ))}
             </div>
           </div>

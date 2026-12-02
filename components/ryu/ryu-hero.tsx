@@ -3,6 +3,7 @@
 import { Check, ExternalLink, Pause, ShieldCheck } from "lucide-react";
 import { useEffect, useState } from "react";
 import { GridScan } from "@/components/GridScan";
+import { StatusPill } from "@/components/status-pill";
 import { TriggerResize } from "@/components/trigger-resize";
 import { Button } from "@/components/ui/button";
 import { CornerMark } from "@/components/ui/corner-mark";
@@ -10,7 +11,7 @@ import { DotGridBackground } from "@/components/ui/dot-grid-background";
 import { FadeIn } from "@/components/ui/fade-in";
 import { PageHeader } from "@/components/ui/page-header";
 import { StarMark } from "@/components/ui/star-mark";
-import { RYU_PITCH, RYU_STATUS, RYU_TAGLINE, RYU_URL } from "@/lib/ryu";
+import { RYU_PITCH, RYU_STATUS_KIND, RYU_TAGLINE, RYU_URL } from "@/lib/ryu";
 
 const RUNS = [
   {
@@ -127,13 +128,7 @@ export default function RyuHero() {
         <div className="relative mx-auto max-w-5xl px-6 py-20 lg:py-14">
           <div className="relative z-10 mx-auto">
             <FadeIn duration={0.4}>
-              <span className="mb-5 inline-flex items-center gap-1.5 font-medium text-[10px] text-muted-foreground uppercase tracking-wider">
-                <span className="relative flex size-1.5">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-400/75" />
-                  <span className="relative inline-flex size-1.5 rounded-full bg-amber-400" />
-                </span>
-                {RYU_STATUS}
-              </span>
+              <StatusPill className="mb-5" status={RYU_STATUS_KIND} />
             </FadeIn>
 
             <FadeIn direction="down" duration={0.6}>

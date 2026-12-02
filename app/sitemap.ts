@@ -22,6 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/products/alchemy` },
     { url: `${baseUrl}/consultancy` },
     { url: `${baseUrl}/compare` },
+    { url: `${baseUrl}/brand` },
   ];
 
   offeringsConfig.forEach((offering) => {

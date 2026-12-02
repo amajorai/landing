@@ -10,6 +10,7 @@ import {
   Server,
 } from "lucide-react";
 import Link from "next/link";
+import { StatusPill } from "@/components/status-pill";
 import { DotGridBackground } from "@/components/ui/dot-grid-background";
 import { FadeIn } from "@/components/ui/fade-in";
 import { StarMark } from "@/components/ui/star-mark";
@@ -17,7 +18,7 @@ import {
   ALCHEMY_EARLY_ACCESS_URL,
   ALCHEMY_PITCH,
   ALCHEMY_REPO_URL,
-  ALCHEMY_STATUS,
+  ALCHEMY_STATUS_KIND,
   ALCHEMY_TAGLINE,
 } from "@/lib/alchemy";
 
@@ -63,15 +64,7 @@ const FEATURES: { title: string; description: string; icon: LucideIcon }[] = [
 ];
 
 function BetaBadge() {
-  return (
-    <span className="inline-flex items-center gap-1.5 px-3 py-1 font-medium text-muted-foreground text-xs">
-      <span className="relative flex size-1.5">
-        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sky-400/75" />
-        <span className="relative inline-flex size-1.5 rounded-full bg-sky-400" />
-      </span>
-      {ALCHEMY_STATUS} · Early access
-    </span>
-  );
+  return <StatusPill note="Early access" status={ALCHEMY_STATUS_KIND} />;
 }
 
 function EarlyAccessButton({ label }: { label: string }) {

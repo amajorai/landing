@@ -3,16 +3,23 @@ import { notFound } from "next/navigation";
 import { mdxComponents } from "@/components/content/mdx-components";
 import { FadeIn } from "@/components/ui/fade-in";
 import { PageToc } from "@/components/ui/page-toc";
-import { getPage, getPages, tocToHeadings } from "@/lib/content";
+import {
+  DEDICATED_PAGE_SLUGS,
+  getPage,
+  getPages,
+  tocToHeadings,
+} from "@/lib/content";
 import { generatePageMetadata } from "@/lib/metadata";
 
 export const revalidate = 3600;
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return getPages().map((page) => ({
-    slug: page.slug,
-  }));
+  return getPages()
+    .filter((page) => !DEDICATED_PAGE_SLUGS.has(page.slug))
+    .map((page) => ({
+      slug: page.slug,
+    }));
 }
 
 export async function generateMetadata({

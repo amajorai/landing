@@ -1,6 +1,6 @@
 import { GoogleAnalytics } from "@next/third-parties/google";
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import { Toaster } from "sileo";
 import { AgentationProvider } from "@/components/agentation-provider";
 import { PlausibleWrapper } from "@/components/analytics/plausible-provider";
@@ -25,6 +25,14 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+});
+
+// Display face for the company story pages and the brand kit.
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-instrument-serif",
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
 });
 
 import { generateMetadata, siteConfig } from "@/lib/metadata";
@@ -75,7 +83,11 @@ export default function RootLayout({
   const products = getNavProducts();
   return (
     <PlausibleWrapper>
-      <html className={`${geistSans.variable} ${geistMono.variable}`} lang="en">
+      <html
+        className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable}`}
+        lang="en"
+        suppressHydrationWarning
+      >
         <head>
           <SEO />
         </head>

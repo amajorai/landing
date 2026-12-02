@@ -164,6 +164,8 @@
 
   --font-heading: var(--font-sans);
 
+  --font-display: var(--font-instrument-serif), ui-serif, Georgia, serif;
+
   --radius-2xl: calc(var(--radius) * 1.8);
 
   --radius-3xl: calc(var(--radius) * 2.2);
@@ -421,4 +423,63 @@ textarea,
 
 .animate-marquee:hover {
   animation-play-state: paused;
+}
+
+/* 2026 accent. Small elements show it at 4x size, drifting slowly, so only a
+   couple of its colours are visible at once. */
+.am-accent {
+  background-image:
+    radial-gradient(
+      120% 95% at 50% 12%,
+      rgba(255, 255, 255, 0.32) 0%,
+      rgba(255, 255, 255, 0.08) 40%,
+      rgba(255, 255, 255, 0) 58%
+    ),
+    linear-gradient(
+      90deg in oklch,
+      oklch(0.831 0.139 72) 0%,
+      oklch(0.699 0.226 351.9) 14%,
+      oklch(0.674 0.289 320.6) 29%,
+      oklch(0.649 0.189 276) 43%,
+      oklch(0.878 0.138 202.9) 57%,
+      oklch(0.896 0.184 152.9) 71%,
+      oklch(0.938 0.2 122.8) 86%,
+      oklch(0.831 0.139 72) 100%
+    );
+  background-size:
+    100% 100%,
+    400% 100%;
+  animation: am-accent-drift 24s ease-in-out infinite alternate;
+}
+
+.am-accent-wide {
+  background-size:
+    100% 100%,
+    160% 100%;
+}
+
+/* Big panels: about three colours in view at once. */
+.am-accent-cta {
+  background-size:
+    100% 100%,
+    260% 100%;
+}
+
+@keyframes am-accent-drift {
+  from {
+    background-position:
+      0 0,
+      0% 50%;
+  }
+  to {
+    background-position:
+      0 0,
+      100% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .am-accent {
+    animation: none;
+  }
 }

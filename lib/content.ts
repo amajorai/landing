@@ -180,3 +180,16 @@ export function markdownToSpeechText(markdown: string): string {
   const cut = markdown.search(/^#{1,6}\s+references\s*$/im);
   return markdownToPlainText(cut === -1 ? markdown : markdown.slice(0, cut));
 }
+
+/**
+ * Pages in content/pages that have their own designed route. The generic
+ * [slug] route skips them; their MDX stays the source for metadata, the
+ * sitemap and (for legal pages) the body text.
+ */
+export const DEDICATED_PAGE_SLUGS = new Set([
+  "about",
+  "manifesto",
+  "story",
+  "terms",
+  "privacy",
+]);

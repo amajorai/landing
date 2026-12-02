@@ -19,11 +19,18 @@ import {
 import { generateMetadata as genMeta } from "@/lib/metadata";
 import { RYU_SHORT, RYU_STATUS_KIND, RYU_TAGLINE, RYU_URL } from "@/lib/ryu";
 import type { ProductStatus } from "@/lib/status";
+import {
+  UPDATENIGHT_LOGO,
+  UPDATENIGHT_SHORT,
+  UPDATENIGHT_STATUS_KIND,
+  UPDATENIGHT_TAGLINE,
+  UPDATENIGHT_URL,
+} from "@/lib/updatenight";
 
 export const metadata = genMeta({
   title: "Products",
   description:
-    "Products from A Major: Ryu, a managed platform for AI agents, Backstage, the open-source YouTube thumbnail maker, and Alchemy, open-source game server hosting, now in beta.",
+    "Products from A Major: Ryu, a managed platform for AI agents, Backstage, the open-source YouTube thumbnail maker, Alchemy, open-source game server hosting, and Update Night, AI news next to build updates from people making software. Alchemy and Update Night are in beta.",
   url: "/products",
   tags: [
     "AI agents",
@@ -39,6 +46,8 @@ export const metadata = genMeta({
     "YouTube thumbnail maker",
     "Alchemy",
     "game server hosting",
+    "Update Night",
+    "AI news",
     "A Major Products",
   ],
 });
@@ -91,7 +100,19 @@ const PRODUCTS: {
     externalUrl: ALCHEMY_REPO_URL,
     logo: "/logos/alchemy.png",
     logoClassName: "rounded-[5px]",
-    cardClassName: "sm:col-span-2",
+    cardClassName: "",
+  },
+  {
+    slug: "updatenight",
+    name: "Update Night",
+    tagline: UPDATENIGHT_TAGLINE,
+    description: UPDATENIGHT_SHORT,
+    status: UPDATENIGHT_STATUS_KIND,
+    href: UPDATENIGHT_URL,
+    externalUrl: UPDATENIGHT_URL,
+    logo: UPDATENIGHT_LOGO,
+    logoClassName: "rounded-[5px]",
+    cardClassName: "",
   },
 ];
 

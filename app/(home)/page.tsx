@@ -23,11 +23,18 @@ import {
 } from "@/lib/backstage";
 import { generateMetadata } from "@/lib/metadata";
 import { RYU_SHORT, RYU_STATUS_KIND, RYU_TAGLINE } from "@/lib/ryu";
+import {
+  UPDATENIGHT_LOGO,
+  UPDATENIGHT_SHORT,
+  UPDATENIGHT_STATUS_KIND,
+  UPDATENIGHT_TAGLINE,
+  UPDATENIGHT_URL,
+} from "@/lib/updatenight";
 
 export const metadata = generateMetadata({
   title: "The foundation for AI agents",
   description:
-    "A Major is a company building the foundation for AI agents, a software company for the agent era. We build Ryu, Backstage and Alchemy, now in beta.",
+    "A Major is a company building the foundation for AI agents, a software company for the agent era. We build Ryu and Backstage, plus Alchemy and Update Night, now in beta.",
   url: "/",
 });
 
@@ -116,7 +123,6 @@ export default function RootPage() {
                 </Link>
               </>
             }
-            className="sm:col-span-2"
             href="/products/alchemy"
             line={ALCHEMY_SHORT}
             logo="/logos/alchemy.png"
@@ -125,6 +131,16 @@ export default function RootPage() {
             status={ALCHEMY_STATUS_KIND}
             statusNote="Early access"
             tagline={ALCHEMY_TAGLINE}
+          />
+
+          <HomeProductPanel
+            href={UPDATENIGHT_URL}
+            line={UPDATENIGHT_SHORT}
+            logo={UPDATENIGHT_LOGO}
+            logoClassName="rounded-[5px]"
+            name="Update Night"
+            status={UPDATENIGHT_STATUS_KIND}
+            tagline={UPDATENIGHT_TAGLINE}
           />
 
           {/* Products panel

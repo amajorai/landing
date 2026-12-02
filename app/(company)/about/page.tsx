@@ -19,6 +19,12 @@ import { getPage } from "@/lib/content";
 import { generatePageMetadata } from "@/lib/metadata";
 import { RYU_SHORT, RYU_STATUS_KIND } from "@/lib/ryu";
 import type { ProductStatus } from "@/lib/status";
+import {
+  UPDATENIGHT_LOGO,
+  UPDATENIGHT_SHORT,
+  UPDATENIGHT_STATUS_KIND,
+  UPDATENIGHT_URL,
+} from "@/lib/updatenight";
 
 export function generateMetadata(): Metadata {
   const result = getPage("about");
@@ -55,6 +61,14 @@ const PRODUCTS: {
     logoClassName: "rounded-[5px]",
     status: ALCHEMY_STATUS_KIND,
     href: "/products/alchemy",
+  },
+  {
+    name: "Update Night",
+    line: UPDATENIGHT_SHORT,
+    logo: UPDATENIGHT_LOGO,
+    logoClassName: "rounded-[5px]",
+    status: UPDATENIGHT_STATUS_KIND,
+    href: UPDATENIGHT_URL,
   },
 ];
 
@@ -112,7 +126,7 @@ export default function AboutPage() {
         intro="Products we ship under our own name, built to the same standard."
         title="What we make"
       >
-        <div className="grid gap-3 sm:grid-cols-3">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {PRODUCTS.map((product, i) => (
             <FadeIn delay={i * 0.06} key={product.name}>
               <Link

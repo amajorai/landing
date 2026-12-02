@@ -5,7 +5,7 @@
 
 # A Major
 
-A Major is a company building the foundation for AI agents, a software company for the agent era, based in Singapore. We build Ryu, Backstage and Alchemy.
+A Major is a company building the foundation for AI agents, a software company for the agent era, based in Singapore. We build Ryu, Backstage, Alchemy and Update Night.
 
 **Website:** https://amajor.ai
 **Email:** contact@amajor.ai

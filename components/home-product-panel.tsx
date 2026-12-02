@@ -73,10 +73,19 @@ export function HomeProductPanel(props: HomeProductPanelProps) {
     />
   );
   if (props.actions) {
+    // Links can't nest, so the whole card is covered by one link and the
+    // extra actions sit above it.
     return (
       <div className={base}>
         {dots}
-        <PanelBody {...props} />
+        <Link
+          aria-label={props.name}
+          className="absolute inset-0 z-[5]"
+          href={props.href as never}
+        />
+        <div className="pointer-events-none relative z-10 [&_a]:pointer-events-auto [&_button]:pointer-events-auto">
+          <PanelBody {...props} />
+        </div>
       </div>
     );
   }

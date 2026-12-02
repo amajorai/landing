@@ -1,6 +1,6 @@
 # A Major
 
-A Major is a company building the foundation for AI agents, a software company for the agent era, based in Singapore. We build Ryu, Backstage and Alchemy.
+A Major is a company building the foundation for AI agents, a software company for the agent era, based in Singapore. We build Ryu, Backstage, Alchemy and Update Night.
 
 ## Ryu
 
@@ -35,7 +35,7 @@ Alchemy is an open-source game server hosting platform. Deploy Minecraft, Team F
 
 > Most AI agents didn't deliver. We build the ones that do.
 
-- [Products](https://amajor.ai/products): All A Major products, including Ryu, Backstage and Alchemy
+- [Products](https://amajor.ai/products): All A Major products, including Ryu, Backstage, Alchemy and Update Night
 
 ---
 

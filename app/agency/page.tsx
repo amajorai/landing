@@ -143,7 +143,7 @@ export default function AgencyPage() {
       <FadeIn>
         <section className="scroll-mt-24 pt-10 pb-16 md:pt-14 md:pb-20">
           <div className="mb-6 px-6">
-            <h2 className="font-medium text-2xl tracking-tighter">
+            <h2 className="text-balance font-display text-4xl leading-[1.02] tracking-tight sm:text-[2.75rem]">
               We ship. Constantly.
             </h2>
             <p className="mt-2 max-w-xl text-muted-foreground text-sm leading-relaxed">

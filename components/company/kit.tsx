@@ -152,6 +152,103 @@ export function Tile({
   );
 }
 
+/**
+ * The brand's surfaces. The same fills hold the logos and swatches on /brand,
+ * so the company pages read as pages of the same book.
+ */
+export const SURFACES = {
+  ink: "bg-zinc-950 text-white",
+  paper: "bg-white text-zinc-950 dark:bg-zinc-800 dark:text-white",
+  dither: "bg-[#B497CF] text-zinc-950",
+  accent: "am-accent am-accent-cta text-zinc-950",
+} as const;
+
+export type Surface = keyof typeof SURFACES;
+
+/**
+ * A plate, like the asset cards on /brand: one object on a coloured surface,
+ * with a short caption under it.
+ */
+export function Plate({
+  surface,
+  art,
+  title,
+  note,
+  aside,
+  footer,
+  aspect = "aspect-[16/10]",
+  delay = 0,
+  className,
+  artClassName,
+}: {
+  surface: Surface | string;
+  art: ReactNode;
+  title: ReactNode;
+  note?: ReactNode;
+  /** Sits to the right of the title, such as a status pill. */
+  aside?: ReactNode;
+  footer?: ReactNode;
+  aspect?: string;
+  delay?: number;
+  className?: string;
+  artClassName?: string;
+}) {
+  const fill = surface in SURFACES ? SURFACES[surface as Surface] : surface;
+  return (
+    <FadeIn className="h-full" delay={delay}>
+      <div
+        className={cn(
+          "flex h-full flex-col rounded-3xl bg-foreground/[0.04] p-3 dark:bg-white/[0.05]",
+          className
+        )}
+      >
+        <div
+          className={cn(
+            "relative flex items-center justify-center overflow-hidden rounded-[1.25rem] p-6",
+            aspect,
+            fill,
+            artClassName
+          )}
+        >
+          {art}
+        </div>
+        <div className="flex grow flex-col px-3 pt-4 pb-2">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+            <p className="font-medium text-sm">{title}</p>
+            {aside}
+          </div>
+          {note ? (
+            <div className="mt-1 text-muted-foreground text-sm leading-relaxed">
+              {note}
+            </div>
+          ) : null}
+          {footer ? <div className="mt-auto pt-4">{footer}</div> : null}
+        </div>
+      </div>
+    </FadeIn>
+  );
+}
+
+/** A big serif line set on a plate. */
+export function PlateWord({
+  children,
+  className,
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <p
+      className={cn(
+        "text-balance text-center font-display text-[2.6rem] leading-[0.95] tracking-tight sm:text-5xl",
+        className
+      )}
+    >
+      {children}
+    </p>
+  );
+}
+
 /** A row of large numbers with short labels. */
 export function StatRow({
   stats,

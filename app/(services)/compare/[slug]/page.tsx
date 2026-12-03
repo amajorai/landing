@@ -195,7 +195,7 @@ export default async function ComparePage({
         {/* Score summary */}
         <FadeIn>
           <section className="-mx-6" id="summary">
-            <h2 className="mb-6 px-6 font-semibold text-xl">
+            <h2 className="mb-6 px-6 font-display text-3xl tracking-tight sm:text-4xl">
               Head-to-head summary
             </h2>
             <div className="grid grid-cols-3 border-border border-t border-l border-dashed">
@@ -222,7 +222,7 @@ export default async function ComparePage({
         {/* Comparison table */}
         <FadeIn>
           <section className="-mx-6" id="comparison">
-            <h2 className="mb-6 px-6 font-semibold text-xl">
+            <h2 className="mb-6 px-6 font-display text-3xl tracking-tight sm:text-4xl">
               Detailed comparison
             </h2>
             <div className="border-border border-t border-dashed">
@@ -272,7 +272,9 @@ export default async function ComparePage({
         {/* Our verdict */}
         <FadeIn>
           <section className="-mx-6" id="verdict">
-            <h2 className="mb-6 px-6 font-semibold text-xl">Our verdict</h2>
+            <h2 className="mb-6 px-6 font-display text-3xl tracking-tight sm:text-4xl">
+              Our verdict
+            </h2>
             <div className="border-border border-y border-dashed p-6">
               <div className="mb-2 font-semibold">
                 {comparison.verdict === "tie"
@@ -289,7 +291,7 @@ export default async function ComparePage({
         {/* When to choose each */}
         <FadeIn>
           <section className="-mx-6" id="when-to-choose">
-            <h2 className="mb-6 px-6 font-semibold text-xl">
+            <h2 className="mb-6 px-6 font-display text-3xl tracking-tight sm:text-4xl">
               When to choose each
             </h2>
             <div className="grid grid-cols-1 border-border border-t border-l border-dashed sm:grid-cols-2">
@@ -333,7 +335,7 @@ export default async function ComparePage({
         {comparison.faq.length > 0 && (
           <FadeIn>
             <section className="-mx-6" id="faq">
-              <h2 className="mb-6 px-6 font-semibold text-xl">
+              <h2 className="mb-6 px-6 font-display text-3xl tracking-tight sm:text-4xl">
                 Frequently asked questions
               </h2>
               <div className="border-border border-y border-dashed">
@@ -370,7 +372,9 @@ export default async function ComparePage({
         {comparison.relatedSlugs.length > 0 && (
           <FadeIn>
             <section id="related-services">
-              <h2 className="mb-2 font-semibold text-xl">Related services</h2>
+              <h2 className="mb-2 font-display text-3xl tracking-tight sm:text-4xl">
+                Related services
+              </h2>
               <p className="mb-6 text-muted-foreground text-sm">
                 We build with both {comparison.nameA} and {comparison.nameB}.
                 View our service pages for more detail.

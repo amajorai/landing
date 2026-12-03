@@ -89,7 +89,9 @@ export default function ComparePage() {
         <FadeIn>
           <section className="space-y-6">
             <div>
-              <h2 className="font-semibold text-xl">Stacks &amp; Frameworks</h2>
+              <h2 className="font-display text-3xl tracking-tight sm:text-4xl">
+                Stacks &amp; Frameworks
+              </h2>
               <p className="mt-1 text-muted-foreground text-sm">
                 1-on-1 comparisons of popular web frameworks, databases, and
                 deployment platforms.
@@ -144,7 +146,9 @@ export default function ComparePage() {
         <FadeIn>
           <section className="space-y-6">
             <div>
-              <h2 className="font-semibold text-xl">Large Language Models</h2>
+              <h2 className="font-display text-3xl tracking-tight sm:text-4xl">
+                Large Language Models
+              </h2>
               <p className="mt-1 text-muted-foreground text-sm">
                 Proprietary models (Claude, GPT, Gemini, Grok) and open-weight
                 models (Llama 4, DeepSeek V3.2, Gemma 4, MiniMax M2.5, Mistral,
@@ -186,7 +190,9 @@ export default function ComparePage() {
         <FadeIn>
           <section className="space-y-6">
             <div>
-              <h2 className="font-semibold text-xl">AI Agents</h2>
+              <h2 className="font-display text-3xl tracking-tight sm:text-4xl">
+                AI Agents
+              </h2>
               <p className="mt-1 text-muted-foreground text-sm">
                 Coding agents compared on SWE-bench Verified, and the full Claw
                 ecosystem of self-hosted personal AI assistants (OpenClaw,

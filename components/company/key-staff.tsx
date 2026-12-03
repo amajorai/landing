@@ -54,10 +54,13 @@ function playTone(ctx: AudioContext, freq: number, at: number, length: number) {
 export function KeyStaff({
   className,
   compact = false,
+  tone = "auto",
 }: {
   className?: string;
   /** Hide the caption under the button. */
   compact?: boolean;
+  /** "ink" keeps the staff black on a light plate in both themes. */
+  tone?: "auto" | "ink";
 }) {
   const [lit, setLit] = useState<boolean[]>([false, false, false]);
   const ctxRef = useRef<AudioContext | null>(null);
@@ -119,7 +122,10 @@ export function KeyStaff({
     <div className={cn("flex flex-col items-start gap-4", className)}>
       <svg
         aria-label="The key of A major on a staff: three sharps, then the notes A, C sharp and E"
-        className="h-auto w-full max-w-[360px] text-foreground"
+        className={cn(
+          "h-auto w-full max-w-[360px]",
+          tone === "ink" ? "text-zinc-950" : "text-foreground"
+        )}
         role="img"
         viewBox="0 0 360 140"
       >
@@ -135,7 +141,7 @@ export function KeyStaff({
           />
         ))}
         <image
-          className="dark:invert"
+          className={tone === "ink" ? undefined : "dark:invert"}
           height="44"
           href="/logos/amajor-submark.svg"
           width="44"
@@ -181,7 +187,12 @@ export function KeyStaff({
         {playing ? "Playing A major" : "Hear the key"}
       </button>
       {compact ? null : (
-        <p className="max-w-xs text-muted-foreground text-xs leading-relaxed">
+        <p
+          className={cn(
+            "max-w-xs text-xs leading-relaxed",
+            tone === "ink" ? "text-zinc-950/70" : "text-muted-foreground"
+          )}
+        >
           Three sharps, one chord. Every instrument tunes to it.
         </p>
       )}

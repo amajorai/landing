@@ -235,7 +235,7 @@ export default function AlchemyPage() {
             className="pointer-events-none absolute inset-0 z-0 opacity-30 [background:radial-gradient(125%_125%_at_50%_0%,transparent_40%,var(--color-sky-600),var(--color-white)_100%)] dark:opacity-100"
           />
           <div className="relative z-10 mx-auto max-w-5xl px-6 text-center">
-            <h2 className="font-medium text-2xl tracking-tighter">
+            <h2 className="text-balance font-display text-4xl leading-[1.02] tracking-tight sm:text-[2.75rem]">
               Alchemy is in beta.
             </h2>
             <p className="mt-4 text-muted-foreground">

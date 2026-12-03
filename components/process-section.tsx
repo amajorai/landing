@@ -307,7 +307,9 @@ export default function ProcessSection() {
     >
       <div className="mb-6 px-6">
         <FadeIn duration={0.4}>
-          <h2 className="font-medium text-2xl tracking-tighter">How we work</h2>
+          <h2 className="text-balance font-display text-4xl leading-[1.02] tracking-tight sm:text-[2.75rem]">
+            How we work
+          </h2>
         </FadeIn>
       </div>
 

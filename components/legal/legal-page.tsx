@@ -8,13 +8,14 @@ import { LegalInlineToc, LegalToc } from "@/components/legal/legal-toc";
 import { getMarkdown, getPage, tocToHeadings } from "@/lib/content";
 import { siteConfig } from "@/lib/metadata";
 
-// Legal pages follow the ryuhq.com terms layout: a large title, the update
+// Legal pages use the company pages' type (serif titles, the lavender lead
+// plate) on the ryuhq.com terms layout: a large title, the update
 // date, page actions, then a reading column with a contents rail beside it
 // on wide screens. The legal wording comes unchanged from content/pages.
 
 function LegalLead({ children }: { icon?: string; children: ReactNode }) {
   return (
-    <div className="mb-10 text-foreground text-lg leading-8 [&>*:last-child]:mb-0 [&_p]:text-foreground">
+    <div className="mb-10 rounded-3xl bg-[#B497CF] p-6 text-lg text-zinc-950 leading-8 sm:p-8 [&>*:last-child]:mb-0 [&_a]:text-zinc-950 [&_p]:text-zinc-950">
       {children}
     </div>
   );
@@ -25,7 +26,7 @@ const legalComponents: MDXComponents = {
   h2: (props) => (
     <Heading
       as="h2"
-      className="mt-12 mb-4 scroll-mt-28 text-2xl tracking-tight md:text-[1.7rem]"
+      className="mt-14 mb-4 scroll-mt-28 font-display font-normal text-4xl tracking-tight md:text-[2.6rem]"
       {...props}
     />
   ),
@@ -73,8 +74,11 @@ export async function LegalPage({ slug }: { slug: string }) {
     <main className="mx-auto w-full max-w-2xl px-6 pt-24 pb-24 md:pt-32 xl:grid xl:max-w-[66rem] xl:grid-cols-[minmax(0,42rem)_17rem] xl:gap-20">
       <article className="min-w-0">
         <header className="mb-12">
-          <h1 className="text-pretty font-medium text-5xl leading-[1.05] tracking-tighter md:text-6xl">
+          <h1 className="text-pretty font-display text-[3.4rem] leading-[0.95] tracking-tight sm:text-7xl">
             {page.title}
+            <span className="mt-2 block text-[0.62em] text-muted-foreground italic leading-[1.02]">
+              A Major Pte. Ltd.
+            </span>
           </h1>
           {updated ? (
             <p className="mt-4 text-muted-foreground text-sm">

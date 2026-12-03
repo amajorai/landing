@@ -223,7 +223,7 @@ export default function ContentSection() {
       />
       <div className="mx-auto max-w-5xl px-6">
         <FadeIn duration={0.4}>
-          <h2 className="relative z-10 font-medium text-2xl tracking-tighter">
+          <h2 className="relative z-10 text-balance font-display text-4xl leading-[1.02] tracking-tight sm:text-[2.75rem]">
             Who we are
           </h2>
         </FadeIn>

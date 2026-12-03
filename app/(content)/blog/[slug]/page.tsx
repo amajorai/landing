@@ -100,7 +100,7 @@ export default async function BlogPostPage({
       <FadeIn delay={0.1}>
         <header className="mb-4 space-y-4">
           <div className="flex items-start justify-between gap-2">
-            <h1 className="font-medium text-3xl tracking-tight md:text-4xl">
+            <h1 className="text-balance font-display text-4xl leading-[1.02] tracking-tight md:text-5xl">
               {post.title}
             </h1>
             <BlogLLMMenu

@@ -153,7 +153,9 @@ export default function ServicesPage() {
         {/* Core services grid */}
         <FadeIn>
           <section className="mb-16" id="our-services">
-            <h2 className="mb-2 font-semibold text-xl">What we build</h2>
+            <h2 className="mb-2 font-display text-3xl tracking-tight sm:text-4xl">
+              What we build
+            </h2>
             <p className="mb-4 text-muted-foreground text-sm">
               End-to-end software development services, from web design to
               enterprise platforms.
@@ -193,7 +195,9 @@ export default function ServicesPage() {
         {/* Specialist services */}
         <FadeIn>
           <section className="mb-16" id="specialist-services">
-            <h2 className="mb-2 font-semibold text-xl">Specialist services</h2>
+            <h2 className="mb-2 font-display text-3xl tracking-tight sm:text-4xl">
+              Specialist services
+            </h2>
             <p className="mb-4 text-muted-foreground text-sm">
               Targeted services for specific business needs, from platform
               migrations to API integrations to startup-speed development.
@@ -230,7 +234,10 @@ export default function ServicesPage() {
         {/* Technology stack grid */}
         <FadeIn>
           <div className="mb-6">
-            <h2 className="font-semibold text-xl" id="tech-stack">
+            <h2
+              className="font-display text-3xl tracking-tight sm:text-4xl"
+              id="tech-stack"
+            >
               Technology expertise
             </h2>
             <p className="mt-2 text-muted-foreground text-sm">
@@ -271,7 +278,7 @@ export default function ServicesPage() {
         {/* Bottom SEO content */}
         <FadeIn>
           <section className="mb-16 max-w-3xl space-y-4 text-muted-foreground text-sm leading-relaxed">
-            <h2 className="font-semibold text-foreground text-xl">
+            <h2 className="font-display text-3xl text-foreground tracking-tight sm:text-4xl">
               Why businesses choose A Major
             </h2>
             <p>
@@ -301,7 +308,7 @@ export default function ServicesPage() {
         {/* Compare section */}
         <FadeIn>
           <section className="mb-16">
-            <h2 className="mb-2 font-semibold text-xl">
+            <h2 className="mb-2 font-display text-3xl tracking-tight sm:text-4xl">
               Not sure which to choose?
             </h2>
             <p className="mb-4 text-muted-foreground text-sm">

@@ -121,7 +121,7 @@ export default function StatsSection() {
       />
       <div className="mx-auto mb-6 max-w-5xl px-6">
         <div className="relative z-10 max-w-xl space-y-3">
-          <h2 className="font-medium text-2xl tracking-tighter">
+          <h2 className="text-balance font-display text-4xl leading-[1.02] tracking-tight sm:text-[2.75rem]">
             Why businesses choose us
           </h2>
           <p className="text-muted-foreground">

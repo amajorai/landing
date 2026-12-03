@@ -442,7 +442,9 @@ export function TechPageLayout({ service }: TechPageLayoutProps) {
       {isOffering && service.targetAudience && (
         <FadeIn>
           <section className="-mx-6 scroll-mt-24" id="who-this-is-for">
-            <h2 className="mb-6 px-6 font-semibold text-xl">Who this is for</h2>
+            <h2 className="mb-6 px-6 font-display text-3xl tracking-tight sm:text-4xl">
+              Who this is for
+            </h2>
             <div className="grid grid-cols-1 border-border border-t border-l border-dashed sm:grid-cols-2">
               {(service.targetAudience === "businesses" ||
                 service.targetAudience === "both") && (
@@ -599,7 +601,9 @@ export function TechPageLayout({ service }: TechPageLayoutProps) {
       {service.pricingNote && isOffering && (
         <FadeIn>
           <section className="-mx-6 scroll-mt-24" id="pricing">
-            <h2 className="mb-6 px-6 font-semibold text-xl">Pricing guide</h2>
+            <h2 className="mb-6 px-6 font-display text-3xl tracking-tight sm:text-4xl">
+              Pricing guide
+            </h2>
             <div className="border-border border-y border-dashed">
               <div className="flex items-start gap-4 px-6 py-6">
                 <DollarSign className="mt-0.5 h-5 w-5 shrink-0 text-emerald-500" />
@@ -623,7 +627,10 @@ export function TechPageLayout({ service }: TechPageLayoutProps) {
       {service.faq && service.faq.length > 0 && (
         <FadeIn>
           <section className="-mx-6">
-            <h2 className="mb-6 px-6 font-semibold text-xl" id="faq">
+            <h2
+              className="mb-6 px-6 font-display text-3xl tracking-tight sm:text-4xl"
+              id="faq"
+            >
               Frequently asked questions
             </h2>
             <div className="border-border border-y border-dashed">

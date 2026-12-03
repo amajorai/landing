@@ -50,7 +50,7 @@ export default function CallToAction() {
       />
       <div className="relative z-10 mx-auto max-w-5xl px-6">
         <div className="text-center">
-          <h2 className="font-medium text-2xl tracking-tighter">
+          <h2 className="text-balance font-display text-4xl leading-[1.02] tracking-tight sm:text-[2.75rem]">
             Ready to build something that works?
           </h2>
           <p className="mt-4 text-muted-foreground">

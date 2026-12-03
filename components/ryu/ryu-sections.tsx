@@ -60,7 +60,9 @@ function SectionHeading({
   return (
     <div className="mb-6 px-6">
       <FadeIn duration={0.4}>
-        <h2 className="font-medium text-2xl tracking-tighter">{title}</h2>
+        <h2 className="text-balance font-display text-4xl leading-[1.02] tracking-tight sm:text-[2.75rem]">
+          {title}
+        </h2>
         {description && (
           <p className="mt-2 max-w-xl text-muted-foreground text-sm leading-relaxed">
             {description}
@@ -413,7 +415,9 @@ export function RyuWhy() {
       />
       <div className="mx-auto mb-6 max-w-5xl px-6">
         <div className="relative z-10 max-w-xl space-y-3">
-          <h2 className="font-medium text-2xl tracking-tighter">Why Ryu</h2>
+          <h2 className="text-balance font-display text-4xl leading-[1.02] tracking-tight sm:text-[2.75rem]">
+            Why Ryu
+          </h2>
           <p className="text-muted-foreground">
             Most AI agents never make it past the demo. The agent itself is
             rarely the problem. Everything around it is: hosting, tools,
@@ -519,7 +523,7 @@ export function RyuFaq() {
   return (
     <section className="scroll-mt-24 pt-10 md:pt-14" id="faq">
       <div className="mx-auto mb-2 max-w-5xl px-6">
-        <h2 className="font-medium text-2xl tracking-tighter">
+        <h2 className="text-balance font-display text-4xl leading-[1.02] tracking-tight sm:text-[2.75rem]">
           Questions about Ryu
         </h2>
       </div>
@@ -577,7 +581,7 @@ export function RyuCta() {
         className="pointer-events-none absolute inset-0 z-0 opacity-30 [background:radial-gradient(125%_125%_at_50%_0%,transparent_40%,var(--color-amber-500),var(--color-white)_100%)] dark:opacity-100"
       />
       <div className="relative z-10 mx-auto max-w-5xl px-6 text-center">
-        <h2 className="font-medium text-2xl tracking-tighter">
+        <h2 className="text-balance font-display text-4xl leading-[1.02] tracking-tight sm:text-[2.75rem]">
           Put your first agent to work.
         </h2>
         <p className="mt-4 text-muted-foreground">

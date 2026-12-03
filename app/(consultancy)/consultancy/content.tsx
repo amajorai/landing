@@ -832,7 +832,7 @@ export function ConsultancyContent() {
             style={{ bottom: 0, right: 0, transform: "translate(50%, 50%)" }}
           />
           <div className="mb-6 px-6">
-            <h2 className="font-medium text-2xl tracking-tighter">
+            <h2 className="text-balance font-display text-4xl leading-[1.02] tracking-tight sm:text-[2.75rem]">
               One session. Four things you leave with.
             </h2>
           </div>
@@ -882,7 +882,7 @@ export function ConsultancyContent() {
             style={{ bottom: 0, right: 0, transform: "translate(50%, 50%)" }}
           />
           <div className="mb-6 px-6">
-            <h2 className="font-medium text-2xl tracking-tighter">
+            <h2 className="text-balance font-display text-4xl leading-[1.02] tracking-tight sm:text-[2.75rem]">
               Two ways to book. Same session.
             </h2>
           </div>
@@ -963,7 +963,7 @@ export function ConsultancyContent() {
           />
           <div className="mx-auto mb-6 max-w-5xl px-6">
             <div className="relative z-10 max-w-xl space-y-3">
-              <h2 className="font-medium text-2xl tracking-tighter">
+              <h2 className="text-balance font-display text-4xl leading-[1.02] tracking-tight sm:text-[2.75rem]">
                 We build this stuff. We don&apos;t just talk about it.
               </h2>
               <p className="text-muted-foreground">
@@ -1051,7 +1051,7 @@ export function ConsultancyContent() {
             style={{ bottom: 0, right: 0, transform: "translate(50%, 50%)" }}
           />
           <div className="mb-6 px-6">
-            <h2 className="font-medium text-2xl tracking-tighter">
+            <h2 className="text-balance font-display text-4xl leading-[1.02] tracking-tight sm:text-[2.75rem]">
               Simple. Three steps.
             </h2>
           </div>
@@ -1097,7 +1097,7 @@ export function ConsultancyContent() {
             style={{ bottom: 0, right: 0, transform: "translate(50%, 50%)" }}
           />
           <div className="mx-auto mb-2 max-w-5xl px-6">
-            <h2 className="font-medium text-2xl tracking-tighter">
+            <h2 className="text-balance font-display text-4xl leading-[1.02] tracking-tight sm:text-[2.75rem]">
               Things people usually ask
             </h2>
           </div>
@@ -1155,7 +1155,7 @@ export function ConsultancyContent() {
           />
           <div className="relative z-10 mx-auto max-w-5xl px-6">
             <div className="text-center">
-              <h2 className="font-medium text-2xl tracking-tighter">
+              <h2 className="text-balance font-display text-4xl leading-[1.02] tracking-tight sm:text-[2.75rem]">
                 Start here before you spend anything on AI.
               </h2>
               <p className="mt-4 text-muted-foreground">

@@ -1597,7 +1597,9 @@ export default function FeaturesSection() {
     <section className="scroll-mt-24 pt-10 md:pt-14" id="what-we-do">
       <div className="mb-6 px-6">
         <FadeIn duration={0.4}>
-          <h2 className="font-medium text-2xl tracking-tighter">What we do</h2>
+          <h2 className="text-balance font-display text-4xl leading-[1.02] tracking-tight sm:text-[2.75rem]">
+            What we do
+          </h2>
         </FadeIn>
       </div>
 

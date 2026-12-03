@@ -1,16 +1,21 @@
-import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import { KeyStaff } from "@/components/company/key-staff";
 import {
   Chapter,
   CompanyCta,
   CompanyHero,
   CompanyPage,
+  Plate,
+  PlateWord,
   StatRow,
+  SURFACES,
+  type Surface,
 } from "@/components/company/kit";
 import { FadeIn } from "@/components/ui/fade-in";
 import { getPage } from "@/lib/content";
 import { generatePageMetadata } from "@/lib/metadata";
+import { cn } from "@/lib/utils";
 
 export function generateMetadata(): Metadata {
   const result = getPage("story");
@@ -31,6 +36,8 @@ const ORIGIN = [
     line: "Agent-native products, and A Major Agency building custom software for Singapore SMBs and funded startups.",
   },
 ];
+
+const ORIGIN_SURFACES = ["ink", "bg-[#f1efe9]", "dither"];
 
 const METAPHOR: { music: string; ai: string }[] = [
   {
@@ -93,6 +100,18 @@ const BELIEFS = [
   "Ubiquitous computing is the endgame",
 ];
 
+// The beliefs on the brand's surfaces, in the order of the Colour chapter.
+const BELIEF_SURFACES: Surface[] = [
+  "ink",
+  "dither",
+  "paper",
+  "ink",
+  "paper",
+  "ink",
+  "dither",
+  "paper",
+];
+
 export default function StoryPage() {
   return (
     <CompanyPage>
@@ -105,50 +124,69 @@ export default function StoryPage() {
 
       <Chapter index={1} title="The name">
         <div className="grid gap-3 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
-          <FadeIn>
-            <div className="h-full rounded-3xl bg-foreground/[0.04] p-6 sm:p-8 dark:bg-white/[0.05]">
-              <p className="text-balance font-display text-3xl leading-tight tracking-tight sm:text-4xl">
-                That is what A Major builds for the agent era:{" "}
-                <span className="italic">the key everything plays in.</span>
-              </p>
-              <div className="mt-8 md:hidden">
-                <KeyStaff compact />
-              </div>
-            </div>
-          </FadeIn>
-          <FadeIn delay={0.08}>
-            <div className="flex h-full flex-col justify-between rounded-3xl bg-foreground p-6 text-background sm:p-8">
-              <p className="text-background/60 text-sm">Say the domain</p>
-              <p className="mt-6 font-display text-5xl leading-none tracking-tight">
+          <Plate
+            art={
+              <PlateWord className="max-w-md text-4xl sm:text-5xl">
+                The key everything <span className="italic">plays in.</span>
+              </PlateWord>
+            }
+            note="That is what A Major builds for the agent era."
+            surface="dither"
+            title="A foundation, not a sound"
+          />
+          <Plate
+            art={
+              <PlateWord className="text-6xl">
                 amajor<span className="italic">.ai</span>
-              </p>
-              <p className="mt-4 text-background/70 text-sm leading-relaxed">
-                Reads as “a major AI”. Typing the URL already says what we do.
-              </p>
-            </div>
-          </FadeIn>
+              </PlateWord>
+            }
+            delay={0.08}
+            note="Reads as “a major AI”. Typing the URL already says what we do."
+            surface="ink"
+            title="Say the domain"
+          />
+        </div>
+        <div className="mt-3 rounded-3xl bg-foreground/[0.04] p-6 md:hidden dark:bg-white/[0.05]">
+          <KeyStaff compact />
         </div>
       </Chapter>
 
       <Chapter index={2} title="The origin">
         <ol className="grid gap-3 md:grid-cols-3">
           {ORIGIN.map((item, i) => (
-            <FadeIn delay={i * 0.06} key={item.step}>
-              <li className="relative flex h-full flex-col rounded-3xl bg-foreground/[0.04] p-6 dark:bg-white/[0.05]">
-                <span className="am-accent flex size-9 items-center justify-center rounded-full font-medium text-sm text-zinc-950">
-                  {i + 1}
-                </span>
-                <h3 className="mt-5 font-medium text-lg tracking-tight">
-                  {item.step}
-                </h3>
-                <p className="mt-2 text-muted-foreground text-sm leading-relaxed">
-                  {item.line}
-                </p>
-                {i < ORIGIN.length - 1 ? (
-                  <ArrowRight className="absolute top-7 right-6 hidden size-4 text-muted-foreground/50 md:block" />
-                ) : null}
-              </li>
-            </FadeIn>
+            <li className="h-full" key={item.step}>
+              <Plate
+                art={
+                  item.step === "Ryu" ? (
+                    <Image
+                      alt="Ryu logo"
+                      className="size-20 rounded-[1.25rem] object-contain"
+                      height={80}
+                      src="/brand/ryu-logo.png"
+                      unoptimized
+                      width={80}
+                    />
+                  ) : (
+                    <PlateWord className="text-5xl">
+                      {item.step === "The name" ? (
+                        <>
+                          a <span className="italic">major</span>
+                        </>
+                      ) : (
+                        <>
+                          Two <span className="italic">arms</span>
+                        </>
+                      )}
+                    </PlateWord>
+                  )
+                }
+                aspect="aspect-[4/3]"
+                delay={i * 0.06}
+                note={item.line}
+                surface={ORIGIN_SURFACES[i]}
+                title={`${i + 1} · ${item.step}`}
+              />
+            </li>
           ))}
         </ol>
         <FadeIn>
@@ -164,20 +202,23 @@ export default function StoryPage() {
         intro="Read across. Each line of the music has its twin in what we build."
         title="The metaphor"
       >
-        <div className="overflow-hidden rounded-3xl bg-foreground/[0.04] dark:bg-white/[0.05]">
-          <div className="grid grid-cols-2 gap-3 px-5 pt-5 pb-2 text-muted-foreground text-xs sm:px-6">
+        <div className="overflow-hidden rounded-[2rem] bg-foreground/[0.04] p-3 dark:bg-white/[0.05]">
+          <div className="grid grid-cols-2 gap-3 px-4 pt-2 pb-3 font-medium text-muted-foreground text-xs sm:px-5">
             <span>In music</span>
             <span>At A Major</span>
           </div>
-          <ul className="grid gap-1.5 p-2">
-            {METAPHOR.map((row) => (
-              <li
-                className="grid grid-cols-2 gap-3 rounded-2xl bg-background px-3 py-3.5 text-sm sm:px-4"
-                key={row.music}
-              >
-                <span className="text-muted-foreground">{row.music}</span>
-                <span className="font-medium">{row.ai}</span>
-              </li>
+          <ul className="grid gap-1.5">
+            {METAPHOR.map((row, i) => (
+              <FadeIn delay={i * 0.04} key={row.music}>
+                <li className="grid grid-cols-2 items-center gap-3 rounded-[1.25rem] bg-background px-4 py-4 sm:px-5">
+                  <span className="text-balance font-display text-muted-foreground text-xl italic leading-tight sm:text-2xl">
+                    {row.music}
+                  </span>
+                  <span className="font-medium text-sm leading-snug">
+                    {row.ai}
+                  </span>
+                </li>
+              </FadeIn>
             ))}
           </ul>
         </div>
@@ -186,29 +227,32 @@ export default function StoryPage() {
       <Chapter index={4} title="The two arms">
         <div className="grid gap-3 md:grid-cols-2">
           {(["products", "agency"] as const).map((arm) => (
-            <FadeIn delay={arm === "agency" ? 0.08 : 0} key={arm}>
+            <FadeIn
+              className="h-full"
+              delay={arm === "agency" ? 0.08 : 0}
+              key={arm}
+            >
               <div
-                className={
+                className={cn(
+                  "h-full rounded-3xl p-6 sm:p-8",
                   arm === "products"
-                    ? "h-full rounded-3xl bg-foreground p-6 text-background sm:p-8"
-                    : "h-full rounded-3xl bg-foreground/[0.04] p-6 sm:p-8 dark:bg-white/[0.05]"
-                }
+                    ? "bg-zinc-950 text-white"
+                    : "bg-[#B497CF] text-zinc-950"
+                )}
               >
-                <h3 className="font-display text-4xl italic">
+                <h3 className="font-display text-5xl italic tracking-tight">
                   {arm === "products" ? "Products" : "A Major Agency"}
                 </h3>
-                <dl className="mt-6 grid gap-4">
+                <dl className="mt-8 grid gap-2">
                   {ARMS.map((row) => (
-                    <div key={row.label}>
-                      <dt
-                        className={
-                          arm === "products"
-                            ? "text-background/50 text-xs"
-                            : "text-muted-foreground text-xs"
-                        }
-                      >
-                        {row.label}
-                      </dt>
+                    <div
+                      className={cn(
+                        "rounded-2xl px-4 py-3",
+                        arm === "products" ? "bg-white/[0.08]" : "bg-white/45"
+                      )}
+                      key={row.label}
+                    >
+                      <dt className="text-xs opacity-60">{row.label}</dt>
                       <dd className="mt-1 text-sm leading-relaxed">
                         {row[arm]}
                       </dd>
@@ -226,19 +270,25 @@ export default function StoryPage() {
         intro="Not aspirations. Every feature, partnership and trade-off passes through them."
         title="The belief"
       >
-        <ul className="flex flex-wrap gap-2">
+        <ol className="grid grid-cols-2 gap-3 rounded-[2rem] bg-foreground/[0.04] p-3 lg:grid-cols-4 dark:bg-white/[0.05]">
           {BELIEFS.map((belief, i) => (
-            <li
-              className="flex items-center gap-2.5 rounded-full bg-foreground/[0.05] py-2 pr-4 pl-2 text-sm dark:bg-white/[0.06]"
-              key={belief}
-            >
-              <span className="flex size-6 items-center justify-center rounded-full bg-background font-display text-sm italic">
-                {i + 1}
-              </span>
-              {belief}
-            </li>
+            <FadeIn className="h-full" delay={(i % 4) * 0.05} key={belief}>
+              <li
+                className={cn(
+                  "flex h-full min-h-44 flex-col justify-between rounded-3xl p-5",
+                  SURFACES[BELIEF_SURFACES[i]]
+                )}
+              >
+                <span className="font-display text-4xl italic leading-none opacity-40">
+                  {i + 1}
+                </span>
+                <span className="mt-6 text-balance font-display text-2xl leading-[1.05] tracking-tight">
+                  {belief}
+                </span>
+              </li>
+            </FadeIn>
           ))}
-        </ul>
+        </ol>
       </Chapter>
 
       <Chapter

@@ -8,69 +8,21 @@ import {
   CompanyCta,
   CompanyHero,
   CompanyPage,
+  Plate,
+  PlateWord,
   StatRow,
-  Tile,
 } from "@/components/company/kit";
+import { PRODUCT_PLATES } from "@/components/company/products";
 import { StatusPill } from "@/components/status-pill";
 import { FadeIn } from "@/components/ui/fade-in";
-import { ALCHEMY_SHORT, ALCHEMY_STATUS_KIND } from "@/lib/alchemy";
-import { BACKSTAGE_SHORT, BACKSTAGE_STATUS_KIND } from "@/lib/backstage";
 import { getPage } from "@/lib/content";
 import { generatePageMetadata } from "@/lib/metadata";
-import { RYU_SHORT, RYU_STATUS_KIND } from "@/lib/ryu";
-import type { ProductStatus } from "@/lib/status";
-import {
-  UPDATENIGHT_LOGO,
-  UPDATENIGHT_SHORT,
-  UPDATENIGHT_STATUS_KIND,
-  UPDATENIGHT_URL,
-} from "@/lib/updatenight";
+import { cn } from "@/lib/utils";
 
 export function generateMetadata(): Metadata {
   const result = getPage("about");
   return result ? generatePageMetadata(result.page) : { title: "About" };
 }
-
-const PRODUCTS: {
-  name: string;
-  line: string;
-  logo: string;
-  logoClassName?: string;
-  status: ProductStatus;
-  href: string;
-}[] = [
-  {
-    name: "Ryu",
-    line: RYU_SHORT,
-    logo: "/logos/ryu.png",
-    status: RYU_STATUS_KIND,
-    href: "/products/ryu",
-  },
-  {
-    name: "Backstage",
-    line: BACKSTAGE_SHORT,
-    logo: "/logos/backstage.png",
-    logoClassName: "rounded-[22%]",
-    status: BACKSTAGE_STATUS_KIND,
-    href: "/products/backstage",
-  },
-  {
-    name: "Alchemy",
-    line: ALCHEMY_SHORT,
-    logo: "/logos/alchemy.png",
-    logoClassName: "rounded-[22%]",
-    status: ALCHEMY_STATUS_KIND,
-    href: "/products/alchemy",
-  },
-  {
-    name: "Update Night",
-    line: UPDATENIGHT_SHORT,
-    logo: UPDATENIGHT_LOGO,
-    logoClassName: "rounded-[22%]",
-    status: UPDATENIGHT_STATUS_KIND,
-    href: UPDATENIGHT_URL,
-  },
-];
 
 const CAREER = [
   {
@@ -92,7 +44,25 @@ export default function AboutPage() {
     <CompanyPage>
       <CompanyHero
         accent="A software company for the agent era."
-        art={<KeyStaff compact />}
+        art={
+          <div className="grid grid-cols-2 gap-3">
+            <Image
+              alt=""
+              className="size-28 rounded-[1.75rem]"
+              height={112}
+              src="/brand/amajor-tile-black.svg"
+              unoptimized
+              width={112}
+            />
+            <div className="flex size-28 items-center justify-center rounded-[1.75rem] bg-[#B497CF] font-display text-5xl text-zinc-950 italic">
+              A
+            </div>
+            <div className="am-accent size-28 rounded-[1.75rem]" />
+            <div className="flex size-28 items-center justify-center rounded-[1.75rem] bg-zinc-100 font-display text-4xl text-zinc-950 tracking-tight dark:bg-zinc-800 dark:text-white">
+              .ai
+            </div>
+          </div>
+        }
         lead="A Singapore software company building the foundation for AI agents. We ship our own products and build for other teams."
         meta={["Founded 2026", "Singapore", "Founder-led"]}
         title="We are A Major."
@@ -103,21 +73,39 @@ export default function AboutPage() {
         intro="Say it out loud. A major what? The name is a sentence that invites you to finish it."
         title="Why the name"
       >
-        <div className="grid gap-3 sm:grid-cols-3">
-          <Tile kicker="a major…" title="A setup, no punchline">
-            A major product. A major shift. We leave the blank. Our work fills
-            it.
-          </Tile>
-          <Tile kicker="♯ ♯ ♯" title="A key, not a sound">
-            In music, A major sets the key every instrument plays in. We build
-            the layer everything else resolves to.
-          </Tile>
-          <Tile kicker=".ai" title="Say the domain">
-            amajor.ai reads as “a major AI”. The URL says what we do.
-          </Tile>
-        </div>
-        <div className="mt-3 rounded-3xl bg-foreground/[0.04] p-6 md:hidden dark:bg-white/[0.05]">
-          <KeyStaff compact />
+        <div className="grid gap-3 md:grid-cols-3">
+          <Plate
+            art={
+              <PlateWord className="text-6xl italic sm:text-7xl">
+                a major…
+              </PlateWord>
+            }
+            aspect="aspect-[4/3]"
+            note="A major product. A major shift. We leave the blank. Our work fills it."
+            surface="ink"
+            title="A setup, no punchline"
+          />
+          <Plate
+            art={<KeyStaff className="items-center" compact tone="ink" />}
+            artClassName="px-4"
+            aspect="aspect-[4/3]"
+            delay={0.06}
+            note="In music, A major sets the key every instrument plays in. We build the layer everything else resolves to."
+            surface="dither"
+            title="A key, not a sound"
+          />
+          <Plate
+            art={
+              <PlateWord>
+                amajor<span className="italic">.ai</span>
+              </PlateWord>
+            }
+            aspect="aspect-[4/3]"
+            delay={0.12}
+            note="amajor.ai reads as “a major AI”. The URL says what we do."
+            surface="paper"
+            title="Say the domain"
+          />
         </div>
       </Chapter>
 
@@ -127,68 +115,124 @@ export default function AboutPage() {
         title="What we make"
       >
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {PRODUCTS.map((product, i) => (
-            <FadeIn delay={i * 0.06} key={product.name}>
-              <Link
-                className="group flex h-full flex-col rounded-3xl bg-foreground/[0.04] p-6 transition-colors hover:bg-foreground/[0.07] dark:bg-white/[0.05] dark:hover:bg-white/[0.08]"
-                href={product.href as never}
-              >
-                <div className="flex items-center justify-between gap-3">
+          {PRODUCT_PLATES.map((product, i) => (
+            <Link
+              className="group block h-full"
+              href={product.href as never}
+              key={product.name}
+              {...(product.href.startsWith("http")
+                ? { rel: "noopener noreferrer", target: "_blank" }
+                : {})}
+            >
+              <Plate
+                art={
                   <Image
-                    alt=""
-                    className={`size-10 object-contain ${product.logoClassName ?? ""}`}
-                    height={40}
+                    alt={`${product.name} logo`}
+                    className="size-20 rounded-[1.25rem] object-contain transition-transform duration-500 ease-out group-hover:scale-110"
+                    height={80}
                     src={product.logo}
                     unoptimized
-                    width={40}
+                    width={80}
                   />
-                  <ArrowUpRight className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </div>
-                <h3 className="mt-6 font-medium text-xl tracking-tight">
-                  {product.name}
-                </h3>
-                <StatusPill
-                  className="mt-2 self-start"
-                  status={product.status}
-                />
-                <p className="mt-4 text-muted-foreground text-sm leading-relaxed">
-                  {product.line}
-                </p>
-              </Link>
-            </FadeIn>
+                }
+                aside={
+                  <ArrowUpRight className="ml-auto size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                }
+                aspect="aspect-[16/10] sm:aspect-square"
+                className="transition-colors group-hover:bg-foreground/[0.07] dark:group-hover:bg-white/[0.08]"
+                delay={i * 0.06}
+                footer={<StatusPill status={product.status} />}
+                note={product.line}
+                surface={product.surface}
+                title={product.name}
+              />
+            </Link>
           ))}
         </div>
-        <div className="mt-3 grid gap-3 sm:grid-cols-2">
-          <Tile title="Products are the reason" tone="ink">
-            Agent-native software under the A Major name, starting with Ryu.
-          </Tile>
-          <Tile title="The agency is the runway">
-            Custom software for Singapore SMBs and funded startups. It funds the
-            company and tests our products in real businesses.{" "}
-            <Link
-              className="font-medium text-foreground underline underline-offset-4"
-              href="/agency"
-            >
-              A Major Agency
-            </Link>
-          </Tile>
+        <div className="mt-3 grid gap-3 md:grid-cols-2">
+          <Plate
+            art={
+              <PlateWord className="text-white">
+                The <span className="italic">reason.</span>
+              </PlateWord>
+            }
+            note="Agent-native software under the A Major name, starting with Ryu."
+            surface="ink"
+            title="Products are the reason"
+          />
+          <Plate
+            art={
+              <PlateWord>
+                The <span className="italic">runway.</span>
+              </PlateWord>
+            }
+            delay={0.06}
+            note={
+              <>
+                Custom software for Singapore SMBs and funded startups. It funds
+                the company and tests our products in real businesses.{" "}
+                <Link
+                  className="font-medium text-foreground underline underline-offset-4"
+                  href="/agency"
+                >
+                  A Major Agency
+                </Link>
+              </>
+            }
+            surface="accent"
+            title="The agency is the runway"
+          />
         </div>
       </Chapter>
 
       <Chapter index={3} title="How we work">
-        <div className="grid gap-3 sm:grid-cols-3">
-          <Tile kicker="Vision" title="AI like electricity">
-            Invisible, always on, there before you ask. You only notice it when
-            it stops.
-          </Tile>
-          <Tile kicker="Mission" title="Stay until it works">
-            No handoffs, no subcontracting, no scope creep. Founder-led from
-            first call to launch.
-          </Tile>
-          <Tile kicker="Craft" title="Ship right, not just fast">
-            AI in our process, never in place of engineering judgment. Every
-            line reviewed, every system tested.
-          </Tile>
+        <div className="grid gap-3 md:grid-cols-3">
+          {[
+            {
+              kicker: "Vision",
+              title: (
+                <>
+                  AI like <span className="italic">electricity</span>
+                </>
+              ),
+              line: "Invisible, always on, there before you ask. You only notice it when it stops.",
+              surface: "paper" as const,
+            },
+            {
+              kicker: "Mission",
+              title: (
+                <>
+                  Stay until it <span className="italic">works</span>
+                </>
+              ),
+              line: "No handoffs, no subcontracting, no scope creep. Founder-led from first call to launch.",
+              surface: "dither" as const,
+            },
+            {
+              kicker: "Craft",
+              title: (
+                <>
+                  Ship right, <span className="italic">not just fast</span>
+                </>
+              ),
+              line: "AI in our process, never in place of engineering judgment. Every line reviewed, every system tested.",
+              surface: "ink" as const,
+            },
+          ].map((item, i) => (
+            <Plate
+              art={
+                <PlateWord className="text-4xl sm:text-[2.75rem]">
+                  {item.title}
+                </PlateWord>
+              }
+              aspect="aspect-[4/3]"
+              delay={i * 0.06}
+              key={item.kicker}
+              note={item.line}
+              surface={item.surface}
+              title={item.kicker}
+            />
+          ))}
         </div>
         <div className="mt-3">
           <StatRow
@@ -209,45 +253,49 @@ export default function AboutPage() {
       </Chapter>
 
       <Chapter index={4} title="Who builds it">
-        <FadeIn>
-          <div className="grid gap-6 rounded-3xl bg-foreground/[0.04] p-6 sm:grid-cols-[auto_minmax(0,1fr)] sm:p-8 dark:bg-white/[0.05]">
-            <Image
-              alt="Jia Wei Ng"
-              className="size-24 rounded-3xl object-cover"
-              height={96}
-              src="/authors/jiaweing.png"
-              unoptimized
-              width={96}
-            />
-            <div>
-              <h3 className="font-display text-4xl tracking-tight">
-                Jia Wei Ng
-              </h3>
-              <p className="mt-1 text-muted-foreground text-sm">
-                Founder. BSc Computer Science, University of Glasgow. 7+ years
-                across web, mobile and enterprise.
+        <div className="grid gap-3 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
+          <Plate
+            art={
+              <Image
+                alt="Jia Wei Ng"
+                className="size-40 rounded-[2.25rem] object-cover sm:size-48"
+                height={192}
+                src="/authors/jiaweing.png"
+                unoptimized
+                width={192}
+              />
+            }
+            aspect="aspect-square"
+            note="BSc Computer Science, University of Glasgow. 7+ years across web, mobile and enterprise."
+            surface="dither"
+            title="Founder"
+          />
+          <FadeIn className="h-full" delay={0.08}>
+            <div className="flex h-full flex-col rounded-3xl bg-zinc-950 p-6 text-white sm:p-8">
+              <p className="font-display text-5xl leading-none tracking-tight sm:text-6xl">
+                Jia Wei <span className="italic">Ng</span>
               </p>
-              <ul className="mt-6 grid gap-2">
+              <ul className="mt-8 grid gap-2">
                 {CAREER.map((item) => (
                   <li
-                    className="flex flex-col gap-0.5 rounded-2xl bg-background px-4 py-3 sm:flex-row sm:items-baseline sm:gap-3"
+                    className="flex flex-col gap-0.5 rounded-2xl bg-white/[0.08] px-4 py-3"
                     key={item.org}
                   >
-                    <span className="shrink-0 font-medium text-sm">
-                      {item.org}
-                    </span>
-                    <span className="text-muted-foreground text-sm">
-                      {item.role}
-                    </span>
+                    <span className="font-medium text-sm">{item.org}</span>
+                    <span className="text-sm text-white/65">{item.role}</span>
                   </li>
                 ))}
               </ul>
-              <p className="mt-5 text-muted-foreground text-sm">
+              <p
+                className={cn(
+                  "mt-auto pt-6 font-display text-2xl text-white/80 italic tracking-tight"
+                )}
+              >
                 Still hands-on in every product and every client project.
               </p>
             </div>
-          </div>
-        </FadeIn>
+          </FadeIn>
+        </div>
       </Chapter>
 
       <CompanyCta

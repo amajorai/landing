@@ -5,11 +5,15 @@ import {
   CompanyCta,
   CompanyHero,
   CompanyPage,
-  Tile,
+  Plate,
+  PlateWord,
+  SURFACES,
+  type Surface,
 } from "@/components/company/kit";
 import { FadeIn } from "@/components/ui/fade-in";
 import { getPage } from "@/lib/content";
 import { generatePageMetadata } from "@/lib/metadata";
+import { cn } from "@/lib/utils";
 
 export function generateMetadata(): Metadata {
   const result = getPage("manifesto");
@@ -80,10 +84,62 @@ const ALWAYS = [
   "Respect your intelligence and your time",
 ];
 
+// Nine beliefs on the brand's three surfaces, each colour once per row and
+// once per column.
+const BELIEF_SURFACES: Surface[] = [
+  "ink",
+  "dither",
+  "paper",
+  "paper",
+  "ink",
+  "dither",
+  "dither",
+  "paper",
+  "ink",
+];
+
+function CommitmentList({ items, ok }: { items: string[]; ok: boolean }) {
+  return (
+    <ul className="grid gap-2">
+      {items.map((item, i) => (
+        <FadeIn delay={i * 0.04} key={item}>
+          <li className="flex items-center gap-4 rounded-3xl bg-foreground/[0.04] p-4 text-sm leading-relaxed dark:bg-white/[0.05]">
+            <span
+              className={cn(
+                "flex size-8 shrink-0 items-center justify-center rounded-full",
+                ok
+                  ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
+                  : "bg-rose-500/15 text-rose-700 dark:text-rose-300"
+              )}
+            >
+              {ok ? <Check className="size-4" /> : <X className="size-4" />}
+            </span>
+            {item}
+          </li>
+        </FadeIn>
+      ))}
+    </ul>
+  );
+}
+
 export default function ManifestoPage() {
   return (
     <CompanyPage>
       <CompanyHero
+        art={
+          <div className="grid grid-cols-2 gap-3">
+            <div className="flex size-28 items-center justify-center rounded-[1.75rem] bg-zinc-950 text-white">
+              <X className="size-10" strokeWidth={1.5} />
+            </div>
+            <div className="flex size-28 items-center justify-center rounded-[1.75rem] bg-[#B497CF] text-zinc-950">
+              <Check className="size-10" strokeWidth={1.5} />
+            </div>
+            <div className="flex size-28 items-center justify-center rounded-[1.75rem] bg-zinc-100 font-display text-5xl text-zinc-950 italic dark:bg-zinc-800 dark:text-white">
+              9
+            </div>
+            <div className="am-accent size-28 rounded-[1.75rem]" />
+          </div>
+        }
         lead="A Major exists because the status quo is broken. This is what we stand for, and what you can hold us to."
         title={
           <>
@@ -101,35 +157,38 @@ export default function ManifestoPage() {
         title="What is broken"
       >
         <div className="grid gap-3 md:grid-cols-2">
-          <Tile kicker="01" title="Security kills adoption">
-            Every AI tool asks for the same bargain: send us your data and trust
-            us. Security teams have spent decades saying no to that. They are
-            right.
-          </Tile>
-          <div className="flex flex-col rounded-3xl bg-foreground/[0.04] p-6 dark:bg-white/[0.05]">
-            <div className="mb-5 font-display text-3xl text-muted-foreground/70 italic">
-              02
-            </div>
-            <h3 className="font-medium text-lg tracking-tight">
-              Agents that aren&apos;t agents
-            </h3>
-            <p className="mt-2 text-muted-foreground text-sm leading-relaxed">
-              Most are chatbots with API access. Real agents should:
-            </p>
-            <ul className="mt-4 grid gap-2">
-              {REAL_AGENTS.map((item) => (
-                <li
-                  className="flex items-start gap-3 rounded-2xl bg-background px-3 py-2.5 text-sm"
-                  key={item}
-                >
-                  <span className="am-accent mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full">
-                    <Check className="size-2.5 text-zinc-950" strokeWidth={3} />
-                  </span>
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
+          <Plate
+            art={
+              <PlateWord className="text-4xl sm:text-5xl">
+                “Send us your data and <span className="italic">trust us.</span>
+                ”
+              </PlateWord>
+            }
+            note="Every AI tool asks for the same bargain. Security teams have spent decades saying no to that. They are right."
+            surface="ink"
+            title="01 · Security kills adoption"
+          />
+          <Plate
+            art={
+              <ul className="grid w-full max-w-sm gap-1.5">
+                {REAL_AGENTS.map((item) => (
+                  <li
+                    className="flex items-center gap-3 rounded-2xl bg-white/70 px-3 py-2 text-left text-sm text-zinc-950"
+                    key={item}
+                  >
+                    <Check className="size-4 shrink-0" strokeWidth={2.5} />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            }
+            artClassName="p-4 sm:p-6"
+            aspect="min-h-[18rem] md:aspect-[16/10]"
+            delay={0.06}
+            note="Most are chatbots with API access. Real agents should do what this list says."
+            surface="dither"
+            title="02 · Agents that aren’t agents"
+          />
         </div>
         <FadeIn>
           <p className="mt-8 max-w-2xl text-balance font-display text-3xl leading-tight tracking-tight sm:text-4xl">
@@ -140,19 +199,30 @@ export default function ManifestoPage() {
       </Chapter>
 
       <Chapter index={2} title="Nine beliefs">
-        <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <ol className="grid gap-3 rounded-[2rem] bg-foreground/[0.04] p-3 sm:grid-cols-2 lg:grid-cols-3 dark:bg-white/[0.05]">
           {BELIEFS.map((belief, i) => (
-            <FadeIn delay={(i % 3) * 0.05} key={belief.title}>
-              <li className="flex h-full flex-col rounded-3xl bg-foreground/[0.04] p-6 dark:bg-white/[0.05]">
-                <span className="font-display text-5xl text-muted-foreground/40 italic leading-none">
+            <FadeIn
+              className="h-full"
+              delay={(i % 3) * 0.05}
+              key={belief.title}
+            >
+              <li
+                className={cn(
+                  "flex h-full min-h-64 flex-col justify-between rounded-3xl p-6",
+                  SURFACES[BELIEF_SURFACES[i]]
+                )}
+              >
+                <span className="font-display text-6xl italic leading-none opacity-40">
                   {i + 1}
                 </span>
-                <h3 className="mt-6 font-medium text-lg leading-snug tracking-tight">
-                  {belief.title}
-                </h3>
-                <p className="mt-2 text-muted-foreground text-sm leading-relaxed">
-                  {belief.line}
-                </p>
+                <div className="mt-10">
+                  <h3 className="text-balance font-display text-3xl leading-[1.05] tracking-tight">
+                    {belief.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed opacity-70">
+                    {belief.line}
+                  </p>
+                </div>
               </li>
             </FadeIn>
           ))}
@@ -160,33 +230,19 @@ export default function ManifestoPage() {
       </Chapter>
 
       <Chapter index={3} title="Our commitments">
-        <div className="grid gap-3 md:grid-cols-2">
-          <FadeIn>
-            <div className="h-full rounded-3xl bg-foreground p-6 text-background sm:p-8">
-              <h3 className="font-display text-4xl italic">We will never</h3>
-              <ul className="mt-6 grid gap-3">
-                {NEVER.map((item) => (
-                  <li className="flex items-start gap-3 text-sm" key={item}>
-                    <X className="mt-0.5 size-4 shrink-0 text-background/50" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </FadeIn>
-          <FadeIn delay={0.08}>
-            <div className="h-full rounded-3xl bg-foreground/[0.04] p-6 sm:p-8 dark:bg-white/[0.05]">
-              <h3 className="font-display text-4xl italic">We will always</h3>
-              <ul className="mt-6 grid gap-3">
-                {ALWAYS.map((item) => (
-                  <li className="flex items-start gap-3 text-sm" key={item}>
-                    <Check className="mt-0.5 size-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </FadeIn>
+        <div className="grid gap-8 md:grid-cols-2 md:gap-3">
+          <div>
+            <h3 className="mb-4 px-1 font-display text-4xl italic">
+              We will never
+            </h3>
+            <CommitmentList items={NEVER} ok={false} />
+          </div>
+          <div>
+            <h3 className="mb-4 px-1 font-display text-4xl italic">
+              We will always
+            </h3>
+            <CommitmentList items={ALWAYS} ok />
+          </div>
         </div>
       </Chapter>
 
@@ -196,12 +252,12 @@ export default function ManifestoPage() {
         title="Hold us to it"
       >
         <FadeIn>
-          <blockquote className="rounded-3xl bg-foreground/[0.04] p-6 sm:p-10 dark:bg-white/[0.05]">
-            <p className="text-balance font-display text-3xl leading-tight tracking-tight sm:text-5xl">
+          <blockquote className="rounded-3xl bg-[#B497CF] p-8 text-zinc-950 sm:p-12">
+            <p className="max-w-3xl text-balance font-display text-4xl leading-[1.02] tracking-tight sm:text-6xl">
               If we ever break these principles,{" "}
               <span className="italic">call us out.</span>
             </p>
-            <p className="mt-5 max-w-lg text-muted-foreground text-sm leading-relaxed">
+            <p className="mt-6 max-w-lg text-sm text-zinc-950/70 leading-relaxed">
               We will admit it, fix it fast and tell you what happened. Trust is
               earned, not owed.
             </p>

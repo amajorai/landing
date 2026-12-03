@@ -144,12 +144,12 @@ const CredenzaContent = ({
   ) : (
     // Above the site's fixed header and docks, like the dialogs these replace
     <DrawerContent
-      className="fixed right-0 bottom-0 left-0 z-[240] mt-24 flex h-[96%] max-h-[85vh] flex-col rounded-t-[10px] bg-background outline-none"
+      className="fixed right-0 bottom-0 left-0 z-[240] mt-24 flex max-h-[85vh] flex-col outline-none"
       // Move focus into the drawer itself, not a field, so no keyboard pops up
       onOpenAutoFocus={focusDrawer}
       overlayClassName="z-[240]"
     >
-      <div className="scroll-fade-effect-y flex-1 overflow-y-auto px-4 pb-4">
+      <div className="scroll-fade-effect-y min-h-0 flex-1 overflow-y-auto px-4 pb-4">
         {children}
       </div>
     </DrawerContent>

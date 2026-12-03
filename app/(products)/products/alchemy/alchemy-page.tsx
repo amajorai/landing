@@ -151,22 +151,22 @@ export default function AlchemyPage() {
                 <span>Alchemy</span>
               </div>
 
-              <div className="flex flex-wrap items-center gap-5">
+              <div className="flex flex-wrap items-center gap-3">
                 <img
                   alt="Alchemy"
-                  className="size-16 rounded-[22%] object-contain"
-                  height={64}
+                  className="h-10 w-10 rounded-lg object-contain"
+                  height={40}
                   src="/logos/alchemy.png"
-                  width={64}
+                  width={40}
                 />
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <h1 className="font-display font-normal text-5xl leading-[0.95] tracking-tight sm:text-6xl">
+                    <h1 className="font-semibold text-3xl tracking-tighter">
                       Alchemy
                     </h1>
                     <BetaBadge />
                   </div>
-                  <p className="mt-2 font-display text-2xl text-muted-foreground italic leading-tight sm:text-3xl">
+                  <p className="text-muted-foreground text-sm">
                     {ALCHEMY_TAGLINE}
                   </p>
                 </div>
@@ -235,7 +235,7 @@ export default function AlchemyPage() {
             className="pointer-events-none absolute inset-0 z-0 opacity-30 [background:radial-gradient(125%_125%_at_50%_0%,transparent_40%,var(--color-sky-600),var(--color-white)_100%)] dark:opacity-100"
           />
           <div className="relative z-10 mx-auto max-w-5xl px-6 text-center">
-            <h2 className="text-balance font-display text-4xl leading-[1.02] tracking-tight sm:text-[2.75rem]">
+            <h2 className="font-medium text-2xl tracking-tighter">
               Alchemy is in beta.
             </h2>
             <p className="mt-4 text-muted-foreground">

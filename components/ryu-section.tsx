@@ -418,7 +418,7 @@ export default function RyuSection() {
         <FadeIn duration={0.4}>
           <div className="space-y-3">
             <div className="flex flex-col items-start gap-1.5 md:flex-row md:items-center md:gap-3">
-              <h2 className="flex items-center gap-2 font-display text-4xl leading-[1.02] tracking-tight sm:text-[2.75rem]">
+              <h2 className="flex items-center gap-2 font-medium text-2xl tracking-tighter">
                 <img
                   alt="Ryu"
                   className="order-last h-5 w-5 object-contain md:order-first"

@@ -54,11 +54,11 @@ export default function AboutPage() {
               unoptimized
               width={112}
             />
-            <div className="flex size-28 items-center justify-center rounded-[1.75rem] bg-[#B497CF] font-display text-5xl text-zinc-950 italic">
+            <div className="flex size-28 items-center justify-center rounded-[1.75rem] bg-[#B497CF] font-medium text-5xl text-zinc-950 tracking-tighter">
               A
             </div>
             <div className="am-accent size-28 rounded-[1.75rem]" />
-            <div className="flex size-28 items-center justify-center rounded-[1.75rem] bg-zinc-100 font-display text-4xl text-zinc-950 tracking-tight dark:bg-zinc-800 dark:text-white">
+            <div className="flex size-28 items-center justify-center rounded-[1.75rem] bg-zinc-100 font-medium text-4xl text-zinc-950 tracking-tighter dark:bg-zinc-800 dark:text-white">
               .ai
             </div>
           </div>
@@ -76,7 +76,7 @@ export default function AboutPage() {
         <div className="grid gap-3 md:grid-cols-3">
           <Plate
             art={
-              <PlateWord className="text-6xl italic sm:text-7xl">
+              <PlateWord className="font-medium text-6xl tracking-tighter sm:text-7xl">
                 a major…
               </PlateWord>
             }
@@ -95,11 +95,7 @@ export default function AboutPage() {
             title="A key, not a sound"
           />
           <Plate
-            art={
-              <PlateWord>
-                amajor<span className="italic">.ai</span>
-              </PlateWord>
-            }
+            art={<PlateWord>amajor.ai</PlateWord>}
             aspect="aspect-[4/3]"
             delay={0.12}
             note="amajor.ai reads as “a major AI”. The URL says what we do."
@@ -151,21 +147,13 @@ export default function AboutPage() {
         </div>
         <div className="mt-3 grid gap-3 md:grid-cols-2">
           <Plate
-            art={
-              <PlateWord className="text-white">
-                The <span className="italic">reason.</span>
-              </PlateWord>
-            }
+            art={<PlateWord className="text-white">The reason.</PlateWord>}
             note="Agent-native software under the A Major name, starting with Ryu."
             surface="ink"
             title="Products are the reason"
           />
           <Plate
-            art={
-              <PlateWord>
-                The <span className="italic">runway.</span>
-              </PlateWord>
-            }
+            art={<PlateWord>The runway.</PlateWord>}
             delay={0.06}
             note={
               <>
@@ -190,31 +178,19 @@ export default function AboutPage() {
           {[
             {
               kicker: "Vision",
-              title: (
-                <>
-                  AI like <span className="italic">electricity</span>
-                </>
-              ),
+              title: <>AI like electricity</>,
               line: "Invisible, always on, there before you ask. You only notice it when it stops.",
               surface: "paper" as const,
             },
             {
               kicker: "Mission",
-              title: (
-                <>
-                  Stay until it <span className="italic">works</span>
-                </>
-              ),
+              title: <>Stay until it works</>,
               line: "No handoffs, no subcontracting, no scope creep. Founder-led from first call to launch.",
               surface: "dither" as const,
             },
             {
               kicker: "Craft",
-              title: (
-                <>
-                  Ship right, <span className="italic">not just fast</span>
-                </>
-              ),
+              title: <>Ship right, not just fast</>,
               line: "AI in our process, never in place of engineering judgment. Every line reviewed, every system tested.",
               surface: "ink" as const,
             },
@@ -272,8 +248,8 @@ export default function AboutPage() {
           />
           <FadeIn className="h-full" delay={0.08}>
             <div className="flex h-full flex-col rounded-3xl bg-zinc-950 p-6 text-white sm:p-8 dark:bg-zinc-900">
-              <p className="font-display text-5xl leading-none tracking-tight sm:text-6xl">
-                Jia Wei <span className="italic">Ng</span>
+              <p className="font-medium text-5xl leading-none tracking-tighter sm:text-6xl">
+                Jia Wei Ng
               </p>
               <ul className="mt-8 grid gap-2">
                 {CAREER.map((item) => (
@@ -288,7 +264,7 @@ export default function AboutPage() {
               </ul>
               <p
                 className={cn(
-                  "mt-auto pt-6 font-display text-2xl text-white/80 italic tracking-tight"
+                  "mt-auto pt-6 font-medium text-white/80 text-xl tracking-tighter"
                 )}
               >
                 Still hands-on in every product and every client project.

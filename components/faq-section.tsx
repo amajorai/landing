@@ -56,7 +56,7 @@ export default function FAQsFour() {
   return (
     <section className="scroll-mt-24 pt-10 md:pt-14" id="faq">
       <div className="mx-auto mb-2 max-w-5xl px-6">
-        <h2 className="text-balance font-display text-4xl leading-[1.02] tracking-tight sm:text-[2.75rem]">
+        <h2 className="font-medium text-2xl tracking-tighter">
           You should know these before working with us
         </h2>
       </div>

@@ -136,9 +136,7 @@ function ComparisonGroup({ group }: { group: MultiComparisonGroup }) {
     <div className="space-y-12">
       {/* Group header */}
       <div className="space-y-2">
-        <h2 className="font-display text-3xl tracking-tight sm:text-4xl">
-          {group.groupTitle}
-        </h2>
+        <h2 className="font-semibold text-xl">{group.groupTitle}</h2>
         {group.groupDescription && (
           <p className="text-muted-foreground text-sm leading-relaxed">
             {group.groupDescription}
@@ -316,9 +314,7 @@ export function MultiComparisonPage({
       {/* Verdict */}
       <FadeIn>
         <section className="-mx-6" id="verdict">
-          <h2 className="mb-6 px-6 font-display text-3xl tracking-tight sm:text-4xl">
-            Our verdict
-          </h2>
+          <h2 className="mb-6 px-6 font-semibold text-xl">Our verdict</h2>
           <div className="border-border border-y border-dashed p-6">
             <div className="mb-2 font-semibold">{config.verdict}</div>
             <p className="text-muted-foreground text-sm leading-relaxed">
@@ -331,7 +327,7 @@ export function MultiComparisonPage({
       {/* References */}
       <FadeIn>
         <section className="-mx-6" id="references">
-          <h2 className="mb-6 px-6 font-display text-3xl tracking-tight sm:text-4xl">
+          <h2 className="mb-6 px-6 font-semibold text-xl">
             Sources &amp; References
           </h2>
           <div className="border-border border-y border-dashed px-6 py-6">
@@ -367,7 +363,7 @@ export function MultiComparisonPage({
       {config.faq.length > 0 && (
         <FadeIn>
           <section className="-mx-6" id="faq">
-            <h2 className="mb-6 px-6 font-display text-3xl tracking-tight sm:text-4xl">
+            <h2 className="mb-6 px-6 font-semibold text-xl">
               Frequently asked questions
             </h2>
             <div className="border-border border-y border-dashed">
@@ -404,9 +400,7 @@ export function MultiComparisonPage({
       {config.relatedSlugs.length > 0 && (
         <FadeIn>
           <section>
-            <h2 className="mb-2 font-display text-3xl tracking-tight sm:text-4xl">
-              Related comparisons
-            </h2>
+            <h2 className="mb-2 font-semibold text-xl">Related comparisons</h2>
             <p className="mb-6 text-muted-foreground text-sm">
               Explore more technology comparisons.
             </p>

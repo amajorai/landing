@@ -134,7 +134,7 @@ export default function ManifestoPage() {
             <div className="flex size-28 items-center justify-center rounded-[1.75rem] bg-[#B497CF] text-zinc-950">
               <Check className="size-10" strokeWidth={1.5} />
             </div>
-            <div className="flex size-28 items-center justify-center rounded-[1.75rem] bg-zinc-100 font-display text-5xl text-zinc-950 italic dark:bg-zinc-800 dark:text-white">
+            <div className="flex size-28 items-center justify-center rounded-[1.75rem] bg-zinc-100 font-medium text-5xl text-zinc-950 tracking-tighter dark:bg-zinc-800 dark:text-white">
               9
             </div>
             <div className="am-accent size-28 rounded-[1.75rem]" />
@@ -144,7 +144,7 @@ export default function ManifestoPage() {
         title={
           <>
             AI should work for you.
-            <span className="mt-2 block text-[0.62em] text-muted-foreground italic leading-[1.02]">
+            <span className="mt-2 block font-medium text-[0.62em] text-muted-foreground leading-[1.02] tracking-tighter">
               Your data belongs to you. Your tools are your choice.
             </span>
           </>
@@ -160,8 +160,7 @@ export default function ManifestoPage() {
           <Plate
             art={
               <PlateWord className="text-4xl sm:text-5xl">
-                “Send us your data and <span className="italic">trust us.</span>
-                ”
+                “Send us your data and trust us. ”
               </PlateWord>
             }
             note="Every AI tool asks for the same bargain. Security teams have spent decades saying no to that. They are right."
@@ -191,9 +190,8 @@ export default function ManifestoPage() {
           />
         </div>
         <FadeIn>
-          <p className="mt-8 max-w-2xl text-balance font-display text-3xl leading-tight tracking-tight sm:text-4xl">
-            That is why A Major exists, and why{" "}
-            <span className="italic">Ryu</span> is our flagship.
+          <p className="mt-8 max-w-2xl text-balance font-medium text-3xl leading-tight tracking-tighter sm:text-4xl">
+            That is why A Major exists, and why Ryu is our flagship.
           </p>
         </FadeIn>
       </Chapter>
@@ -212,11 +210,11 @@ export default function ManifestoPage() {
                   SURFACES[BELIEF_SURFACES[i]]
                 )}
               >
-                <span className="font-display text-6xl italic leading-none opacity-40">
+                <span className="font-medium text-6xl leading-none tracking-tighter opacity-40">
                   {i + 1}
                 </span>
                 <div className="mt-10">
-                  <h3 className="text-balance font-display text-3xl leading-[1.05] tracking-tight">
+                  <h3 className="text-balance font-medium text-3xl leading-[1.05] tracking-tighter">
                     {belief.title}
                   </h3>
                   <p className="mt-3 text-sm leading-relaxed opacity-70">
@@ -232,13 +230,13 @@ export default function ManifestoPage() {
       <Chapter index={3} title="Our commitments">
         <div className="grid gap-8 md:grid-cols-2 md:gap-3">
           <div>
-            <h3 className="mb-4 px-1 font-display text-4xl italic">
+            <h3 className="mb-4 px-1 font-medium text-4xl tracking-tighter">
               We will never
             </h3>
             <CommitmentList items={NEVER} ok={false} />
           </div>
           <div>
-            <h3 className="mb-4 px-1 font-display text-4xl italic">
+            <h3 className="mb-4 px-1 font-medium text-4xl tracking-tighter">
               We will always
             </h3>
             <CommitmentList items={ALWAYS} ok />
@@ -253,9 +251,8 @@ export default function ManifestoPage() {
       >
         <FadeIn>
           <blockquote className="rounded-3xl bg-[#B497CF] p-8 text-zinc-950 sm:p-12">
-            <p className="max-w-3xl text-balance font-display text-4xl leading-[1.02] tracking-tight sm:text-6xl">
-              If we ever break these principles,{" "}
-              <span className="italic">call us out.</span>
+            <p className="max-w-3xl text-balance font-medium text-4xl leading-[1.02] tracking-tighter sm:text-6xl">
+              If we ever break these principles, call us out.
             </p>
             <p className="mt-6 max-w-lg text-sm text-zinc-950/70 leading-relaxed">
               We will admit it, fix it fast and tell you what happened. Trust is

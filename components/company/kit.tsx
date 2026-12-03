@@ -3,23 +3,27 @@ import type { ReactNode } from "react";
 import { FadeIn } from "@/components/ui/fade-in";
 import { cn } from "@/lib/utils";
 
-// Shared building blocks for the company pages (About, Manifesto, Story).
-// Hierarchy comes from fills, type size and colour, never from rules or
-// borders between blocks.
+// Shared building blocks for the company pages (About, Manifesto, Story)
+// and /brand. Hierarchy comes from fills, type size and colour, never from
+// rules or borders between blocks. Headings use the site's sans; only /brand
+// sets its titles in the display serif, through `display`.
 
 const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
 
-/** Big serif headline with a short lead and optional art on the right. */
+/** Big headline with a short lead and optional art on the right. */
 export function CompanyHero({
   title,
   accent,
   lead,
   meta,
   art,
+  display = false,
 }: {
   title: ReactNode;
-  /** Second headline line, set in italic. */
+  /** Second headline line, muted. */
   accent?: ReactNode;
+  /** Display serif titles, only for /brand. */
+  display?: boolean;
   lead: ReactNode;
   meta?: string[];
   art?: ReactNode;
@@ -28,10 +32,24 @@ export function CompanyHero({
     <header className="relative overflow-hidden px-6 pt-24 pb-14 sm:px-10 lg:pt-32">
       <div className="relative grid items-end gap-10 md:grid-cols-[minmax(0,1fr)_auto]">
         <FadeIn>
-          <h1 className="text-balance font-display text-[3.4rem] leading-[0.95] tracking-tight sm:text-7xl">
+          <h1
+            className={cn(
+              "text-balance",
+              display
+                ? "font-display text-[3.4rem] leading-[0.95] tracking-tight sm:text-7xl"
+                : "font-medium text-5xl leading-[1.02] tracking-tighter sm:text-6xl"
+            )}
+          >
             {title}
             {accent ? (
-              <span className="mt-2 block text-[0.62em] text-muted-foreground italic leading-[1.02]">
+              <span
+                className={cn(
+                  "mt-2 block text-muted-foreground",
+                  display
+                    ? "text-[0.62em] italic leading-[1.02]"
+                    : "text-[0.55em] leading-[1.1]"
+                )}
+              >
                 {accent}
               </span>
             ) : null}
@@ -62,7 +80,7 @@ export function CompanyHero({
   );
 }
 
-/** A numbered chapter with a serif title. */
+/** A numbered chapter. */
 export function Chapter({
   index,
   title,
@@ -70,9 +88,12 @@ export function Chapter({
   id,
   children,
   className,
+  display = false,
 }: {
   index: number;
   title: string;
+  /** Display serif title with a roman numeral, only for /brand. */
+  display?: boolean;
   intro?: ReactNode;
   id?: string;
   children: ReactNode;
@@ -84,14 +105,25 @@ export function Chapter({
       id={id}
     >
       <FadeIn>
-        <div className="flex items-baseline gap-3">
-          <span className="font-display text-4xl text-muted-foreground/50 italic sm:text-5xl">
-            {ROMAN[index - 1] ?? index}.
-          </span>
-          <h2 className="font-display text-4xl tracking-tight sm:text-5xl">
-            {title}
-          </h2>
-        </div>
+        {display ? (
+          <div className="flex items-baseline gap-3">
+            <span className="font-display text-4xl text-muted-foreground/50 italic sm:text-5xl">
+              {ROMAN[index - 1] ?? index}.
+            </span>
+            <h2 className="font-display text-4xl tracking-tight sm:text-5xl">
+              {title}
+            </h2>
+          </div>
+        ) : (
+          <div className="flex items-baseline gap-3">
+            <span className="font-medium text-3xl text-muted-foreground/40 tabular-nums tracking-tighter sm:text-4xl">
+              {String(index).padStart(2, "0")}
+            </span>
+            <h2 className="font-medium text-3xl tracking-tighter sm:text-4xl">
+              {title}
+            </h2>
+          </div>
+        )}
         {intro ? (
           <p className="mt-4 max-w-xl text-muted-foreground leading-relaxed">
             {intro}
@@ -130,7 +162,7 @@ export function Tile({
       {kicker ? (
         <div
           className={cn(
-            "mb-5 font-display text-3xl italic",
+            "mb-5 font-medium text-sm",
             tone === "ink" ? "text-background/60" : "text-muted-foreground/70"
           )}
         >
@@ -229,7 +261,7 @@ export function Plate({
   );
 }
 
-/** A big serif line set on a plate. */
+/** A big line of type set on a plate. */
 export function PlateWord({
   children,
   className,
@@ -240,7 +272,7 @@ export function PlateWord({
   return (
     <p
       className={cn(
-        "text-balance text-center font-display text-[2.6rem] leading-[0.95] tracking-tight sm:text-5xl",
+        "text-balance text-center font-medium text-[2.2rem] leading-[1.02] tracking-tighter sm:text-[2.6rem]",
         className
       )}
     >
@@ -262,7 +294,7 @@ export function StatRow({
       <div className="grid gap-8 sm:grid-cols-3">
         {stats.map((stat) => (
           <div key={stat.label}>
-            <div className="font-display text-6xl leading-none tracking-tight">
+            <div className="font-medium text-6xl leading-none tracking-tighter">
               {stat.value}
             </div>
             <p className="mt-3 max-w-[16rem] text-background/70 text-sm leading-relaxed">
@@ -296,7 +328,7 @@ export function CompanyCta({
     <section className="px-6 pt-6 pb-16 sm:px-10">
       <FadeIn>
         <div className="am-accent am-accent-cta relative overflow-hidden rounded-[2rem] px-6 py-14 text-center text-zinc-950 sm:px-12">
-          <h2 className="mx-auto max-w-xl text-balance font-display text-4xl leading-[1.05] tracking-tight sm:text-5xl">
+          <h2 className="mx-auto max-w-xl text-balance font-medium text-4xl leading-[1.05] tracking-tighter sm:text-5xl">
             {title}
           </h2>
           {body ? (

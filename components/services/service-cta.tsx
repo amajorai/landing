@@ -52,7 +52,7 @@ export function ServiceCta({ techName, targetAudience }: ServiceCtaProps) {
       />
       <div className="relative z-10 mx-auto max-w-5xl px-6">
         <div className="text-center">
-          <h2 className="text-balance font-display text-4xl leading-[1.02] tracking-tight sm:text-[2.75rem]">
+          <h2 className="font-medium text-2xl tracking-tighter">
             {targetAudience === "developers"
               ? `Want to build with ${techName}?`
               : targetAudience === "businesses"

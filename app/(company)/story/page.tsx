@@ -127,7 +127,7 @@ export default function StoryPage() {
           <Plate
             art={
               <PlateWord className="max-w-md text-4xl sm:text-5xl">
-                The key everything <span className="italic">plays in.</span>
+                The key everything plays in.
               </PlateWord>
             }
             note="That is what A Major builds for the agent era."
@@ -135,11 +135,7 @@ export default function StoryPage() {
             title="A foundation, not a sound"
           />
           <Plate
-            art={
-              <PlateWord className="text-6xl">
-                amajor<span className="italic">.ai</span>
-              </PlateWord>
-            }
+            art={<PlateWord className="text-6xl">amajor.ai</PlateWord>}
             delay={0.08}
             note="Reads as “a major AI”. Typing the URL already says what we do."
             surface="ink"
@@ -168,15 +164,7 @@ export default function StoryPage() {
                     />
                   ) : (
                     <PlateWord className="text-5xl">
-                      {item.step === "The name" ? (
-                        <>
-                          a <span className="italic">major</span>
-                        </>
-                      ) : (
-                        <>
-                          Two <span className="italic">arms</span>
-                        </>
-                      )}
+                      {item.step === "The name" ? <>a major</> : <>Two arms</>}
                     </PlateWord>
                   )
                 }
@@ -190,9 +178,8 @@ export default function StoryPage() {
           ))}
         </ol>
         <FadeIn>
-          <p className="mt-8 text-balance font-display text-3xl leading-tight tracking-tight sm:text-4xl">
-            The agency is the runway.{" "}
-            <span className="italic">The products are the reason.</span>
+          <p className="mt-8 text-balance font-medium text-3xl leading-tight tracking-tighter sm:text-4xl">
+            The agency is the runway. The products are the reason.
           </p>
         </FadeIn>
       </Chapter>
@@ -211,7 +198,7 @@ export default function StoryPage() {
             {METAPHOR.map((row, i) => (
               <FadeIn delay={i * 0.04} key={row.music}>
                 <li className="grid grid-cols-2 items-center gap-3 rounded-[1.25rem] bg-background px-4 py-4 sm:px-5">
-                  <span className="text-balance font-display text-muted-foreground text-xl italic leading-tight sm:text-2xl">
+                  <span className="text-balance font-medium text-muted-foreground text-xl leading-tight tracking-tighter sm:text-2xl">
                     {row.music}
                   </span>
                   <span className="font-medium text-sm leading-snug">
@@ -240,7 +227,7 @@ export default function StoryPage() {
                     : "bg-[#B497CF] text-zinc-950"
                 )}
               >
-                <h3 className="font-display text-5xl italic tracking-tight">
+                <h3 className="font-medium text-5xl tracking-tighter">
                   {arm === "products" ? "Products" : "A Major Agency"}
                 </h3>
                 <dl className="mt-8 grid gap-2">
@@ -279,10 +266,10 @@ export default function StoryPage() {
                   SURFACES[BELIEF_SURFACES[i]]
                 )}
               >
-                <span className="font-display text-4xl italic leading-none opacity-40">
+                <span className="font-medium text-4xl leading-none tracking-tighter opacity-40">
                   {i + 1}
                 </span>
-                <span className="mt-6 text-balance font-display text-2xl leading-[1.05] tracking-tight">
+                <span className="mt-6 text-balance font-medium text-2xl leading-[1.05] tracking-tighter">
                   {belief}
                 </span>
               </li>
@@ -308,9 +295,8 @@ export default function StoryPage() {
           ]}
         />
         <FadeIn>
-          <p className="mt-8 text-balance font-display text-3xl leading-tight tracking-tight sm:text-4xl">
-            In a world where anyone can ship fast,{" "}
-            <span className="italic">we ship reliably.</span>
+          <p className="mt-8 text-balance font-medium text-3xl leading-tight tracking-tighter sm:text-4xl">
+            In a world where anyone can ship fast, we ship reliably.
           </p>
         </FadeIn>
       </Chapter>

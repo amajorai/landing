@@ -354,6 +354,7 @@ export default function BrandPage() {
             />
           </div>
         }
+        display
         lead="Everything you need to show A Major right. Free for press, partners and friends."
         title="Brand kit"
       />
@@ -372,6 +373,7 @@ export default function BrandPage() {
       </div>
 
       <Chapter
+        display
         index={1}
         intro="The mark and the name together. Reach for this one first."
         title="The logo"
@@ -380,6 +382,7 @@ export default function BrandPage() {
       </Chapter>
 
       <Chapter
+        display
         index={2}
         intro="A star for the A, an open fold for the M. Use it alone where space is tight."
         title="The mark"
@@ -388,6 +391,7 @@ export default function BrandPage() {
       </Chapter>
 
       <Chapter
+        display
         index={3}
         intro="Each product keeps its full kit on its own site, at /brand. Backstage's is at the end of this page. Where a kit isn't out yet, take the logo from here."
         title="Products"
@@ -471,6 +475,7 @@ export default function BrandPage() {
       </Chapter>
 
       <Chapter
+        display
         index={4}
         intro="Ink and paper carry the brand. The dither lavender sets the mood. The accent is for moments, never for body text."
         title="Colour"
@@ -522,7 +527,7 @@ export default function BrandPage() {
         </FadeIn>
       </Chapter>
 
-      <Chapter index={5} title="Type">
+      <Chapter display index={5} title="Type">
         <div className="grid gap-3 md:grid-cols-2">
           <div className="flex flex-col justify-between rounded-3xl bg-foreground p-6 text-background sm:p-8">
             <p className="font-medium text-[7rem] leading-none tracking-tighter">
@@ -553,7 +558,7 @@ export default function BrandPage() {
         </div>
       </Chapter>
 
-      <Chapter index={6} title="Use it well">
+      <Chapter display index={6} title="Use it well">
         <div className="grid gap-3 sm:grid-cols-2">
           {RULES.map((rule) => (
             <div
@@ -596,6 +601,7 @@ export default function BrandPage() {
       </Chapter>
 
       <Chapter
+        display
         id="backstage"
         index={7}
         intro="A small b that is also a camera. The stem carries the shutter button and the viewfinder, the bowl is the lens."

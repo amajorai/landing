@@ -160,7 +160,7 @@ export default function TeamSection() {
     <section className="scroll-mt-24 pt-10 md:pt-14" id="team">
       <div className="mb-1 px-6">
         <FadeIn duration={0.4}>
-          <h2 className="mx-auto max-w-2xl text-balance font-display text-4xl leading-[1.02] tracking-tight sm:text-[2.75rem]">
+          <h2 className="mx-auto max-w-2xl font-medium text-2xl tracking-tighter">
             Our founder
           </h2>
         </FadeIn>

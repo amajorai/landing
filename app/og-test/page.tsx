@@ -13,9 +13,7 @@ export default function OGTestPage() {
           // { title: "Agency OG Image", url: "/og/agency.png" }, // agency — temporarily disabled
         ].map((image) => (
           <div key={image.url}>
-            <h2 className="mb-4 font-display text-3xl tracking-tight sm:text-4xl">
-              {image.title}
-            </h2>
+            <h2 className="mb-4 font-semibold text-xl">{image.title}</h2>
             <div className="relative mb-4 aspect-[1200/630] w-full max-w-3xl overflow-hidden rounded-lg border border-gray-200">
               <Image
                 alt={image.title}

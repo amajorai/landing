@@ -15,6 +15,7 @@ export function GET() {
     "/products/ryu",
     "/products/backstage",
     "/products/alchemy",
+    "/products/update-night",
     "/services",
     "/consultancy",
     "/compare",

@@ -12,6 +12,7 @@ import {
 import { useEffect, useState } from "react";
 import { hyperspeedPresets } from "@/components/HyperSpeedPresets";
 import Hyperspeed from "@/components/hyperspeed-dynamic";
+import { ProductLogo } from "@/components/product-logo";
 import {
   Accordion,
   AccordionContent,
@@ -989,6 +990,7 @@ export function ConsultancyContent() {
                 label:
                   "End-to-end AI agent infrastructure, built before agents went mainstream.",
                 logo: "/logos/ryu.png",
+                product: "ryu" as const,
                 logoAlt: "Ryu",
                 rounded: false,
                 href: "/products/ryu",
@@ -998,6 +1000,7 @@ export function ConsultancyContent() {
                 label:
                   "Calling AI trends before they go viral, because we're in the middle of them.",
                 logo: "/logos/updatenight.svg",
+                product: "updatenight" as const,
                 logoAlt: "Update Night",
                 rounded: true,
                 href: "https://updatenight.com",
@@ -1016,11 +1019,20 @@ export function ConsultancyContent() {
                 target={c.href.startsWith("http") ? "_blank" : undefined}
               >
                 <div className="flex items-center gap-2">
-                  <img
-                    alt={c.logoAlt}
-                    className={`h-5 w-5 object-contain ${c.rounded ? "rounded" : ""}`}
-                    src={c.logo}
-                  />
+                  {c.product ? (
+                    <ProductLogo
+                      alt={c.logoAlt}
+                      className={`h-5 w-5 ${c.rounded ? "rounded" : ""}`}
+                      product={c.product}
+                      size={20}
+                    />
+                  ) : (
+                    <img
+                      alt={c.logoAlt}
+                      className={`h-5 w-5 object-contain ${c.rounded ? "rounded" : ""}`}
+                      src={c.logo}
+                    />
+                  )}
                   <p className="font-semibold text-2xl tracking-tighter">
                     {c.stat}
                   </p>

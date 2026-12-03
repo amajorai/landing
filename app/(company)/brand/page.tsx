@@ -16,9 +16,9 @@ import { generateMetadata as genMeta } from "@/lib/metadata";
 import { RYU_SHORT, RYU_STATUS_KIND, RYU_URL } from "@/lib/ryu";
 import type { ProductStatus } from "@/lib/status";
 import {
+  UPDATENIGHT_PAGE,
   UPDATENIGHT_SHORT,
   UPDATENIGHT_STATUS_KIND,
-  UPDATENIGHT_URL,
 } from "@/lib/updatenight";
 import { cn } from "@/lib/utils";
 
@@ -227,7 +227,7 @@ const PRODUCTS: {
       { label: "SVG", href: "/brand/updatenight-logo.svg" },
       { label: "PNG", href: "/brand/updatenight-logo.png" },
     ],
-    site: { label: "app.updatenight.com", href: UPDATENIGHT_URL },
+    site: { label: "About Update Night", href: UPDATENIGHT_PAGE },
     kit: "https://app.updatenight.com/brand",
   },
 ];

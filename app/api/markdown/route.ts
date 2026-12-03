@@ -30,6 +30,13 @@ Alchemy is open-source, programmable game server infrastructure. Build Minecraft
 - Docs: https://alchemy-docs.titan.tf
 - Status: https://alchemy.titan.tf/status
 
+## Update Night (Beta)
+
+Update Night puts the day's AI news next to build updates from people making software. Browse one directory of AI tools, agent skills, MCP servers and components, see what other builders are shipping, and join the next challenge.
+
+- Product page: https://amajor.ai/products/update-night
+- App: https://app.updatenight.com
+
 ## Contact
 - Email: contact@amajor.ai
 - Website: https://amajor.ai
@@ -65,6 +72,7 @@ Most AI agents didn't deliver. We build the ones that do.
 - Ryu: a managed platform for AI agents. https://amajor.ai/products/ryu
 - Backstage: the open-source YouTube thumbnail maker. https://amajor.ai/products/backstage
 - Alchemy (Beta): programmable game server infrastructure. https://amajor.ai/products/alchemy
+- Update Night (Beta): AI news and build updates, side by side. https://amajor.ai/products/update-night
 
 Visit: https://amajor.ai/products
 `,

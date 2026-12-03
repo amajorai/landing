@@ -3,6 +3,7 @@
 import { Check, ExternalLink, Pause, ShieldCheck } from "lucide-react";
 import { useEffect, useState } from "react";
 import { GridScan } from "@/components/GridScan";
+import { ProductLogo } from "@/components/product-logo";
 import { StatusPill } from "@/components/status-pill";
 import { TriggerResize } from "@/components/trigger-resize";
 import { Button } from "@/components/ui/button";
@@ -136,10 +137,11 @@ export default function RyuHero() {
                 line1={`Ryu. ${RYU_TAGLINE}.`}
                 line2="Built on open-source infrastructure."
                 tag={
-                  <img
+                  <ProductLogo
                     alt="Ryu"
-                    className="h-6 w-6 object-contain"
-                    src="/logos/ryu.png"
+                    className="h-6 w-6"
+                    product="ryu"
+                    size={24}
                   />
                 }
               />

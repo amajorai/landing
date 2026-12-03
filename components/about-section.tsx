@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { ProductLogo } from "@/components/product-logo";
 import { FadeIn } from "@/components/ui/fade-in";
 import { StarMark } from "@/components/ui/star-mark";
 
@@ -245,10 +246,11 @@ export default function ContentSection() {
                 className="inline-flex items-center gap-1 font-semibold text-accent-foreground underline-offset-2 hover:underline"
                 href="/products/ryu"
               >
-                <img
+                <ProductLogo
                   alt="Ryu"
-                  className="inline-block h-3.5 w-3.5 object-contain"
-                  src="/logos/ryu.png"
+                  className="inline-block h-3.5 w-3.5"
+                  product="ryu"
+                  size={14}
                 />
                 Ryu
               </a>

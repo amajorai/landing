@@ -33,6 +33,15 @@ Alchemy is open-source, programmable game server infrastructure. Build Minecraft
 - Docs: https://alchemy-docs.titan.tf
 - Status: https://alchemy.titan.tf/status
 
+## Update Night
+
+> AI news and build updates, side by side. Beta.
+
+Update Night puts the day's AI news next to build updates from people making software. Browse one directory of AI tools, agent skills, MCP servers and components, see what other builders are shipping, and join the next challenge.
+
+- [Update Night](https://amajor.ai/products/update-night): Product overview (Beta)
+- App: https://app.updatenight.com
+
 ## Products
 
 > Most AI agents didn't deliver. We build the ones that do.

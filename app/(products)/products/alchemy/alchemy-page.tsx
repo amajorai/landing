@@ -12,6 +12,7 @@ import {
   Server,
 } from "lucide-react";
 import Link from "next/link";
+import { ProductLogo } from "@/components/product-logo";
 import { StatusPill } from "@/components/status-pill";
 import { DotGridBackground } from "@/components/ui/dot-grid-background";
 import { FadeIn } from "@/components/ui/fade-in";
@@ -152,12 +153,11 @@ export default function AlchemyPage() {
               </div>
 
               <div className="flex flex-wrap items-center gap-3">
-                <img
+                <ProductLogo
                   alt="Alchemy"
-                  className="h-10 w-10 rounded-lg object-contain"
-                  height={40}
-                  src="/logos/alchemy.png"
-                  width={40}
+                  className="h-10 w-10 rounded-lg"
+                  product="alchemy"
+                  size={40}
                 />
                 <div>
                   <div className="flex flex-wrap items-center gap-2">

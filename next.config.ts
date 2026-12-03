@@ -49,6 +49,26 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      // Short and old spellings of the Update Night product page.
+      {
+        source: "/update-night",
+        destination: "/products/update-night",
+        permanent: true,
+      },
+      {
+        source: "/updatenight",
+        destination: "/products/update-night",
+        permanent: true,
+      },
+      {
+        source: "/products/updatenight",
+        destination: "/products/update-night",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

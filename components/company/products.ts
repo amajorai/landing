@@ -7,6 +7,7 @@ import {
 import { RYU_SHORT, RYU_STATUS_KIND, RYU_URL } from "@/lib/ryu";
 import type { ProductStatus } from "@/lib/status";
 import {
+  UPDATENIGHT_PAGE,
   UPDATENIGHT_SHORT,
   UPDATENIGHT_STATUS_KIND,
   UPDATENIGHT_URL,
@@ -61,7 +62,7 @@ export const PRODUCT_PLATES: ProductPlate[] = [
     status: UPDATENIGHT_STATUS_KIND,
     logo: "/brand/updatenight-logo.svg",
     surface: "bg-[#e4e8f4]",
-    href: UPDATENIGHT_URL,
+    href: UPDATENIGHT_PAGE,
     site: { label: "app.updatenight.com", href: UPDATENIGHT_URL },
   },
 ];

@@ -1,5 +1,6 @@
 import { GridScan } from "@/components/GridScan";
 import { HomeProductPanel } from "@/components/home-product-panel";
+import type { ProductLogoName } from "@/components/product-logo";
 import { TriggerResize } from "@/components/trigger-resize";
 import { CrossMark } from "@/components/ui/cross-mark";
 import { FadeIn } from "@/components/ui/fade-in";
@@ -20,7 +21,7 @@ import { generateMetadata as genMeta } from "@/lib/metadata";
 import { RYU_SHORT, RYU_STATUS_KIND, RYU_TAGLINE, RYU_URL } from "@/lib/ryu";
 import type { ProductStatus } from "@/lib/status";
 import {
-  UPDATENIGHT_LOGO,
+  UPDATENIGHT_PAGE,
   UPDATENIGHT_SHORT,
   UPDATENIGHT_STATUS_KIND,
   UPDATENIGHT_TAGLINE,
@@ -61,7 +62,7 @@ const PRODUCTS: {
   statusNote?: string;
   href: string;
   externalUrl: string;
-  logo: string;
+  logo: ProductLogoName;
   logoClassName: string;
   cardClassName: string;
 }[] = [
@@ -73,7 +74,7 @@ const PRODUCTS: {
     status: RYU_STATUS_KIND,
     href: "/products/ryu",
     externalUrl: RYU_URL,
-    logo: "/logos/ryu.png",
+    logo: "ryu",
     logoClassName: "",
     cardClassName: "",
   },
@@ -85,7 +86,7 @@ const PRODUCTS: {
     status: BACKSTAGE_STATUS_KIND,
     href: "/products/backstage",
     externalUrl: BACKSTAGE_REPO_URL,
-    logo: "/logos/backstage.png",
+    logo: "backstage",
     logoClassName: "rounded-[22%]",
     cardClassName: "",
   },
@@ -97,7 +98,7 @@ const PRODUCTS: {
     status: ALCHEMY_STATUS_KIND,
     href: "/products/alchemy",
     externalUrl: ALCHEMY_REPO_URL,
-    logo: "/logos/alchemy.png",
+    logo: "alchemy",
     logoClassName: "rounded-[22%]",
     cardClassName: "",
   },
@@ -107,9 +108,9 @@ const PRODUCTS: {
     tagline: UPDATENIGHT_TAGLINE,
     description: UPDATENIGHT_SHORT,
     status: UPDATENIGHT_STATUS_KIND,
-    href: UPDATENIGHT_URL,
+    href: UPDATENIGHT_PAGE,
     externalUrl: UPDATENIGHT_URL,
-    logo: UPDATENIGHT_LOGO,
+    logo: "updatenight",
     logoClassName: "rounded-[22%]",
     cardClassName: "",
   },

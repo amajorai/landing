@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { ProductLogo } from "@/components/product-logo";
 import { FadeIn } from "@/components/ui/fade-in";
 import { StarMark } from "@/components/ui/star-mark";
 
@@ -80,10 +81,11 @@ function AgentAppVisual() {
             >
               {m.role === "agent" && (
                 <span className="mb-0.5 flex items-center gap-1">
-                  <img
+                  <ProductLogo
                     alt="Ryu"
-                    className="h-2.5 w-2.5 object-contain"
-                    src="/logos/ryu.png"
+                    className="h-2.5 w-2.5"
+                    product="ryu"
+                    size={10}
                   />
                   <span className="font-medium text-[8px] text-amber-500/80">
                     Ryu
@@ -419,10 +421,11 @@ export default function RyuSection() {
           <div className="space-y-3">
             <div className="flex flex-col items-start gap-1.5 md:flex-row md:items-center md:gap-3">
               <h2 className="flex items-center gap-2 font-medium text-2xl tracking-tighter">
-                <img
+                <ProductLogo
                   alt="Ryu"
-                  className="order-last h-5 w-5 object-contain md:order-first"
-                  src="/logos/ryu.png"
+                  className="order-last h-5 w-5 md:order-first"
+                  product="ryu"
+                  size={20}
                 />
                 How Ryu works
               </h2>

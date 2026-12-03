@@ -4,6 +4,11 @@ import {
   BACKSTAGE_REPO_URL,
   BACKSTAGE_URL,
 } from "@/lib/backstage";
+import {
+  UPDATENIGHT_PITCH,
+  UPDATENIGHT_STATUS,
+  UPDATENIGHT_URL,
+} from "@/lib/updatenight";
 
 const organizationSchema = {
   "@context": "https://schema.org",
@@ -222,6 +227,23 @@ const backstageSchema = {
   },
 };
 
+const updateNightSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: "Update Night",
+  applicationCategory: "DeveloperApplication",
+  description: UPDATENIGHT_PITCH,
+  url: "https://amajor.ai/products/update-night",
+  sameAs: [UPDATENIGHT_URL],
+  operatingSystem: "Web",
+  releaseNotes: UPDATENIGHT_STATUS,
+  author: {
+    "@type": "Organization",
+    name: "A Major",
+    url: "https://amajor.ai",
+  },
+};
+
 const alchemySchema = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
@@ -288,6 +310,12 @@ export default function StructuredData() {
       />
       <script
         dangerouslySetInnerHTML={{ __html: JSON.stringify(alchemySchema) }}
+        type="application/ld+json"
+      />
+      <script
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(updateNightSchema),
+        }}
         type="application/ld+json"
       />
       <script

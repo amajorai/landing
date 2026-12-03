@@ -22,11 +22,10 @@ import {
 import { generateMetadata } from "@/lib/metadata";
 import { RYU_SHORT, RYU_STATUS_KIND, RYU_TAGLINE } from "@/lib/ryu";
 import {
-  UPDATENIGHT_LOGO,
+  UPDATENIGHT_PAGE,
   UPDATENIGHT_SHORT,
   UPDATENIGHT_STATUS_KIND,
   UPDATENIGHT_TAGLINE,
-  UPDATENIGHT_URL,
 } from "@/lib/updatenight";
 
 export const metadata = generateMetadata({
@@ -88,7 +87,7 @@ export default function RootPage() {
           <HomeProductPanel
             href="/products/ryu"
             line={RYU_SHORT}
-            logo="/logos/ryu.png"
+            logo="ryu"
             name="Ryu"
             status={RYU_STATUS_KIND}
             tagline={RYU_TAGLINE}
@@ -97,7 +96,7 @@ export default function RootPage() {
           <HomeProductPanel
             href="/products/backstage"
             line={BACKSTAGE_SHORT}
-            logo="/logos/backstage.png"
+            logo="backstage"
             logoClassName="rounded-[22%]"
             name="Backstage"
             status={BACKSTAGE_STATUS_KIND}
@@ -107,7 +106,7 @@ export default function RootPage() {
           <HomeProductPanel
             href="/products/alchemy"
             line={ALCHEMY_SHORT}
-            logo="/logos/alchemy.png"
+            logo="alchemy"
             logoClassName="rounded-[22%]"
             name="Alchemy"
             status={ALCHEMY_STATUS_KIND}
@@ -115,9 +114,9 @@ export default function RootPage() {
           />
 
           <HomeProductPanel
-            href={UPDATENIGHT_URL}
+            href={UPDATENIGHT_PAGE}
             line={UPDATENIGHT_SHORT}
-            logo={UPDATENIGHT_LOGO}
+            logo="updatenight"
             logoClassName="rounded-[22%]"
             name="Update Night"
             status={UPDATENIGHT_STATUS_KIND}

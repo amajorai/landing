@@ -75,6 +75,25 @@ Alchemy is open-source, programmable game server infrastructure. Build Minecraft
 
 ---
 
+## Update Night
+
+> AI news and build updates, side by side.
+
+Update Night puts the day's AI news next to build updates from people making software. Browse one directory of AI tools, agent skills, MCP servers and components, see what other builders are shipping, and join the next challenge.
+
+- One directory of AI tools, agent skills, MCP servers and components
+- AI developer news from outlets and the community, newest first
+- Projects shared by builders: apps, developer tools, websites and open-source work
+- Find builders by skill, experience and availability
+- Build challenges, hackathons and community events
+- Save tools, skills and MCP servers when signed in
+
+- **Status:** Beta
+- **Product page:** https://amajor.ai/products/update-night
+- **App:** https://app.updatenight.com
+
+---
+
 ## Products
 
 > Most AI agents didn't deliver. We build the ones that do.
@@ -84,6 +103,7 @@ Industry research puts real enterprise value from AI agents under 10%. A Major b
 - **Ryu:** https://amajor.ai/products/ryu
 - **Backstage:** https://amajor.ai/products/backstage
 - **Alchemy (Beta):** https://amajor.ai/products/alchemy
+- **Update Night (Beta):** https://amajor.ai/products/update-night
 - **All products:** https://amajor.ai/products
 
 ---

@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { ProductLogo, type ProductLogoName } from "@/components/product-logo";
 import { StatusPill } from "@/components/status-pill";
 import { DotGridBackground } from "@/components/ui/dot-grid-background";
 import type { ProductStatus } from "@/lib/status";
@@ -10,7 +10,8 @@ interface HomeProductPanelProps {
   name: string;
   tagline: string;
   line: string;
-  logo: string;
+  /** Which product icon to show. It turns white in dark mode. */
+  logo: ProductLogoName;
   logoClassName?: string;
   status: ProductStatus;
   statusNote?: string;
@@ -33,13 +34,10 @@ function PanelBody({
   return (
     <div className="relative z-10">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-        <Image
-          alt=""
-          className={cn("size-8 shrink-0 object-contain", logoClassName)}
-          height={32}
-          src={logo}
-          unoptimized
-          width={32}
+        <ProductLogo
+          className={cn("size-8", logoClassName)}
+          product={logo}
+          size={32}
         />
         <span className="font-medium text-xl tracking-tighter">{name}</span>
         <StatusPill note={statusNote} status={status} />

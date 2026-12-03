@@ -22,6 +22,18 @@ function lsWrite(key: string, value: string): void {
   } catch {}
 }
 
+function subscribeToNothing(): () => void {
+  return () => undefined;
+}
+
+function getSpeechSupportSnapshot(): boolean {
+  return "speechSynthesis" in window;
+}
+
+function getServerSpeechSupportSnapshot(): boolean {
+  return false;
+}
+
 interface UseSpeechSynthesisOptions {
   onEnd?: () => void;
 }
@@ -103,8 +115,15 @@ export function useSpeechSynthesis(
   const savedVoiceNameRef = React.useRef<string | null>(lsRead(LS_VOICE));
   const totalSecondsRef = React.useRef(0);
 
-  const isSupported =
-    typeof window !== "undefined" && "speechSynthesis" in window;
+  // Read support through useSyncExternalStore so the server render and the
+  // hydration render both see false; the client then re-renders with the real
+  // value. Reading `window` directly during render made the client render the
+  // player controls that the server never sent, which threw React error #418.
+  const isSupported = React.useSyncExternalStore(
+    subscribeToNothing,
+    getSpeechSupportSnapshot,
+    getServerSpeechSupportSnapshot
+  );
 
   const estimateDuration = React.useCallback((text: string) => {
     const totalWords = text.split(/\s+/).filter(Boolean).length;

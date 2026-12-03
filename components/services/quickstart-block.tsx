@@ -44,7 +44,7 @@ export function QuickstartBlock({
         </div>
         <FramePanel className="overflow-hidden p-0">
           <pre className="!my-0 overflow-x-auto bg-transparent p-4 text-foreground text-sm">
-            <code className="font-mono">{code}</code>
+            <code className="font-code">{code}</code>
           </pre>
         </FramePanel>
       </Frame>

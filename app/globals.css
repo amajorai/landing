@@ -107,8 +107,10 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
-  /* No monospace on this site: font-mono and code text use Geist too. */
+  /* Monospace is for code samples only. font-mono (labels, counters, keyboard
+     hints) stays Geist; code blocks and inline code use font-code. */
   --font-mono: var(--font-geist-sans);
+  --font-code: var(--font-geist-mono), ui-monospace, monospace;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -250,6 +252,10 @@
   html {
     overflow-x: hidden;
     @apply font-sans;
+  }
+  pre,
+  code {
+    font-family: var(--font-code);
   }
   body {
     @apply bg-background text-foreground;

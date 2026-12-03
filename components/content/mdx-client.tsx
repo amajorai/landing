@@ -92,7 +92,7 @@ export function CodeBlock({
       <FramePanel className="overflow-hidden p-0">
         <pre
           className={cn(
-            "!my-0 !bg-transparent overflow-x-auto p-4 text-sm [&_code]:font-mono",
+            "!my-0 !bg-transparent overflow-x-auto p-4 text-sm [&_code]:font-code",
             className
           )}
           ref={ref}

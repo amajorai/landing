@@ -108,7 +108,7 @@ export const mdxComponents: MDXComponents = {
       <code className={className} {...props} />
     ) : (
       <code
-        className="rounded bg-muted px-1 py-0.5 font-mono text-foreground text-sm"
+        className="rounded bg-muted px-1 py-0.5 font-code text-foreground text-sm"
         {...props}
       />
     ),

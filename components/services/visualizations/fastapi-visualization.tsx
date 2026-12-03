@@ -110,7 +110,7 @@ export function FastapiVisualization() {
         {/* LEFT: Python */}
         <div className="flex h-full flex-1 flex-col rounded-md border border-teal-500/40 bg-[#042f2e] p-2">
           <div className="mb-1 font-mono text-[9px] text-teal-300">main.py</div>
-          <pre className="whitespace-pre font-mono text-[9px] text-teal-100 leading-[1.35] lg:text-[10px]">
+          <pre className="whitespace-pre font-code text-[9px] text-teal-100 leading-[1.35] lg:text-[10px]">
             {fullText.slice(0, pyChars)}
             {pyChars < fullText.length && (
               <span className="inline-block h-[1em] w-1 animate-pulse bg-teal-300" />
@@ -142,7 +142,7 @@ export function FastapiVisualization() {
           <div className="mb-1 font-mono text-[9px] text-emerald-300">
             openapi.json
           </div>
-          <pre className="whitespace-pre font-mono text-[9px] text-emerald-100 leading-[1.35] lg:text-[10px]">
+          <pre className="whitespace-pre font-code text-[9px] text-emerald-100 leading-[1.35] lg:text-[10px]">
             {OPENAPI_LINES.map((line, i) => (
               <div
                 key={i}

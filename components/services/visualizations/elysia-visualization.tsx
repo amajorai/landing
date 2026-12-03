@@ -190,7 +190,7 @@ export function ElysiaVisualization() {
           <div className="mb-1 font-mono text-[9px] text-fuchsia-600 dark:text-fuchsia-300">
             server.ts
           </div>
-          <pre className="whitespace-pre font-mono text-[9px] text-fuchsia-900 leading-[1.3] lg:text-[10px] dark:text-fuchsia-50">
+          <pre className="whitespace-pre font-code text-[9px] text-fuchsia-900 leading-[1.3] lg:text-[10px] dark:text-fuchsia-50">
             {visibleServer}
             {phase === "typing-server" && (
               <span className="inline-block h-[1em] w-1 animate-pulse bg-fuchsia-500" />
@@ -203,7 +203,7 @@ export function ElysiaVisualization() {
           <div className="mb-1 font-mono text-[9px] text-fuchsia-500 dark:text-fuchsia-200">
             client.ts
           </div>
-          <pre className="whitespace-pre font-mono text-[9px] text-fuchsia-900 leading-[1.3] lg:text-[10px] dark:text-fuchsia-50">
+          <pre className="whitespace-pre font-code text-[9px] text-fuchsia-900 leading-[1.3] lg:text-[10px] dark:text-fuchsia-50">
             {visibleClient}
             {phase === "typing-client" && (
               <span className="inline-block h-[1em] w-1 animate-pulse bg-fuchsia-400" />

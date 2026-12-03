@@ -456,7 +456,7 @@ const AUDIENCES: Audience[] = [
     label: "Established SMBs",
     title: "You run a real business. Time to bring it online.",
     description:
-      "Restaurants, clinics, retail shops, logistics firms — businesses that have been operating offline and are ready to grow through digital. We handle the whole transition.",
+      "Restaurants, clinics, retail shops, logistics firms: businesses that have been operating offline and are ready to grow through digital. We handle the whole transition.",
     className: "md:col-span-2 flex flex-col",
     visual: <SmBRevenueVisual />,
   },

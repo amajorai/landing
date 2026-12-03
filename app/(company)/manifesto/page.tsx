@@ -128,7 +128,7 @@ export default function ManifestoPage() {
       <CompanyHero
         art={
           <div className="grid grid-cols-2 gap-3">
-            <div className="flex size-28 items-center justify-center rounded-[1.75rem] bg-zinc-950 text-white">
+            <div className="flex size-28 items-center justify-center rounded-[1.75rem] bg-zinc-950 text-white dark:bg-zinc-900">
               <X className="size-10" strokeWidth={1.5} />
             </div>
             <div className="flex size-28 items-center justify-center rounded-[1.75rem] bg-[#B497CF] text-zinc-950">

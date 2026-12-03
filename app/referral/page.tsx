@@ -2,7 +2,7 @@ import { generateMetadata } from "@/lib/metadata";
 import ReferralContent from "./content";
 
 export const metadata = generateMetadata({
-  title: "Referral Program — Earn 5% Commission — A Major",
+  title: "Referral Program: Earn 5% Commission | A Major",
   description:
     "Refer a client to A Major and earn 5% of the total project cost on completion. Anyone can refer. We bank transfer the fee directly to you.",
   url: "/referral",

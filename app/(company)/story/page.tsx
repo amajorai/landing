@@ -236,7 +236,7 @@ export default function StoryPage() {
                 className={cn(
                   "h-full rounded-3xl p-6 sm:p-8",
                   arm === "products"
-                    ? "bg-zinc-950 text-white"
+                    ? "bg-zinc-950 text-white dark:bg-zinc-900"
                     : "bg-[#B497CF] text-zinc-950"
                 )}
               >

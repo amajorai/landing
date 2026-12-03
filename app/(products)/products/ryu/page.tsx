@@ -13,7 +13,7 @@ import { generateMetadata as genMeta } from "@/lib/metadata";
 import { RYU_PITCH, RYU_TAGLINE } from "@/lib/ryu";
 
 export const metadata = genMeta({
-  title: `Ryu — ${RYU_TAGLINE}`,
+  title: `Ryu: ${RYU_TAGLINE}`,
   description: RYU_PITCH,
   url: "/products/ryu",
   tags: [

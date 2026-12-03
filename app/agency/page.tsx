@@ -62,7 +62,7 @@ const GITHUB_USERNAME = "jiaweing";
 const GITHUB_PROFILE_URL = "https://github.com/jiaweing";
 
 export const metadata = generateMetadata({
-  title: "Software that just works. Experts you can talk to. — A Major",
+  title: "Software that just works. Experts you can talk to. | A Major",
   description:
     "A Major is a founder-led Singapore software agency. We build web apps, mobile apps, SaaS products, and e-commerce platforms for startups and enterprises worldwide.",
   url: "/agency",

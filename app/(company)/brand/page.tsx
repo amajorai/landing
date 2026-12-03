@@ -182,7 +182,7 @@ const PRODUCTS: {
   surface: string;
   files: { label: string; href: string }[];
   site: { label: string; href: string };
-  /** Anchor of the product's full kit on this page, once it has one. */
+  /** The product's full kit: its own site's /brand page, or an anchor here. */
   kit?: string;
 }[] = [
   {
@@ -215,6 +215,7 @@ const PRODUCTS: {
     surface: "bg-[#d9f2e3]",
     files: [{ label: "PNG", href: "/brand/alchemy-logo.png" }],
     site: { label: "About Alchemy", href: "/products/alchemy" },
+    kit: "https://alchemy.titan.tf/brand",
   },
   {
     name: "Update Night",
@@ -227,6 +228,7 @@ const PRODUCTS: {
       { label: "PNG", href: "/brand/updatenight-logo.png" },
     ],
     site: { label: "app.updatenight.com", href: UPDATENIGHT_URL },
+    kit: "https://app.updatenight.com/brand",
   },
 ];
 
@@ -387,7 +389,7 @@ export default function BrandPage() {
 
       <Chapter
         index={3}
-        intro="Each product is building its own kit. Backstage's is ready, at the end of this page. For the others, take the logo from here."
+        intro="Each product keeps its full kit on its own site, at /brand. Backstage's is at the end of this page. Where a kit isn't out yet, take the logo from here."
         title="Products"
       >
         <div className="grid gap-3 md:grid-cols-2">
@@ -424,9 +426,18 @@ export default function BrandPage() {
                     <a
                       className="mt-3 inline-flex w-fit items-center gap-1 font-medium text-foreground text-xs underline-offset-4 hover:underline"
                       href={product.kit}
+                      {...(product.kit.startsWith("http")
+                        ? { rel: "noopener noreferrer", target: "_blank" }
+                        : {})}
                     >
-                      See the full kit
-                      <ArrowDown className="size-3.5" />
+                      {product.kit.startsWith("http")
+                        ? `Full kit on ${new URL(product.kit).host}/brand`
+                        : "See the full kit"}
+                      {product.kit.startsWith("http") ? (
+                        <ArrowUpRight className="size-3.5" />
+                      ) : (
+                        <ArrowDown className="size-3.5" />
+                      )}
                     </a>
                   ) : (
                     <p className="mt-3 font-medium text-foreground/70 text-xs">

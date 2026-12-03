@@ -232,7 +232,7 @@ const FEATURES = [
   {
     title: "Layer-Based Editor",
     description:
-      "Drag, resize, and rotate elements with a professional layer system — undo/redo and auto-save included.",
+      "Drag, resize, and rotate elements with a professional layer system, with undo/redo and auto-save included.",
     visual: <LayerEditorVisual />,
   },
   {
@@ -244,7 +244,7 @@ const FEATURES = [
   {
     title: "AI Background Removal",
     description:
-      "Remove backgrounds instantly with WebAssembly-based inference or the BRIA RMBG-1.4 model — no cloud required.",
+      "Remove backgrounds instantly with WebAssembly-based inference or the BRIA RMBG-1.4 model, no cloud required.",
     visual: <AIRemovalVisual />,
   },
   {
@@ -330,25 +330,22 @@ export default function BackstagePage() {
                 <span>Backstage</span>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-red-500/10">
-                  <svg
-                    className="h-6 w-6 text-red-500"
-                    fill="currentColor"
-                    viewBox="0 0 24 24"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
-                  </svg>
-                </div>
+              <div className="flex flex-wrap items-center gap-5">
+                <img
+                  alt="Backstage"
+                  className="size-16 rounded-[22%] object-contain"
+                  height={64}
+                  src="/brand/backstage-logo.svg"
+                  width={64}
+                />
                 <div>
                   <div className="flex items-center gap-2">
-                    <h1 className="font-semibold text-3xl tracking-tighter">
+                    <h1 className="font-display font-normal text-5xl leading-[0.95] tracking-tight sm:text-6xl">
                       Backstage
                     </h1>
                     <StatusPill status={BACKSTAGE_STATUS_KIND} />
                   </div>
-                  <p className="text-muted-foreground text-sm">
+                  <p className="mt-2 font-display text-2xl text-muted-foreground italic leading-tight sm:text-3xl">
                     {BACKSTAGE_TAGLINE}
                   </p>
                 </div>
@@ -358,8 +355,8 @@ export default function BackstagePage() {
                 Backstage is a free, open-source desktop application for
                 designing high-performing YouTube thumbnails. Layer-based
                 editing, AI-powered background removal, video frame extraction,
-                and AI image generation — all running locally on your machine.
-                No cloud subscriptions, no data leaving your device.
+                and AI image generation, all running locally on your machine. No
+                cloud subscriptions, no data leaving your device.
               </p>
 
               <div className="flex flex-wrap items-center gap-4 pt-2">

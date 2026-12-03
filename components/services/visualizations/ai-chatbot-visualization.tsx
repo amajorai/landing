@@ -12,7 +12,7 @@ const EXCHANGES = [
   },
   {
     user: "Can I change the address?",
-    bot: "Yes — updated to your new address.",
+    bot: "Yes, updated to your new address.",
   },
 ];
 const CYCLE_MS = 6400;

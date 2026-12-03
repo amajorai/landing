@@ -157,8 +157,8 @@ export function Tile({
  * so the company pages read as pages of the same book.
  */
 export const SURFACES = {
-  ink: "bg-zinc-950 text-white",
-  paper: "bg-white text-zinc-950 dark:bg-zinc-800 dark:text-white",
+  ink: "bg-zinc-950 text-white dark:bg-black",
+  paper: "bg-white text-zinc-950 dark:bg-zinc-100",
   dither: "bg-[#B497CF] text-zinc-950",
   accent: "am-accent am-accent-cta text-zinc-950",
 } as const;

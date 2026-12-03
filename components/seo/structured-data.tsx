@@ -150,7 +150,7 @@ const serviceSchema = {
     url: "https://amajor.ai",
   },
   description:
-    "Websites, apps, and enterprise systems with AI agents at the core — from the Agency arm. Agent-native products including Ryu, a managed platform for AI agents — from the Products arm.",
+    "Websites, apps, and enterprise systems with AI agents at the core, from the Agency arm. Agent-native products including Ryu, a managed platform for AI agents, from the Products arm.",
   offers: {
     "@type": "Offer",
     availability: "https://schema.org/InStock",

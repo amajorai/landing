@@ -151,22 +151,22 @@ export default function AlchemyPage() {
                 <span>Alchemy</span>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="flex flex-wrap items-center gap-5">
                 <img
                   alt="Alchemy"
-                  className="h-10 w-10 rounded-lg object-contain"
-                  height={40}
+                  className="size-16 rounded-[22%] object-contain"
+                  height={64}
                   src="/logos/alchemy.png"
-                  width={40}
+                  width={64}
                 />
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <h1 className="font-semibold text-3xl tracking-tighter">
+                    <h1 className="font-display font-normal text-5xl leading-[0.95] tracking-tight sm:text-6xl">
                       Alchemy
                     </h1>
                     <BetaBadge />
                   </div>
-                  <p className="text-muted-foreground text-sm">
+                  <p className="mt-2 font-display text-2xl text-muted-foreground italic leading-tight sm:text-3xl">
                     {ALCHEMY_TAGLINE}
                   </p>
                 </div>

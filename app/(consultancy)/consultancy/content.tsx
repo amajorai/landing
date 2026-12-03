@@ -917,7 +917,7 @@ export function ConsultancyContent() {
               />
               <div className="relative z-10">
                 <p className="font-medium text-[10px] text-muted-foreground/50 uppercase tracking-widest">
-                  Paid — net $50
+                  Paid, net $50
                 </p>
                 <div className="mt-2 flex items-baseline gap-2">
                   <p className="font-semibold text-4xl tracking-tighter">

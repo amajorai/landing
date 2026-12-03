@@ -271,7 +271,7 @@ export default function AboutPage() {
             title="Founder"
           />
           <FadeIn className="h-full" delay={0.08}>
-            <div className="flex h-full flex-col rounded-3xl bg-zinc-950 p-6 text-white sm:p-8">
+            <div className="flex h-full flex-col rounded-3xl bg-zinc-950 p-6 text-white sm:p-8 dark:bg-zinc-900">
               <p className="font-display text-5xl leading-none tracking-tight sm:text-6xl">
                 Jia Wei <span className="italic">Ng</span>
               </p>

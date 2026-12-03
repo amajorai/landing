@@ -120,7 +120,7 @@ export function DockerVisualization() {
         ctx.strokeRect(padX + offsetX, y, W - padX * 2, layerH);
 
         // Command text
-        ctx.font = "10px var(--font-geist-mono, monospace)";
+        ctx.font = "10px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = cmdColor;
         ctx.textAlign = "left";
         ctx.textBaseline = "middle";
@@ -148,7 +148,7 @@ export function DockerVisualization() {
               ? buildingColor
               : doneColor;
 
-        ctx.font = "bold 9px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 9px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = badgeColor;
         ctx.textAlign = "right";
         ctx.fillText(badgeText, W - padX - 6 + offsetX, y + layerH / 2);
@@ -160,7 +160,7 @@ export function DockerVisualization() {
       if (elapsed > 5200) {
         const fadeT = Math.min(1, (elapsed - 5200) / 400);
         ctx.globalAlpha = fadeT;
-        ctx.font = "bold 10px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 10px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = doneColor;
         ctx.textAlign = "left";
         ctx.textBaseline = "middle";

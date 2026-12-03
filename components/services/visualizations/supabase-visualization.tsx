@@ -152,13 +152,13 @@ export function SupabaseVisualization() {
       }
 
       // PG label
-      ctx.font = `bold ${Math.round(coreR * 0.42)}px var(--font-geist-mono, monospace)`;
+      ctx.font = `bold ${Math.round(coreR * 0.42)}px var(--font-geist-sans, sans-serif)`;
       ctx.fillStyle = textColor;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillText("Postgres", cx, cy - 4);
       // RLS shield (small text below)
-      ctx.font = `${Math.round(coreR * 0.28)}px var(--font-geist-mono, monospace)`;
+      ctx.font = `${Math.round(coreR * 0.28)}px var(--font-geist-sans, sans-serif)`;
       ctx.fillStyle = postgresColor;
       ctx.fillText("[RLS]", cx, cy + coreR * 0.45);
 
@@ -179,7 +179,7 @@ export function SupabaseVisualization() {
         ctx.lineWidth = isActive ? 2 : 1.2;
         ctx.stroke();
 
-        ctx.font = "bold 10px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 10px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = textColor;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";

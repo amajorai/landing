@@ -158,7 +158,7 @@ export function ExpressVisualization() {
           label = "auth: x";
         }
 
-        ctx.font = "bold 9px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 9px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = textColor;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
@@ -187,17 +187,17 @@ export function ExpressVisualization() {
       ctx.stroke();
 
       if (showError) {
-        ctx.font = "bold 10px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 10px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = errorColor;
         ctx.textAlign = "center";
         ctx.fillText("401", px, py - 14);
       } else if (isFailure) {
-        ctx.font = "bold 9px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 9px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = textColor;
         ctx.textAlign = "center";
         ctx.fillText("req", px, py - 12);
       } else {
-        ctx.font = "bold 9px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 9px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = textColor;
         ctx.textAlign = "center";
         ctx.fillText("req", px, py - 12);

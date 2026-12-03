@@ -77,12 +77,12 @@ export function UnistylesVisualization() {
         ctx.stroke();
 
         ctx.fillStyle = textColor;
-        ctx.font = `${Math.round(h * 0.35)}px var(--font-geist-mono, monospace)`;
+        ctx.font = `${Math.round(h * 0.35)}px var(--font-geist-sans, sans-serif)`;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         ctx.fillText(label, x + w / 2, y + h / 2 - (sub ? 5 : 0));
         if (sub) {
-          ctx.font = `${Math.round(h * 0.25)}px var(--font-geist-mono, monospace)`;
+          ctx.font = `${Math.round(h * 0.25)}px var(--font-geist-sans, sans-serif)`;
           ctx.fillStyle = color;
           ctx.fillText(sub, x + w / 2, y + h / 2 + 7);
         }
@@ -170,7 +170,7 @@ export function UnistylesVisualization() {
 
       // Lane label
       ctx.fillStyle = slowColor;
-      ctx.font = `${Math.round(H * 0.05)}px var(--font-geist-mono, monospace)`;
+      ctx.font = `${Math.round(H * 0.05)}px var(--font-geist-sans, sans-serif)`;
       ctx.textAlign = "left";
       ctx.textBaseline = "top";
       ctx.fillText("StyleSheet", pad, topY + boxH + 2);
@@ -198,12 +198,12 @@ export function UnistylesVisualization() {
       drawBox(pad * 3 + boxW * 2, midY, boxW, boxH, fastColor, "Render");
       // "0ms" badge where the bridge would be
       ctx.fillStyle = fastColor;
-      ctx.font = `bold ${Math.round(H * 0.05)}px var(--font-geist-mono, monospace)`;
+      ctx.font = `bold ${Math.round(H * 0.05)}px var(--font-geist-sans, sans-serif)`;
       ctx.textAlign = "center";
       ctx.fillText("0ms bridge", pad * 3.5 + boxW * 3.5, midY + boxH / 2);
 
       ctx.fillStyle = jsiColor;
-      ctx.font = `${Math.round(H * 0.05)}px var(--font-geist-mono, monospace)`;
+      ctx.font = `${Math.round(H * 0.05)}px var(--font-geist-sans, sans-serif)`;
       ctx.textAlign = "left";
       ctx.fillText("Unistyles", pad, midY + boxH + 2);
 
@@ -227,7 +227,7 @@ export function UnistylesVisualization() {
       }
       ctx.globalAlpha = 1;
       ctx.fillStyle = textColor;
-      ctx.font = `bold ${Math.round(H * 0.065)}px var(--font-geist-mono, monospace)`;
+      ctx.font = `bold ${Math.round(H * 0.065)}px var(--font-geist-sans, sans-serif)`;
       ctx.textAlign = "right";
       ctx.textBaseline = "top";
       ctx.fillText("120fps", W - pad - 2, perfY - 2);

@@ -129,7 +129,7 @@ export function NodejsVisualization() {
           ctx.fill();
         }
 
-        ctx.font = "bold 9px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 9px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = isActive ? "#052e16" : textColor;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
@@ -167,7 +167,7 @@ export function NodejsVisualization() {
           ctx.roundRect(tx - 13, ty - 7, 26, 13, 3);
           ctx.fillStyle = callbackColor;
           ctx.fill();
-          ctx.font = "bold 8px var(--font-geist-mono, monospace)";
+          ctx.font = "bold 8px var(--font-geist-sans, sans-serif)";
           ctx.fillStyle = "#422006";
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
@@ -186,7 +186,7 @@ export function NodejsVisualization() {
       ctx.strokeStyle = phaseColor;
       ctx.lineWidth = 1;
       ctx.stroke();
-      ctx.font = "bold 9px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 9px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = textColor;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";

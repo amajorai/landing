@@ -215,14 +215,14 @@ export function CloudflareWorkersVisualization() {
       if (localFrame >= 20 && localFrame < 110) {
         const midX = (userX + popX) / 2;
         const midY = (userY + popY) / 2 - 10;
-        ctx.font = "600 10px var(--font-geist-mono, monospace)";
+        ctx.font = "600 10px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = textColor;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         ctx.fillText("~8ms", midX, midY);
 
         // V8 Isolates label near active PoP
-        ctx.font = "500 9px var(--font-geist-mono, monospace)";
+        ctx.font = "500 9px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = activePopColor;
         const labelOffsetX = popX > cx ? 10 : -10;
         ctx.textAlign = popX > cx ? "left" : "right";

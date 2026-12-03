@@ -92,12 +92,12 @@ export function DotnetMvcVisualization() {
         ctx.stroke();
 
         ctx.fillStyle = textColor;
-        ctx.font = `${Math.round(h * 0.32)}px var(--font-geist-mono, monospace)`;
+        ctx.font = `${Math.round(h * 0.32)}px var(--font-geist-sans, sans-serif)`;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         ctx.fillText(label, x + w / 2, y + h / 2 - (sub ? 5 : 0));
         if (sub) {
-          ctx.font = `${Math.round(h * 0.22)}px var(--font-geist-mono, monospace)`;
+          ctx.font = `${Math.round(h * 0.22)}px var(--font-geist-sans, sans-serif)`;
           ctx.fillStyle = color;
           ctx.fillText(sub, x + w / 2, y + h / 2 + 7);
         }
@@ -165,7 +165,7 @@ export function DotnetMvcVisualization() {
       ctx.stroke();
       ctx.setLineDash([]);
       ctx.fillStyle = filterColor;
-      ctx.font = `${Math.round(H * 0.038)}px var(--font-geist-mono, monospace)`;
+      ctx.font = `${Math.round(H * 0.038)}px var(--font-geist-sans, sans-serif)`;
       ctx.textAlign = "left";
       ctx.textBaseline = "middle";
       ctx.fillText("Filter pipeline", fpStartX, fpY - 4);

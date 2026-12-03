@@ -143,13 +143,13 @@ export function NextjsVisualization() {
         ctx.stroke();
         ctx.globalAlpha = 1;
 
-        ctx.font = "bold 10px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 10px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = textColor;
         ctx.textAlign = "left";
         ctx.textBaseline = "middle";
         ctx.fillText(r.path, routeX + 8, y + rowH / 2);
 
-        ctx.font = "8px var(--font-geist-mono, monospace)";
+        ctx.font = "8px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = colorFor(r.kind);
         ctx.textAlign = "right";
         ctx.fillText(r.kind, routeX + rowW - 8, y + rowH / 2);

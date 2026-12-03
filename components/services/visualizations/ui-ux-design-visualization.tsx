@@ -98,7 +98,7 @@ export function UiUxDesignVisualization() {
         ctx.setLineDash([]);
       }
 
-      ctx.font = `${morphT > 0.5 ? "bold " : ""}8px var(--font-geist-mono, monospace)`;
+      ctx.font = `${morphT > 0.5 ? "bold " : ""}8px var(--font-geist-sans, sans-serif)`;
       ctx.fillStyle = textColor;
       ctx.globalAlpha = lerp(0.4, 1, morphT);
       ctx.textAlign = "left";
@@ -187,7 +187,7 @@ export function UiUxDesignVisualization() {
       ctx.stroke();
       ctx.globalAlpha = 1;
 
-      ctx.font = "6px var(--font-geist-mono, monospace)";
+      ctx.font = "6px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = textColor;
       ctx.globalAlpha = lerp(0.3, 0.8, morphT);
       ctx.textAlign = "center";
@@ -198,7 +198,7 @@ export function UiUxDesignVisualization() {
       );
       ctx.globalAlpha = 1;
 
-      ctx.font = "bold 9px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 9px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = textColor;
       ctx.textAlign = "center";
       ctx.fillText(

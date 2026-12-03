@@ -87,7 +87,7 @@ export function PrismaVisualization() {
         ctx.lineWidth = active ? 1.5 : 1;
         ctx.stroke();
 
-        ctx.font = "7px var(--font-geist-mono, monospace)";
+        ctx.font = "7px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = textColor;
         ctx.globalAlpha = 0.6;
         ctx.textAlign = "left";
@@ -127,7 +127,7 @@ export function PrismaVisualization() {
       drawArrow(panelXs[1] + panelW, panelXs[2], stage >= 3);
 
       // Stage 1: schema typing in left panel
-      ctx.font = "8px var(--font-geist-mono, monospace)";
+      ctx.font = "8px var(--font-geist-sans, sans-serif)";
       ctx.textBaseline = "top";
       ctx.textAlign = "left";
 
@@ -165,7 +165,7 @@ export function PrismaVisualization() {
         }
         ctx.globalAlpha = 1;
 
-        ctx.font = "7px var(--font-geist-mono, monospace)";
+        ctx.font = "7px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = textColor;
         ctx.textAlign = "center";
         ctx.fillText("generating…", cx, panelY + 18);
@@ -183,7 +183,7 @@ export function PrismaVisualization() {
               )
             : typeFull.length;
 
-        ctx.font = "8px var(--font-geist-mono, monospace)";
+        ctx.font = "8px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = typeColor;
         ctx.textAlign = "left";
         let ty = panelY + 18;
@@ -212,7 +212,7 @@ export function PrismaVisualization() {
         ctx.lineWidth = 0.8;
         ctx.stroke();
 
-        ctx.font = "7px var(--font-geist-mono, monospace)";
+        ctx.font = "7px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = generateColor;
         ctx.textBaseline = "middle";
         ctx.fillText(shown, panelXs[2] + 9, qBoxY + 7);

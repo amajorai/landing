@@ -126,7 +126,7 @@ export function PhpVisualization() {
         ctx.lineWidth = isActive ? 1.6 : 1;
         ctx.stroke();
 
-        ctx.font = "bold 9px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 9px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = textColor;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
@@ -154,7 +154,7 @@ export function PhpVisualization() {
       // SQL flash during Model -> DB stage
       if (activeStageIdx === 5 && !inBranch) {
         const y = topPad + stageGap * 5;
-        ctx.font = "bold 8px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 8px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = sqlColor;
         ctx.textAlign = "left";
         ctx.textBaseline = "middle";
@@ -193,7 +193,7 @@ export function PhpVisualization() {
         ctx.lineWidth = isActive ? 1.6 : 1;
         ctx.stroke();
 
-        ctx.font = "bold 8px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 8px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = textColor;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";

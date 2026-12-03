@@ -74,7 +74,7 @@ export function StrapiVisualization() {
       ctx.lineWidth = 1.5;
       ctx.stroke();
 
-      ctx.font = "bold 8px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 8px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = accent;
       ctx.textAlign = "left";
       ctx.textBaseline = "top";
@@ -103,12 +103,12 @@ export function StrapiVisualization() {
           ctx.stroke();
         }
 
-        ctx.font = "8px var(--font-geist-mono, monospace)";
+        ctx.font = "8px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = text;
         ctx.textAlign = "left";
         ctx.fillText(`${ct.icon} ${ct.name}`, panelX + 10, iy + 7);
 
-        ctx.font = "6px var(--font-geist-mono, monospace)";
+        ctx.font = "6px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = textDim;
         ctx.textAlign = "right";
         ctx.fillText(`${ct.fields} fields`, panelX + panelW - 10, iy + 8);
@@ -128,7 +128,7 @@ export function StrapiVisualization() {
       ctx.lineWidth = 1.5;
       ctx.stroke();
 
-      ctx.font = "bold 8px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 8px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = accent;
       ctx.textAlign = "left";
       ctx.fillText("REST API", apiX + 8, apiY + 8);
@@ -154,19 +154,19 @@ export function StrapiVisualization() {
               ? "#3b82f6"
               : "#eab308";
 
-        ctx.font = "bold 6px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 6px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = methodColor;
         ctx.textAlign = "left";
         ctx.fillText(method, apiX + 8, ey + 7);
 
-        ctx.font = "7px var(--font-geist-mono, monospace)";
+        ctx.font = "7px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = text;
         ctx.fillText(path, apiX + 30, ey + 7);
 
         const statusProg = Math.min(Math.max((t - 0.5 - i * 0.1) * 5, 0), 1);
         if (statusProg > 0) {
           ctx.globalAlpha = appear * statusProg;
-          ctx.font = "bold 6px var(--font-geist-mono, monospace)";
+          ctx.font = "bold 6px var(--font-geist-sans, sans-serif)";
           ctx.fillStyle = successColor;
           ctx.textAlign = "right";
           ctx.fillText("200", apiX + apiW - 10, ey + 7);
@@ -210,7 +210,7 @@ export function StrapiVisualization() {
       ctx.fillStyle = accent;
       ctx.fill();
 
-      ctx.font = "bold 7px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 7px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = textDim;
       ctx.textAlign = "center";
       ctx.fillText("auto-generate", arrowMidX, arrowY - 10);

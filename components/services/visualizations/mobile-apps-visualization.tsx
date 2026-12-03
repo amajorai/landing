@@ -70,7 +70,7 @@ export function MobileAppsVisualization() {
         ctx.fill();
       }
 
-      ctx.font = "bold 7px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 7px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = textColor;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
@@ -95,7 +95,7 @@ export function MobileAppsVisualization() {
       ctx.stroke();
       ctx.setLineDash([]);
 
-      ctx.font = "6px var(--font-geist-mono, monospace)";
+      ctx.font = "6px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = codeColor;
       ctx.globalAlpha = 0.6;
       ctx.textAlign = "center";
@@ -152,7 +152,7 @@ export function MobileAppsVisualization() {
         }
       }
 
-      ctx.font = "bold 8px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 8px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = textColor;
       ctx.textAlign = "center";
       ctx.fillText("React Native Bridge", cx, phoneY + phoneH + 14);

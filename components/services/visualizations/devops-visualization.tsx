@@ -93,14 +93,14 @@ export function DevopsVisualization() {
         }
 
         if (stageDone) {
-          ctx.font = "10px var(--font-geist-mono, monospace)";
+          ctx.font = "10px var(--font-geist-sans, sans-serif)";
           ctx.fillStyle = doneColor;
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
           ctx.fillText("✓", sx + stageW / 2, cy - 2);
         }
 
-        ctx.font = "bold 7px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 7px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = textColor;
         ctx.textAlign = "center";
         ctx.textBaseline = "bottom";
@@ -140,7 +140,7 @@ export function DevopsVisualization() {
         ctx.fill();
       }
 
-      ctx.font = "bold 8px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 8px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = textColor;
       ctx.textAlign = "center";
       ctx.fillText("CI/CD Pipeline", W / 2, cy + stageH / 2 + 18);

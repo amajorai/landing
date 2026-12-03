@@ -202,7 +202,7 @@ export function WebflowVisualization() {
         }
 
         // Label
-        ctx.font = "bold 8px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 8px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = mutedText;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
@@ -247,7 +247,7 @@ export function WebflowVisualization() {
       }
 
       // Title
-      ctx.font = "bold 9px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 9px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = textColor;
       ctx.textAlign = "left";
       ctx.textBaseline = "top";

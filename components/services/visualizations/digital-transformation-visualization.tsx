@@ -110,7 +110,7 @@ export function DigitalTransformationVisualization() {
         const fw = lineW * fields[i].w;
 
         if (morphT < 0.5) {
-          ctx.font = "7px var(--font-geist-mono, monospace)";
+          ctx.font = "7px var(--font-geist-sans, sans-serif)";
           ctx.fillStyle = paperColor;
           ctx.globalAlpha = 1 - morphT * 2;
           ctx.textAlign = "left";
@@ -134,7 +134,7 @@ export function DigitalTransformationVisualization() {
           ctx.stroke();
           ctx.globalAlpha = fieldAlpha;
 
-          ctx.font = "bold 7px var(--font-geist-mono, monospace)";
+          ctx.font = "bold 7px var(--font-geist-sans, sans-serif)";
           ctx.fillStyle = textColor;
           ctx.textAlign = "left";
           ctx.textBaseline = "middle";
@@ -160,7 +160,7 @@ export function DigitalTransformationVisualization() {
         ctx.lineWidth = 1.2;
         ctx.stroke();
 
-        ctx.font = "bold 7px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 7px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = textColor;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
@@ -168,7 +168,7 @@ export function DigitalTransformationVisualization() {
         ctx.globalAlpha = 1;
       }
 
-      ctx.font = "bold 9px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 9px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = textColor;
       ctx.textAlign = "center";
       ctx.fillText(

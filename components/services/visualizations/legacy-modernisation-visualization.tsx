@@ -62,7 +62,7 @@ export function LegacyModernisationVisualization() {
       const rightX = cx + 55 - blockW / 2;
       const startY = cy - colH / 2;
 
-      ctx.font = "bold 8px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 8px var(--font-geist-sans, sans-serif)";
       ctx.textAlign = "center";
       ctx.fillStyle = oldColor;
       ctx.globalAlpha = 0.5;
@@ -94,7 +94,7 @@ export function LegacyModernisationVisualization() {
         ctx.setLineDash([]);
         ctx.globalAlpha = 1;
 
-        ctx.font = "bold 7px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 7px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = textColor;
         ctx.globalAlpha = 1 - fadeOut * 0.5;
         ctx.textAlign = "center";
@@ -113,7 +113,7 @@ export function LegacyModernisationVisualization() {
         ctx.stroke();
         ctx.globalAlpha = 1;
 
-        ctx.font = "bold 7px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 7px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = textColor;
         ctx.globalAlpha = fadeIn;
         ctx.textAlign = "center";

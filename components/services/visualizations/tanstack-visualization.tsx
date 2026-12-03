@@ -85,7 +85,7 @@ export function TanstackVisualization() {
       ctx.fillStyle = bg;
       ctx.fill();
       ctx.stroke();
-      ctx.font = "8px var(--font-geist-mono, monospace)";
+      ctx.font = "8px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = textColor;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
@@ -122,14 +122,14 @@ export function TanstackVisualization() {
       ctx.stroke();
 
       // Cache content
-      ctx.font = "bold 11px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 11px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = textColor;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillText(`data v${dataVersionRef.current}`, cacheX, cbY + 16);
 
       // State label
-      ctx.font = "bold 9px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 9px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = stateColor;
       ctx.fillText(state, cacheX, cbY + 32);
 
@@ -160,7 +160,7 @@ export function TanstackVisualization() {
         ctx.lineTo(serverX + 12, cy - 14 + i * 10);
         ctx.stroke();
       }
-      ctx.font = "8px var(--font-geist-mono, monospace)";
+      ctx.font = "8px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = textColor;
       ctx.textAlign = "center";
       ctx.textBaseline = "top";

@@ -72,7 +72,7 @@ export function PwaVisualization() {
         ctx.fillStyle = textColor;
         ctx.fill();
       }
-      ctx.font = "7px var(--font-geist-mono, monospace)";
+      ctx.font = "7px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = textColor;
       ctx.textAlign = "center";
       ctx.textBaseline = "top";
@@ -88,7 +88,7 @@ export function PwaVisualization() {
       ctx.strokeStyle = swColor;
       ctx.lineWidth = 1.5;
       ctx.stroke();
-      ctx.font = "bold 8px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 8px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = textColor;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
@@ -106,7 +106,7 @@ export function PwaVisualization() {
       ctx.lineTo(networkX - 10, networkY + 6);
       ctx.closePath();
       ctx.stroke();
-      ctx.font = "7px var(--font-geist-mono, monospace)";
+      ctx.font = "7px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = networkColor;
       ctx.textAlign = "center";
       ctx.textBaseline = "top";
@@ -118,12 +118,12 @@ export function PwaVisualization() {
       ctx.strokeStyle = cacheColor;
       ctx.lineWidth = 1.3;
       ctx.stroke();
-      ctx.font = "bold 7px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 7px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = cacheColor;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillText("Cache", cacheX, cacheY);
-      ctx.font = "6px var(--font-geist-mono, monospace)";
+      ctx.font = "6px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = textColor;
       ctx.textBaseline = "top";
       ctx.fillText("< 1ms", cacheX, cacheY + 12);
@@ -135,7 +135,7 @@ export function PwaVisualization() {
       if (isHit) {
         // SW -> Cache (down), green
         drawArrow(ctx, swX, swY + 18, cacheX - 16, cacheY, cacheHitColor, 0.9);
-        ctx.font = "bold 7px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 7px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = cacheHitColor;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
@@ -183,7 +183,7 @@ export function PwaVisualization() {
           cacheMissColor,
           0.9
         );
-        ctx.font = "bold 7px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 7px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = cacheMissColor;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
@@ -231,7 +231,7 @@ export function PwaVisualization() {
       ctx.fillRect(iconX - 4, iconY, 5, 2);
       ctx.fillRect(iconX - 4, iconY + 3, 6, 2);
 
-      ctx.font = "bold 7px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 7px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = textColor;
       ctx.textAlign = "left";
       ctx.textBaseline = "middle";

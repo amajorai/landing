@@ -86,7 +86,7 @@ export function FastifyVisualization() {
 
         if (drawProgress > 0.7) {
           ctx.globalAlpha = (drawProgress - 0.7) / 0.3;
-          ctx.font = `bold ${labelSize}px var(--font-geist-mono, monospace)`;
+          ctx.font = `bold ${labelSize}px var(--font-geist-sans, sans-serif)`;
           ctx.fillStyle = textColor;
           ctx.textAlign = "left";
           ctx.textBaseline = "top";
@@ -181,7 +181,7 @@ export function FastifyVisualization() {
         ctx.roundRect(rx - 9, ry - 6, 18, 12, 3);
         ctx.fillStyle = outerColor;
         ctx.fill();
-        ctx.font = "bold 7px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 7px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = "#422006";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
@@ -212,7 +212,7 @@ export function FastifyVisualization() {
           ctx.setLineDash([]);
 
           if (accT >= 1) {
-            ctx.font = "bold 8px var(--font-geist-mono, monospace)";
+            ctx.font = "bold 8px var(--font-geist-sans, sans-serif)";
             ctx.fillStyle = "#4ade80";
             ctx.textAlign = "center";
             ctx.fillText("scope ok", (fromX + toX) / 2, (fromY + toY) / 2 - 4);

@@ -109,14 +109,14 @@ export function SeoOptimizationVisualization() {
         ctx.stroke();
         ctx.globalAlpha = 1;
 
-        ctx.font = "bold 8px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 8px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = textColor;
         ctx.textAlign = "center";
         ctx.textBaseline = "top";
         ctx.fillText(bar.label, bx + barW / 2, chartY + chartH + 5);
 
         if (barT > 0.5) {
-          ctx.font = "bold 7px var(--font-geist-mono, monospace)";
+          ctx.font = "bold 7px var(--font-geist-sans, sans-serif)";
           ctx.fillStyle = isTop && barT > 0.8 ? goldColor : accent;
           ctx.globalAlpha = (barT - 0.5) / 0.5;
           ctx.textBaseline = "bottom";
@@ -131,7 +131,7 @@ export function SeoOptimizationVisualization() {
 
       if (growT > 0.8) {
         const crownAlpha = (growT - 0.8) / 0.2;
-        ctx.font = "10px var(--font-geist-mono, monospace)";
+        ctx.font = "10px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = goldColor;
         ctx.globalAlpha = crownAlpha;
         ctx.textAlign = "center";
@@ -142,7 +142,7 @@ export function SeoOptimizationVisualization() {
         ctx.globalAlpha = 1;
       }
 
-      ctx.font = "bold 8px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 8px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = textColor;
       ctx.textAlign = "center";
       ctx.fillText("Search Rankings", cx, chartY + chartH + 22);

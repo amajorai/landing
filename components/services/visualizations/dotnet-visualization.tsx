@@ -146,7 +146,7 @@ export function DotnetVisualization() {
       // Center label
       if (centerProgress > 0.5) {
         ctx.globalAlpha = Math.min((centerProgress - 0.5) * 2, 1) * globalAlpha;
-        ctx.font = `bold ${Math.round(hexSize * 0.38)}px var(--font-geist-mono, monospace)`;
+        ctx.font = `bold ${Math.round(hexSize * 0.38)}px var(--font-geist-sans, sans-serif)`;
         ctx.fillStyle = textColor;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
@@ -183,7 +183,7 @@ export function DotnetVisualization() {
           const labelAlpha =
             Math.min((strokeProgress - 0.6) / 0.4, 1) * globalAlpha;
           ctx.globalAlpha = labelAlpha;
-          ctx.font = `bold ${Math.round(hexSize * 0.3)}px var(--font-geist-mono, monospace)`;
+          ctx.font = `bold ${Math.round(hexSize * 0.3)}px var(--font-geist-sans, sans-serif)`;
           ctx.fillStyle = textColor;
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";

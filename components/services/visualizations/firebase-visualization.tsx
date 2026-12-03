@@ -221,7 +221,7 @@ export function FirebaseVisualization() {
           node.value === "{...}" ||
           node.value === "{..+1}"
         ) {
-          ctx.font = "bold 9px var(--font-geist-mono, monospace)";
+          ctx.font = "bold 9px var(--font-geist-sans, sans-serif)";
           ctx.fillStyle = accent;
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
@@ -229,7 +229,7 @@ export function FirebaseVisualization() {
         }
 
         // Key
-        ctx.font = "bold 9px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 9px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = keyColor;
         ctx.textAlign = "left";
         ctx.textBaseline = "middle";
@@ -263,7 +263,7 @@ export function FirebaseVisualization() {
           ctx.fill();
         }
 
-        ctx.font = "9px var(--font-geist-mono, monospace)";
+        ctx.font = "9px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = isUpdating ? flashColor : valColor;
         ctx.fillText(currentVal, x + 12 + keyW, y + lineH / 2);
 
@@ -295,14 +295,14 @@ export function FirebaseVisualization() {
       ctx.fill();
       ctx.globalAlpha = 1;
 
-      ctx.font = "bold 8px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 8px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = accent;
       ctx.textAlign = "right";
       ctx.textBaseline = "middle";
       ctx.fillText("REALTIME", W - 28, 12);
 
       // DB path header
-      ctx.font = "bold 9px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 9px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = textColor;
       ctx.textAlign = "left";
       ctx.fillText("firestore://", startX, 8);

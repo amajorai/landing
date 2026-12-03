@@ -103,7 +103,7 @@ export function GhostVisualization() {
         const visibleText = line.slice(0, visibleLen);
 
         if (line.startsWith("# ")) {
-          ctx.font = "bold 10px var(--font-geist-mono, monospace)";
+          ctx.font = "bold 10px var(--font-geist-sans, sans-serif)";
           ctx.fillStyle = text;
         } else if (line === "---") {
           ctx.strokeStyle = border;
@@ -116,10 +116,10 @@ export function GhostVisualization() {
           lineY += lineHeight;
           continue;
         } else if (line.startsWith("Members:")) {
-          ctx.font = "bold 7px var(--font-geist-mono, monospace)";
+          ctx.font = "bold 7px var(--font-geist-sans, sans-serif)";
           ctx.fillStyle = accent;
         } else {
-          ctx.font = "8px var(--font-geist-mono, monospace)";
+          ctx.font = "8px var(--font-geist-sans, sans-serif)";
           ctx.fillStyle = textDim;
         }
 
@@ -155,7 +155,7 @@ export function GhostVisualization() {
       ctx.lineWidth = 1;
       ctx.stroke();
 
-      ctx.font = "bold 7px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 7px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = accent;
       ctx.textAlign = "center";
       ctx.fillText("Members", sideX + sideW / 2, sideY + 10);
@@ -192,7 +192,7 @@ export function GhostVisualization() {
       ctx.lineWidth = 1;
       ctx.stroke();
 
-      ctx.font = "bold 7px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 7px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = accent;
       ctx.textAlign = "center";
       ctx.fillText("Newsletter", emailX + sideW / 2, emailY + 10);
@@ -216,7 +216,7 @@ export function GhostVisualization() {
         ctx.lineWidth = 0.5;
         ctx.stroke();
 
-        ctx.font = "6px var(--font-geist-mono, monospace)";
+        ctx.font = "6px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = textDim;
         ctx.textAlign = "left";
         ctx.fillText(

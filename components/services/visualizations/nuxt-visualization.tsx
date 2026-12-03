@@ -109,7 +109,7 @@ export function NuxtVisualization() {
       ctx.strokeStyle = nitroColor;
       ctx.lineWidth = 1.5;
       ctx.stroke();
-      ctx.font = "bold 11px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 11px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = textColor;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
@@ -144,12 +144,12 @@ export function NuxtVisualization() {
         ctx.stroke();
         ctx.globalAlpha = 1;
 
-        ctx.font = "bold 9px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 9px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = textColor;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         ctx.fillText(labels[p], x, outY + h / 2);
-        ctx.font = "8px var(--font-geist-mono, monospace)";
+        ctx.font = "8px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = colorOf(p);
         ctx.fillText(titles[p], x, outY + h + 8);
       }

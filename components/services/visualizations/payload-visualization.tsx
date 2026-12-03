@@ -85,7 +85,7 @@ export function PayloadVisualization() {
         ctx.fillStyle = accentLight;
         ctx.fill();
 
-        ctx.font = "bold 9px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 9px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = accent;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
@@ -100,7 +100,7 @@ export function PayloadVisualization() {
           if (fieldAppear <= 0) continue;
 
           ctx.globalAlpha = appear * fieldAppear;
-          ctx.font = "7px var(--font-geist-mono, monospace)";
+          ctx.font = "7px var(--font-geist-sans, sans-serif)";
           ctx.fillStyle = textDim;
           ctx.textAlign = "left";
           ctx.fillText(col.fields[f], x + 8, fy);
@@ -110,7 +110,7 @@ export function PayloadVisualization() {
           ctx.roundRect(x + colW - typeW - 6, fy - 5, typeW, 10, 3);
           ctx.fillStyle = accentLight;
           ctx.fill();
-          ctx.font = "6px var(--font-geist-mono, monospace)";
+          ctx.font = "6px var(--font-geist-sans, sans-serif)";
           ctx.fillStyle = accent;
           ctx.textAlign = "center";
           ctx.fillText(
@@ -169,7 +169,7 @@ export function PayloadVisualization() {
         ctx.globalAlpha = 1;
       }
 
-      ctx.font = "bold 8px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 8px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = textDim;
       ctx.textAlign = "center";
       ctx.textBaseline = "top";

@@ -109,14 +109,14 @@ export function ShopifyVisualization() {
         ctx.fill();
 
         // Product icon (shopping bag)
-        ctx.font = "bold 11px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 11px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = accent;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         ctx.fillText("□", curX + cw / 2, targetY + 6 + imgH / 2);
 
         // Product name
-        ctx.font = "bold 9px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 9px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = textColor;
         ctx.textAlign = "left";
         ctx.textBaseline = "top";
@@ -130,7 +130,7 @@ export function ShopifyVisualization() {
         );
         if (priceProgress > 0) {
           ctx.globalAlpha = eased * priceProgress;
-          ctx.font = "bold 10px var(--font-geist-mono, monospace)";
+          ctx.font = "bold 10px var(--font-geist-sans, sans-serif)";
           ctx.fillStyle = accent;
           ctx.textAlign = "left";
           ctx.fillText(PRODUCTS[i].price, curX + 6, targetY + imgH + 22);
@@ -152,7 +152,7 @@ export function ShopifyVisualization() {
           ctx.lineWidth = 0.8;
           ctx.stroke();
 
-          ctx.font = "bold 7px var(--font-geist-mono, monospace)";
+          ctx.font = "bold 7px var(--font-geist-sans, sans-serif)";
           ctx.fillStyle = accent;
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
@@ -224,7 +224,7 @@ export function ShopifyVisualization() {
         for (let i = 0; i < steps.length; i++) {
           const sx = barX + (barW / 4) * i + barW / 8;
           const stepReached = fillProgress >= i / 3;
-          ctx.font = `${stepReached ? "bold " : ""}7px var(--font-geist-mono, monospace)`;
+          ctx.font = `${stepReached ? "bold " : ""}7px var(--font-geist-sans, sans-serif)`;
           ctx.fillStyle = stepReached ? textColor : mutedText;
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
@@ -235,7 +235,7 @@ export function ShopifyVisualization() {
         if (fillProgress >= 1) {
           const badgeAlpha = Math.min((frame - CHECKOUT_END) / 20, 1);
           ctx.globalAlpha = badgeAlpha;
-          ctx.font = "bold 10px var(--font-geist-mono, monospace)";
+          ctx.font = "bold 10px var(--font-geist-sans, sans-serif)";
           ctx.fillStyle = accent;
           ctx.textAlign = "center";
           ctx.textBaseline = "top";

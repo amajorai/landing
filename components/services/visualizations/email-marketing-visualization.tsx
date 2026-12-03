@@ -114,7 +114,7 @@ export function EmailMarketingVisualization() {
         }
 
         // label below
-        ctx.font = "bold 8px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 8px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = textColor;
         ctx.textAlign = "center";
         ctx.textBaseline = "top";
@@ -123,7 +123,7 @@ export function EmailMarketingVisualization() {
         // count above bar
         if (barT > 0.5) {
           ctx.globalAlpha = (barT - 0.5) / 0.5;
-          ctx.font = "bold 7px var(--font-geist-mono, monospace)";
+          ctx.font = "bold 7px var(--font-geist-sans, sans-serif)";
           ctx.fillStyle = accent;
           ctx.textBaseline = "bottom";
           ctx.fillText(stage.sublabel, bx + bw / 2, by - 3);
@@ -140,7 +140,7 @@ export function EmailMarketingVisualization() {
       ctx.stroke();
 
       // title
-      ctx.font = "bold 9px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 9px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = subColor;
       ctx.textAlign = "center";
       ctx.textBaseline = "bottom";
@@ -151,7 +151,7 @@ export function EmailMarketingVisualization() {
         const alpha = (growT - 0.7) / 0.3;
         ctx.globalAlpha = alpha;
         const badgeX = W - totalGap - 2;
-        ctx.font = "bold 8px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 8px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = accent;
         ctx.textAlign = "right";
         ctx.textBaseline = "bottom";

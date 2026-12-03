@@ -161,14 +161,14 @@ export function TurborepoVisualization() {
         ctx.lineWidth = 1.8;
         ctx.stroke();
 
-        ctx.font = "700 11px var(--font-geist-mono, monospace)";
+        ctx.font = "700 11px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = textColor;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         ctx.fillText(t.label, x, y - 2);
 
         if (glyph) {
-          ctx.font = "600 8px var(--font-geist-mono, monospace)";
+          ctx.font = "600 8px var(--font-geist-sans, sans-serif)";
           ctx.fillStyle = stroke;
           ctx.fillText(glyph, x, y + 9);
         } else if (status === "running") {
@@ -183,7 +183,7 @@ export function TurborepoVisualization() {
       }
 
       // Mode label bottom-left
-      ctx.font = "600 10px var(--font-geist-mono, monospace)";
+      ctx.font = "600 10px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = textColor;
       ctx.textAlign = "left";
       ctx.fillText(

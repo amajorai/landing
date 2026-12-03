@@ -103,7 +103,7 @@ export function AiChatbotVisualization() {
           ctx.roundRect(bx, by, bubbleW, bubbleH, [8, 2, 8, 8]);
           ctx.fill();
           ctx.stroke();
-          ctx.font = `${fontSize}px var(--font-geist-mono, monospace)`;
+          ctx.font = `${fontSize}px var(--font-geist-sans, sans-serif)`;
           ctx.fillStyle = textUser;
           ctx.textAlign = "left";
           ctx.textBaseline = "middle";
@@ -135,7 +135,7 @@ export function AiChatbotVisualization() {
         const botT = t < botAppear ? 0 : Math.min(1, (t - botAppear) / 0.12);
         if (botT > 0) {
           const botText = exch.bot;
-          ctx.font = `${fontSize}px var(--font-geist-mono, monospace)`;
+          ctx.font = `${fontSize}px var(--font-geist-sans, sans-serif)`;
           const bubbleW = Math.min(
             ctx.measureText(botText).width + bubblePad * 2 + 10,
             maxBubbleW
@@ -167,7 +167,7 @@ export function AiChatbotVisualization() {
       ctx.roundRect(W * 0.03, H * 0.02, W * 0.94, H * 0.1, [4, 4, 0, 0]);
       ctx.fill();
       ctx.stroke();
-      ctx.font = `bold ${fontSize}px var(--font-geist-mono, monospace)`;
+      ctx.font = `bold ${fontSize}px var(--font-geist-sans, sans-serif)`;
       ctx.fillStyle = accentBot;
       ctx.textAlign = "left";
       ctx.textBaseline = "middle";
@@ -181,7 +181,7 @@ export function AiChatbotVisualization() {
       ctx.fillStyle = accentBot;
       ctx.fill();
       ctx.globalAlpha = 1;
-      ctx.font = "7px var(--font-geist-mono, monospace)";
+      ctx.font = "7px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = accentBot;
       ctx.textAlign = "right";
       ctx.fillText("online", W * 0.89, H * 0.07);

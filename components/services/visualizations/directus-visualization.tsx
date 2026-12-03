@@ -68,7 +68,7 @@ export function DirectusVisualization() {
       ctx.lineWidth = 1.5;
       ctx.stroke();
 
-      ctx.font = "bold 8px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 8px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = accent;
       ctx.textAlign = "center";
       ctx.textBaseline = "top";
@@ -76,7 +76,7 @@ export function DirectusVisualization() {
 
       let tableY = dbY + 22;
       for (const table of TABLES) {
-        ctx.font = "bold 7px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 7px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = text;
         ctx.textAlign = "left";
         ctx.fillText(table.name, dbX + 6, tableY);
@@ -89,7 +89,7 @@ export function DirectusVisualization() {
 
         const colW = (dbW - 12) / table.cols.length;
         for (let c = 0; c < table.cols.length; c++) {
-          ctx.font = "bold 6px var(--font-geist-mono, monospace)";
+          ctx.font = "bold 6px var(--font-geist-sans, sans-serif)";
           ctx.fillStyle = accent;
           ctx.textAlign = "left";
           ctx.fillText(table.cols[c], dbX + 6 + c * colW, tableY + 3);
@@ -108,7 +108,7 @@ export function DirectusVisualization() {
             ctx.fill();
           }
           for (let c = 0; c < table.cols.length; c++) {
-            ctx.font = "6px var(--font-geist-mono, monospace)";
+            ctx.font = "6px var(--font-geist-sans, sans-serif)";
             ctx.fillStyle = textDim;
             ctx.textAlign = "left";
             const val =
@@ -135,12 +135,12 @@ export function DirectusVisualization() {
       ctx.lineWidth = 2;
       ctx.stroke();
 
-      ctx.font = "bold 9px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 9px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = accent;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillText("Directus", midX + midW / 2, midY + midH / 2 - 6);
-      ctx.font = "7px var(--font-geist-mono, monospace)";
+      ctx.font = "7px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = textDim;
       ctx.fillText("wraps", midX + midW / 2, midY + midH / 2 + 8);
 
@@ -204,7 +204,7 @@ export function DirectusVisualization() {
       ctx.lineWidth = 1.5;
       ctx.stroke();
 
-      ctx.font = "bold 8px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 8px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = accent;
       ctx.textAlign = "center";
       ctx.fillText("Auto APIs", apiX + apiW / 2, apiY + 8);
@@ -233,12 +233,12 @@ export function DirectusVisualization() {
               ? "#3b82f6"
               : accent;
 
-        ctx.font = "bold 6px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 6px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = methodColor;
         ctx.textAlign = "left";
         ctx.fillText(method, apiX + 8, ly + 5);
 
-        ctx.font = "6px var(--font-geist-mono, monospace)";
+        ctx.font = "6px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = textDim;
         ctx.fillText(rest, apiX + 28, ly + 5);
       }

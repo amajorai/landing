@@ -70,7 +70,7 @@ export function SanityVisualization() {
       ctx.lineWidth = 2;
       ctx.stroke();
 
-      ctx.font = "bold 9px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 9px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = accent;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
@@ -134,7 +134,7 @@ export function SanityVisualization() {
         ctx.lineWidth = 1.5;
         ctx.stroke();
 
-        ctx.font = "bold 7px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 7px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = text;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
@@ -160,7 +160,7 @@ export function SanityVisualization() {
       ctx.lineWidth = 0.8;
       ctx.stroke();
 
-      ctx.font = "6px var(--font-geist-mono, monospace)";
+      ctx.font = "6px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = accent;
       ctx.textAlign = "left";
       ctx.textBaseline = "middle";

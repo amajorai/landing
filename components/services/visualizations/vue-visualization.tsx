@@ -75,13 +75,13 @@ export function VueVisualization() {
         ctx.stroke();
         ctx.globalAlpha = 1;
 
-        ctx.font = "9px var(--font-geist-mono, monospace)";
+        ctx.font = "9px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = dim;
         ctx.textAlign = "left";
         ctx.textBaseline = "top";
         ctx.fillText(label, x + 8, cy - boxH / 2 + 6);
 
-        ctx.font = "bold 11px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 11px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = textColor;
         ctx.fillText(content, x + 8, cy - 2);
       };
@@ -129,7 +129,7 @@ export function VueVisualization() {
       ctx.arc(dotX2, arrowBot, 3, 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.font = "9px var(--font-geist-mono, monospace)";
+      ctx.font = "9px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = dim;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";

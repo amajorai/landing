@@ -74,7 +74,7 @@ export function TechnicalDocumentationVisualization() {
       ctx.stroke();
 
       // sidebar label
-      ctx.font = "bold 7px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 7px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = accent;
       ctx.textAlign = "left";
       ctx.textBaseline = "top";
@@ -87,7 +87,7 @@ export function TechnicalDocumentationVisualization() {
         ctx.globalAlpha = itemT;
         const iy = padY + 26 + i * 16;
         const isActive = i < 2;
-        ctx.font = `${isActive ? "bold " : ""}8px var(--font-geist-mono, monospace)`;
+        ctx.font = `${isActive ? "bold " : ""}8px var(--font-geist-sans, sans-serif)`;
         ctx.fillStyle = isActive ? accent : textColor;
         ctx.fillText(tocItems[i], W * 0.04 + 10, iy);
         if (isActive) {
@@ -127,14 +127,14 @@ export function TechnicalDocumentationVisualization() {
           ctx.roundRect(contentX - 4, ly - 7, codeW, 14, 2);
           ctx.fill();
           ctx.stroke();
-          ctx.font = "9px var(--font-geist-mono, monospace)";
+          ctx.font = "9px var(--font-geist-sans, sans-serif)";
           ctx.fillStyle = accentCode;
           ctx.textAlign = "left";
           ctx.textBaseline = "middle";
           ctx.fillText(sec.text, contentX + 2, ly);
         } else {
           const isH1 = sec.type === "h1";
-          ctx.font = `${isH1 ? "bold " : ""}${isH1 ? 11 : 9}px var(--font-geist-mono, monospace)`;
+          ctx.font = `${isH1 ? "bold " : ""}${isH1 ? 11 : 9}px var(--font-geist-sans, sans-serif)`;
           ctx.fillStyle = isH1 ? accentH1 : accentH2;
           ctx.textAlign = "left";
           ctx.textBaseline = "middle";
@@ -160,7 +160,7 @@ export function TechnicalDocumentationVisualization() {
         ctx.roundRect(sbX, sbY, sbW, 14, 7);
         ctx.fill();
         ctx.stroke();
-        ctx.font = "8px var(--font-geist-mono, monospace)";
+        ctx.font = "8px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = accent;
         ctx.textAlign = "left";
         ctx.textBaseline = "middle";

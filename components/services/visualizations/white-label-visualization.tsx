@@ -113,7 +113,7 @@ export function WhiteLabelVisualization() {
       ctx.fill();
       ctx.globalAlpha = 1;
 
-      ctx.font = "bold 8px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 8px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = textColor;
       ctx.textAlign = "left";
       ctx.textBaseline = "middle";

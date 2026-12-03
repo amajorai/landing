@@ -181,7 +181,7 @@ export function PostgresqlVisualization() {
         ctx.lineWidth = lit ? 1.8 : 1;
         ctx.stroke();
 
-        ctx.font = "bold 8px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 8px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = textColor;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
@@ -201,7 +201,7 @@ export function PostgresqlVisualization() {
         ctx.fillRect(barX, barY, barW * fillRatio, 3);
 
         // Cost label
-        ctx.font = "6px var(--font-geist-mono, monospace)";
+        ctx.font = "6px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = textColor;
         ctx.globalAlpha = 0.7 * alpha;
         ctx.fillText(`cost=${node.cost}`, pos.x, y - 4);

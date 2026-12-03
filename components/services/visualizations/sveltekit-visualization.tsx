@@ -126,7 +126,7 @@ export function SveltekitVisualization() {
         ctx.fillStyle = dotColors[i];
         ctx.fill();
       }
-      ctx.font = "10px var(--font-geist-mono, monospace)";
+      ctx.font = "10px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = textMuted;
       ctx.textAlign = "left";
       ctx.textBaseline = "middle";
@@ -156,7 +156,7 @@ export function SveltekitVisualization() {
       );
 
       // folder header
-      ctx.font = "9px var(--font-geist-mono, monospace)";
+      ctx.font = "9px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = textMuted;
       ctx.textAlign = "left";
       ctx.fillText("src/routes/", col3X + 8, treeY + 13);
@@ -179,7 +179,7 @@ export function SveltekitVisualization() {
           );
         }
 
-        ctx.font = "9px var(--font-geist-mono, monospace)";
+        ctx.font = "9px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = routeProgress > 0.3 ? col : textMuted;
         ctx.textAlign = "left";
         ctx.textBaseline = "middle";
@@ -207,7 +207,7 @@ export function SveltekitVisualization() {
       // "render" label
       ctx.globalAlpha = labelProgress;
       rr(panelX + 8, panelY + 8, panelW - 16, 22, 4, orangeDim);
-      ctx.font = "bold 9px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 9px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = orange;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
@@ -217,7 +217,7 @@ export function SveltekitVisualization() {
       if (route.serverFile) {
         ctx.globalAlpha = Math.min(1, Math.max(0, (routeProgress - 0.2) * 3));
         rr(panelX + 8, panelY + 38, panelW - 16, 22, 4, serverDim);
-        ctx.font = "bold 9px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 9px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = serverColor;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";

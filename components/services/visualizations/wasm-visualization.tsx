@@ -122,7 +122,7 @@ export function WasmVisualization() {
         ctx.lineTo(x2 - 5, y + 3);
         ctx.closePath();
         ctx.fill();
-        ctx.font = `${Math.round(H * 0.038)}px var(--font-geist-mono, monospace)`;
+        ctx.font = `${Math.round(H * 0.038)}px var(--font-geist-sans, sans-serif)`;
         ctx.fillStyle = textColor;
         ctx.textAlign = "center";
         ctx.textBaseline = "bottom";
@@ -141,12 +141,12 @@ export function WasmVisualization() {
       // ---- LEFT: Source ----
       drawBox(srcX, topY, colW, boxH, sourceColor);
       ctx.fillStyle = sourceColor;
-      ctx.font = `${Math.round(H * 0.045)}px var(--font-geist-mono, monospace)`;
+      ctx.font = `${Math.round(H * 0.045)}px var(--font-geist-sans, sans-serif)`;
       ctx.textAlign = "left";
       ctx.textBaseline = "top";
       ctx.fillText("Rust / C++", srcX + 5, topY + 4);
       ctx.fillStyle = textColor;
-      ctx.font = `${Math.round(H * 0.038)}px var(--font-geist-mono, monospace)`;
+      ctx.font = `${Math.round(H * 0.038)}px var(--font-geist-sans, sans-serif)`;
       for (let i = 0; i < SOURCE_LINES.length; i++) {
         ctx.fillText(SOURCE_LINES[i], srcX + 5, topY + 18 + i * 12);
       }
@@ -165,7 +165,7 @@ export function WasmVisualization() {
       // ---- CENTER: .wasm binary ----
       drawBox(wasmX, topY, colW, boxH, wasmColor);
       ctx.fillStyle = wasmColor;
-      ctx.font = `${Math.round(H * 0.045)}px var(--font-geist-mono, monospace)`;
+      ctx.font = `${Math.round(H * 0.045)}px var(--font-geist-sans, sans-serif)`;
       ctx.textAlign = "left";
       ctx.fillText(".wasm", wasmX + 5, topY + 4);
 
@@ -179,7 +179,7 @@ export function WasmVisualization() {
         ),
         WASM_HEX.length
       );
-      ctx.font = `${Math.round(cellH * 0.5)}px var(--font-geist-mono, monospace)`;
+      ctx.font = `${Math.round(cellH * 0.5)}px var(--font-geist-sans, sans-serif)`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       for (let i = 0; i < WASM_HEX.length; i++) {
@@ -217,7 +217,7 @@ export function WasmVisualization() {
         const ry = topY + i * rtH + 2;
         drawBox(runX, ry, colW, rtH - 4, runtimeColor);
         ctx.fillStyle = textColor;
-        ctx.font = `${Math.round(rtH * 0.35)}px var(--font-geist-mono, monospace)`;
+        ctx.font = `${Math.round(rtH * 0.35)}px var(--font-geist-sans, sans-serif)`;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         ctx.fillText(runtimes[i], runX + colW / 2, ry + (rtH - 4) / 2);
@@ -248,7 +248,7 @@ export function WasmVisualization() {
 
       // WASM bar ~90%
       ctx.fillStyle = textColor;
-      ctx.font = `${Math.round(H * 0.045)}px var(--font-geist-mono, monospace)`;
+      ctx.font = `${Math.round(H * 0.045)}px var(--font-geist-sans, sans-serif)`;
       ctx.textAlign = "left";
       ctx.textBaseline = "middle";
       ctx.fillText("WASM", perfLabelX, perfY + perfH / 2);

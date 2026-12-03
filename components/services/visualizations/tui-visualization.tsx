@@ -142,7 +142,7 @@ export function TuiVisualization() {
       ref={containerRef}
       style={{
         backgroundColor: bgColor,
-        fontFamily: "var(--font-geist-mono, monospace)",
+        fontFamily: "var(--font-geist-sans, sans-serif)",
       }}
     >
       <div

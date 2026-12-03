@@ -136,7 +136,7 @@ export function EnterpriseSystemsVisualization() {
       ctx.lineWidth = 1.5;
       ctx.stroke();
 
-      ctx.font = "bold 8px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 8px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = textColor;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
@@ -159,7 +159,7 @@ export function EnterpriseSystemsVisualization() {
         ctx.lineWidth = flash > 0 ? 1.5 : 1;
         ctx.stroke();
 
-        ctx.font = "bold 8px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 8px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = textColor;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";

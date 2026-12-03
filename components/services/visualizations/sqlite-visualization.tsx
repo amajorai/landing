@@ -83,7 +83,7 @@ export function SqliteVisualization() {
       const writerYs = [H * 0.35, H * 0.65];
 
       // Writer boxes
-      ctx.font = "7px var(--font-geist-mono, monospace)";
+      ctx.font = "7px var(--font-geist-sans, sans-serif)";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       for (let i = 0; i < writerYs.length; i++) {
@@ -147,14 +147,14 @@ export function SqliteVisualization() {
       ctx.lineWidth = 1.5;
       ctx.stroke();
 
-      ctx.font = "bold 8px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 8px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = walColor;
       ctx.textAlign = "center";
       ctx.textBaseline = "top";
       ctx.fillText("WAL", walX + walW / 2, walY + 3);
 
       // WAL entries
-      ctx.font = "6px var(--font-geist-mono, monospace)";
+      ctx.font = "6px var(--font-geist-sans, sans-serif)";
       const maxVisible = 5;
       const visible = walRef.current.slice(-maxVisible);
       for (let i = 0; i < visible.length; i++) {
@@ -180,7 +180,7 @@ export function SqliteVisualization() {
       ctx.lineWidth = 1.5;
       ctx.stroke();
 
-      ctx.font = "bold 8px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 8px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = mainDbColor;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
@@ -263,7 +263,7 @@ export function SqliteVisualization() {
         ctx.arc(x, y, 4, 0, Math.PI * 2);
         ctx.fill();
 
-        ctx.font = "bold 7px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 7px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = checkpointColor;
         ctx.textAlign = "left";
         ctx.textBaseline = "middle";

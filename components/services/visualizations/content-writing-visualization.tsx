@@ -96,8 +96,8 @@ export function ContentWritingVisualization() {
           : Math.min(10, cardW * 0.034);
 
         ctx.font = heading
-          ? `bold ${fontSize}px var(--font-geist-mono, monospace)`
-          : `${fontSize}px var(--font-geist-mono, monospace)`;
+          ? `bold ${fontSize}px var(--font-geist-sans, sans-serif)`
+          : `${fontSize}px var(--font-geist-sans, sans-serif)`;
         ctx.fillStyle = heading ? accent : textColor;
         ctx.textAlign = "left";
         ctx.textBaseline = "middle";
@@ -130,7 +130,7 @@ export function ContentWritingVisualization() {
         const wc = Math.floor(((t - 0.28) / 0.72) * 320);
         const alpha = Math.min(1, (t - 0.28) / 0.12);
         ctx.globalAlpha = alpha;
-        ctx.font = "bold 8px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 8px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = subColor;
         ctx.textAlign = "right";
         ctx.textBaseline = "bottom";

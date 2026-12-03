@@ -83,7 +83,7 @@ export function StripeVisualization() {
         ctx.strokeStyle = colColors[i];
         ctx.lineWidth = 1.5;
         ctx.stroke();
-        ctx.font = "bold 10px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 10px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = textColor;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
@@ -161,7 +161,7 @@ export function StripeVisualization() {
             }
           } else if (i === 8) {
             // Fulfill OK checkmark
-            ctx.font = "bold 10px var(--font-geist-mono, monospace)";
+            ctx.font = "bold 10px var(--font-geist-sans, sans-serif)";
             ctx.fillStyle = successColor;
             ctx.textAlign = "center";
             ctx.textBaseline = "middle";
@@ -169,7 +169,7 @@ export function StripeVisualization() {
           }
 
           // Label
-          ctx.font = "9px var(--font-geist-mono, monospace)";
+          ctx.font = "9px var(--font-geist-sans, sans-serif)";
           ctx.fillStyle = isActive ? textColor : mutedText;
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
@@ -201,7 +201,7 @@ export function StripeVisualization() {
           }
 
           // label
-          ctx.font = "9px var(--font-geist-mono, monospace)";
+          ctx.font = "9px var(--font-geist-sans, sans-serif)";
           ctx.fillStyle = isActive ? textColor : mutedText;
           ctx.textAlign = "center";
           ctx.textBaseline = "bottom";
@@ -214,7 +214,7 @@ export function StripeVisualization() {
       // Completion banner during hold
       if (inHold) {
         const bannerY = bottomY - 10;
-        ctx.font = "bold 11px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 11px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = successColor;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";

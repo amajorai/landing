@@ -80,7 +80,7 @@ export function RestApiVisualization() {
       const serverH = Math.min(H * 0.3, 70);
 
       // Draw routes
-      ctx.font = `${Math.round(rowH * 0.55)}px var(--font-geist-mono, monospace)`;
+      ctx.font = `${Math.round(rowH * 0.55)}px var(--font-geist-sans, sans-serif)`;
       ctx.textBaseline = "middle";
       for (let i = 0; i < ROUTES.length; i++) {
         const r = ROUTES[i];
@@ -149,7 +149,7 @@ export function RestApiVisualization() {
         ctx.fill();
       }
       ctx.fillStyle = textColor;
-      ctx.font = `${Math.round(H * 0.05)}px var(--font-geist-mono, monospace)`;
+      ctx.font = `${Math.round(H * 0.05)}px var(--font-geist-sans, sans-serif)`;
       ctx.textAlign = "center";
       ctx.textBaseline = "top";
       ctx.fillText("Server", serverCx, serverCy + sh / 2 + 2);
@@ -198,7 +198,7 @@ export function RestApiVisualization() {
       }
 
       // ---- Bottom badges ----
-      ctx.font = `${Math.round(H * 0.045)}px var(--font-geist-mono, monospace)`;
+      ctx.font = `${Math.round(H * 0.045)}px var(--font-geist-sans, sans-serif)`;
       ctx.textAlign = "left";
       ctx.textBaseline = "middle";
       const badgeY = H - 12;

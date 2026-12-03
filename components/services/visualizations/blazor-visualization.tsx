@@ -70,12 +70,12 @@ export function BlazorVisualization() {
         ctx.lineWidth = 1.5;
         ctx.stroke();
 
-        ctx.font = "bold 10px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 10px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = textColor;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         ctx.fillText(STAGES[i].label, x + boxW / 2, boxY + boxH / 2 - 6);
-        ctx.font = "8px var(--font-geist-mono, monospace)";
+        ctx.font = "8px var(--font-geist-sans, sans-serif)";
         ctx.globalAlpha = 0.7;
         ctx.fillText(STAGES[i].sub, x + boxW / 2, boxY + boxH / 2 + 7);
         ctx.globalAlpha = 1;
@@ -123,7 +123,7 @@ export function BlazorVisualization() {
       ctx.globalAlpha = 0.9;
       ctx.fill();
       ctx.globalAlpha = 1;
-      ctx.font = "bold 8px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 8px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = "#1f1500";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
@@ -135,7 +135,7 @@ export function BlazorVisualization() {
       const modeCycle = 4;
       const mode = Math.floor(t / modeCycle) % 2 === 0 ? "server" : "wasm";
 
-      ctx.font = "bold 9px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 9px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = textColor;
       ctx.textAlign = "left";
       ctx.textBaseline = "top";
@@ -170,7 +170,7 @@ export function BlazorVisualization() {
         ctx.strokeStyle = stageColor;
         ctx.lineWidth = 1.5;
         ctx.stroke();
-        ctx.font = "7px var(--font-geist-mono, monospace)";
+        ctx.font = "7px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = textColor;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
@@ -188,7 +188,7 @@ export function BlazorVisualization() {
         ctx.stroke();
         ctx.restore();
 
-        ctx.font = "8px var(--font-geist-mono, monospace)";
+        ctx.font = "8px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = signalrColor;
         ctx.textAlign = "center";
         ctx.textBaseline = "bottom";
@@ -203,13 +203,13 @@ export function BlazorVisualization() {
         ctx.globalAlpha = 1;
         ctx.strokeStyle = wasmColor;
         ctx.stroke();
-        ctx.font = "7px var(--font-geist-mono, monospace)";
+        ctx.font = "7px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = textColor;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         ctx.fillText(".wasm", browserX, ey + 1);
 
-        ctx.font = "8px var(--font-geist-mono, monospace)";
+        ctx.font = "8px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = textColor;
         ctx.globalAlpha = 0.7;
         ctx.textAlign = "left";

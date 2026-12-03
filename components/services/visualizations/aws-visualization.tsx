@@ -189,14 +189,14 @@ export function AwsVisualization() {
         ctx.stroke();
 
         // Icon
-        ctx.font = "bold 12px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 12px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = accent;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         ctx.fillText(svc.icon, 0, -5);
 
         // Label
-        ctx.font = "bold 8px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 8px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = textColor;
         ctx.fillText(svc.label, 0, 10);
 
@@ -205,7 +205,7 @@ export function AwsVisualization() {
       }
 
       // Header
-      ctx.font = "bold 9px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 9px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = mutedText;
       ctx.textAlign = "left";
       ctx.textBaseline = "top";
@@ -221,7 +221,7 @@ export function AwsVisualization() {
         ctx.fill();
         ctx.globalAlpha = 1;
 
-        ctx.font = "bold 8px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 8px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = "#4ade80";
         ctx.textAlign = "right";
         ctx.fillText("HEALTHY", W - padX - 12, 3);

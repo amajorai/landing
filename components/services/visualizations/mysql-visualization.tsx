@@ -73,7 +73,7 @@ export function MysqlVisualization() {
       const isRollbackCycle = cycleCountRef.current % 2 === 1;
 
       // Title
-      ctx.font = "bold 9px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 9px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = mutedText;
       ctx.textAlign = "left";
       ctx.textBaseline = "top";
@@ -95,7 +95,7 @@ export function MysqlVisualization() {
       const stepW = (W - 24) / 4;
       for (let i = 0; i < 4; i++) {
         const sx = 12 + stepW * i + stepW / 2;
-        ctx.font = "bold 9px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 9px var(--font-geist-sans, sans-serif)";
         if (i === activeStep && frame < P_HOLD) {
           ctx.fillStyle =
             i === 3
@@ -174,7 +174,7 @@ export function MysqlVisualization() {
       if (frame >= P_COMMIT && frame < P_RESET) {
         const bx = W - 12;
         const by = topCY + 18;
-        ctx.font = "bold 9px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 9px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = isRollbackCycle ? rollbackColor : commitColor;
         ctx.textAlign = "right";
         ctx.textBaseline = "middle";
@@ -184,7 +184,7 @@ export function MysqlVisualization() {
       // ================= BOTTOM HALF: Replication =================
       const botCY = midY + (H - midY) / 2;
 
-      ctx.font = "bold 9px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 9px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = mutedText;
       ctx.textAlign = "left";
       ctx.textBaseline = "top";
@@ -211,7 +211,7 @@ export function MysqlVisualization() {
         ctx.strokeStyle = color;
         ctx.lineWidth = 1.5;
         ctx.stroke();
-        ctx.font = "bold 9px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 9px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = textColor;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
@@ -234,7 +234,7 @@ export function MysqlVisualization() {
         ctx.stroke();
       }
 
-      ctx.font = "8px var(--font-geist-mono, monospace)";
+      ctx.font = "8px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = mutedText;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";

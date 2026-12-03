@@ -41,7 +41,7 @@ export function NetlifyVisualization() {
       const t = (frame % CYCLE) / CYCLE;
 
       ctx.clearRect(0, 0, w, h);
-      ctx.font = "11px var(--font-geist-mono, monospace)";
+      ctx.font = "11px var(--font-geist-sans, sans-serif)";
 
       const fg = dark ? "#e5e5e5" : "#171717";
       const muted = dark ? "#525252" : "#a3a3a3";
@@ -125,9 +125,9 @@ export function NetlifyVisualization() {
         ctx.fillStyle = fg;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.font = "bold 11px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 11px var(--font-geist-sans, sans-serif)";
         ctx.fillText("Build", bx + bw / 2, by + 16);
-        ctx.font = "11px var(--font-geist-mono, monospace)";
+        ctx.font = "11px var(--font-geist-sans, sans-serif)";
 
         // Progress bar inside build box
         const pbx = bx + 8;
@@ -244,12 +244,12 @@ export function NetlifyVisualization() {
           rightX + Math.min(90, w * 0.15) / 2 + (outputPages.length - 1) * 2;
         const cy = midY + totalFilesH / 2 + 30;
 
-        ctx.font = "bold 10px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 10px var(--font-geist-sans, sans-serif)";
         ctx.globalAlpha = cdnProgress * fadeOut;
         ctx.fillStyle = accent;
         ctx.textAlign = "center";
         ctx.fillText("CDN", cx, cy - 12);
-        ctx.font = "11px var(--font-geist-mono, monospace)";
+        ctx.font = "11px var(--font-geist-sans, sans-serif)";
 
         // Burst particles
         const particleCount = 12;

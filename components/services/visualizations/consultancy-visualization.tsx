@@ -75,7 +75,7 @@ export function ConsultancyVisualization() {
       ctx.lineWidth = 1.5;
       ctx.stroke();
 
-      ctx.font = "bold 8px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 8px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = textColor;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
@@ -131,7 +131,7 @@ export function ConsultancyVisualization() {
         ctx.lineWidth = isActive ? 1.5 : 1;
         ctx.stroke();
 
-        ctx.font = `${isActive ? "bold " : ""}8px var(--font-geist-mono, monospace)`;
+        ctx.font = `${isActive ? "bold " : ""}8px var(--font-geist-sans, sans-serif)`;
         ctx.fillStyle = textColor;
         ctx.globalAlpha = isActive ? 1 : 0.5;
         ctx.textAlign = "center";
@@ -166,7 +166,7 @@ export function ConsultancyVisualization() {
           ctx.stroke();
           ctx.globalAlpha = 1;
 
-          ctx.font = "7px var(--font-geist-mono, monospace)";
+          ctx.font = "7px var(--font-geist-sans, sans-serif)";
           ctx.fillStyle = textColor;
           ctx.globalAlpha = gcActive ? 0.8 : 0.3;
           ctx.textAlign = "center";

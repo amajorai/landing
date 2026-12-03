@@ -163,7 +163,7 @@ export function AzureVisualization() {
         }
 
         // Label
-        ctx.font = "bold 8px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 8px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = textColor;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
@@ -248,7 +248,7 @@ export function AzureVisualization() {
       }
 
       // Header
-      ctx.font = "bold 9px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 9px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = textColor;
       ctx.textAlign = "left";
       ctx.textBaseline = "top";
@@ -265,7 +265,7 @@ export function AzureVisualization() {
       // Messages counter
       if (frame > lightUpEnd && frame < messageEnd) {
         const msgCount = Math.floor((frame - lightUpEnd) / 3);
-        ctx.font = "bold 8px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 8px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = msgColor;
         ctx.textAlign = "center";
         ctx.textBaseline = "bottom";

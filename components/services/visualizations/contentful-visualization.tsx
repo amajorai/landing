@@ -70,7 +70,7 @@ export function ContentfulVisualization() {
       ctx.lineWidth = 2;
       ctx.stroke();
 
-      ctx.font = "bold 8px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 8px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = accent;
       ctx.textAlign = "center";
       ctx.textBaseline = "top";
@@ -91,7 +91,7 @@ export function ContentfulVisualization() {
           ctx.stroke();
         }
 
-        ctx.font = `${isActive ? "bold " : ""}7px var(--font-geist-mono, monospace)`;
+        ctx.font = `${isActive ? "bold " : ""}7px var(--font-geist-sans, sans-serif)`;
         ctx.fillStyle = isActive ? text : textDim;
         ctx.textAlign = "left";
         ctx.fillText(CONTENT_TYPES[i], hubX + 8, ty + 3);
@@ -151,13 +151,13 @@ export function ContentfulVisualization() {
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         ctx.fillText(ch.icon, nx, ny - 4);
-        ctx.font = "bold 6px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 6px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = textDim;
         ctx.fillText(ch.label, nx, ny + 8);
       }
 
       const cdnY = hubY + hubH + 14;
-      ctx.font = "bold 7px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 7px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = textDim;
       ctx.textAlign = "center";
       ctx.textBaseline = "top";

@@ -135,7 +135,7 @@ export function FlutterVisualization() {
         ctx.stroke();
 
         ctx.fillStyle = textColor;
-        ctx.font = `${Math.round(nodeH * 0.55)}px var(--font-geist-mono, monospace)`;
+        ctx.font = `${Math.round(nodeH * 0.55)}px var(--font-geist-sans, sans-serif)`;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         ctx.fillText(node.label, pos.x, pos.y);
@@ -223,7 +223,7 @@ export function FlutterVisualization() {
         }
 
         ctx.fillStyle = textColor;
-        ctx.font = `${Math.round(Math.min(W, H) * 0.04)}px var(--font-geist-mono, monospace)`;
+        ctx.font = `${Math.round(Math.min(W, H) * 0.04)}px var(--font-geist-sans, sans-serif)`;
         ctx.textAlign = "center";
         ctx.textBaseline = "top";
         ctx.fillText(p.name, p.x, y + p.h + 2);
@@ -252,7 +252,7 @@ export function FlutterVisualization() {
 
       // Label
       ctx.fillStyle = textColor;
-      ctx.font = `${Math.round(Math.min(W, H) * 0.045)}px var(--font-geist-mono, monospace)`;
+      ctx.font = `${Math.round(Math.min(W, H) * 0.045)}px var(--font-geist-sans, sans-serif)`;
       ctx.textAlign = "center";
       ctx.textBaseline = "bottom";
       ctx.fillText("Same Dart code → 6 targets", W / 2, H - 4);

@@ -78,7 +78,7 @@ export function TrpcVisualization() {
       ctx.stroke();
 
       // Headers
-      ctx.font = "bold 9px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 9px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = serverColor;
       ctx.textAlign = "left";
       ctx.textBaseline = "top";
@@ -87,7 +87,7 @@ export function TrpcVisualization() {
       ctx.fillText("Client", clientX + 6, boxY + 4);
 
       // Server code
-      ctx.font = "8px var(--font-geist-mono, monospace)";
+      ctx.font = "8px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = textColor;
       ctx.fillText("userRouter", serverX + 6, boxY + 20);
       ctx.fillText("  .query(...)", serverX + 6, boxY + 32);
@@ -144,7 +144,7 @@ export function TrpcVisualization() {
         ctx.fill();
 
         // Label
-        ctx.font = "bold 9px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 9px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = typeColor;
         ctx.textAlign = "center";
         ctx.fillText("type-safe", (bridgeStart + bridgeEnd) / 2, boxY - 6);
@@ -175,7 +175,7 @@ export function TrpcVisualization() {
         ctx.lineWidth = 1.5;
         ctx.stroke();
 
-        ctx.font = "bold 8px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 8px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = isDark ? "#cbd5e1" : "#334155";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
@@ -200,21 +200,21 @@ export function TrpcVisualization() {
           ctx.lineTo(midX - 5, bridgeY + 18);
           ctx.stroke();
 
-          ctx.font = "bold 9px var(--font-geist-mono, monospace)";
+          ctx.font = "bold 9px var(--font-geist-sans, sans-serif)";
           ctx.fillStyle = "#f87171";
           ctx.textAlign = "center";
           ctx.fillText("desync", midX, boxY + boxH + 10);
           ctx.globalAlpha = 1;
         }
 
-        ctx.font = "bold 9px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 9px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = isDark ? "#94a3b8" : "#64748b";
         ctx.textAlign = "center";
         ctx.fillText("REST (schema)", midX, boxY - 6);
       }
 
       // Mode label (bottom)
-      ctx.font = "bold 8px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 8px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = textColor;
       ctx.textAlign = "center";
       ctx.fillText(

@@ -78,7 +78,7 @@ export function RedisVisualization() {
 
       // Header
       const headerY = tableY - 20;
-      ctx.font = "bold 10px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 10px var(--font-geist-sans, sans-serif)";
       ctx.textBaseline = "middle";
       ctx.fillStyle = muted;
       ctx.textAlign = "left";
@@ -87,7 +87,7 @@ export function RedisVisualization() {
       ctx.textAlign = "right";
       ctx.fillText("TTL", tableX + tableW - 6, headerY);
       ctx.textAlign = "left";
-      ctx.font = "11px var(--font-geist-mono, monospace)";
+      ctx.font = "11px var(--font-geist-sans, sans-serif)";
 
       // Determine which operation is active
       let opLabel = "";
@@ -117,10 +117,10 @@ export function RedisVisualization() {
       if (opAlpha > 0) {
         ctx.globalAlpha = Math.max(0, opAlpha);
         ctx.fillStyle = accent;
-        ctx.font = "bold 12px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 12px var(--font-geist-sans, sans-serif)";
         ctx.textAlign = "center";
         ctx.fillText(opLabel, w / 2, tableY - 38);
-        ctx.font = "11px var(--font-geist-mono, monospace)";
+        ctx.font = "11px var(--font-geist-sans, sans-serif)";
         ctx.globalAlpha = 1;
       }
 
@@ -200,12 +200,12 @@ export function RedisVisualization() {
         ctx.fillStyle = accent;
         ctx.textAlign = "left";
         ctx.textBaseline = "middle";
-        ctx.font = "bold 10px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 10px var(--font-geist-sans, sans-serif)";
         ctx.fillText(entry.key, tableX + slideOffset + 6, ry + rowH / 2);
 
         // Value (truncated)
         ctx.fillStyle = fg;
-        ctx.font = "10px var(--font-geist-mono, monospace)";
+        ctx.font = "10px var(--font-geist-sans, sans-serif)";
         const maxValChars = Math.floor((valColW - 12) / 6.5);
         const displayVal =
           entry.value.length > maxValChars
@@ -245,7 +245,7 @@ export function RedisVisualization() {
         }
 
         ctx.textAlign = "left";
-        ctx.font = "11px var(--font-geist-mono, monospace)";
+        ctx.font = "11px var(--font-geist-sans, sans-serif)";
         ctx.globalAlpha = 1;
       }
 
@@ -283,7 +283,7 @@ export function RedisVisualization() {
             ctx.stroke();
 
             ctx.fillStyle = accent;
-            ctx.font = "bold 10px var(--font-geist-mono, monospace)";
+            ctx.font = "bold 10px var(--font-geist-sans, sans-serif)";
             ctx.textAlign = "left";
             ctx.textBaseline = "middle";
             ctx.fillText(
@@ -293,7 +293,7 @@ export function RedisVisualization() {
             );
 
             ctx.fillStyle = fg;
-            ctx.font = "10px var(--font-geist-mono, monospace)";
+            ctx.font = "10px var(--font-geist-sans, sans-serif)";
             ctx.fillText(
               newEntries[ni].value,
               tableX + slideOffset + keyColW + 6,
@@ -309,7 +309,7 @@ export function RedisVisualization() {
             );
 
             ctx.textAlign = "left";
-            ctx.font = "11px var(--font-geist-mono, monospace)";
+            ctx.font = "11px var(--font-geist-sans, sans-serif)";
             ctx.globalAlpha = 1;
           }
         }

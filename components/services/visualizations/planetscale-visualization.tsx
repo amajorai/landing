@@ -71,7 +71,7 @@ export function PlanetscaleVisualization() {
       ctx.stroke();
 
       // main label
-      ctx.font = "bold 10px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 10px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = textColor;
       ctx.textAlign = "left";
       ctx.textBaseline = "middle";
@@ -110,7 +110,7 @@ export function PlanetscaleVisualization() {
 
         // branch label
         if (forkProgress > 0.6) {
-          ctx.font = "bold 10px var(--font-geist-mono, monospace)";
+          ctx.font = "bold 10px var(--font-geist-sans, sans-serif)";
           ctx.fillStyle = branchColor;
           ctx.textAlign = "left";
           ctx.textBaseline = "middle";
@@ -144,7 +144,7 @@ export function PlanetscaleVisualization() {
         ctx.strokeStyle = branchColor;
         ctx.lineWidth = 1;
         ctx.stroke();
-        ctx.font = "9px var(--font-geist-mono, monospace)";
+        ctx.font = "9px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = textColor;
         ctx.textAlign = "left";
         ctx.textBaseline = "middle";
@@ -162,7 +162,7 @@ export function PlanetscaleVisualization() {
         ctx.arc(prX, branchY, 7, 0, Math.PI * 2);
         ctx.fillStyle = prColor;
         ctx.fill();
-        ctx.font = "bold 9px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 9px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = prColor;
         ctx.textAlign = "center";
         ctx.fillText("PR", prX, branchY + 18);
@@ -199,7 +199,7 @@ export function PlanetscaleVisualization() {
       if (frame >= PHASE_DEPLOY) {
         const dT = Math.min((frame - PHASE_DEPLOY) / 30, 1);
         ctx.globalAlpha = dT;
-        ctx.font = "bold 10px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 10px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = ddlColor;
         ctx.textAlign = "right";
         ctx.textBaseline = "middle";

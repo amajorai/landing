@@ -62,7 +62,7 @@ export function SaasProductsVisualization() {
       ctx.lineWidth = 1.5;
       ctx.stroke();
 
-      ctx.font = "bold 9px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 9px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = textColor;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
@@ -118,7 +118,7 @@ export function SaasProductsVisualization() {
           ctx.globalAlpha = 1;
         }
 
-        ctx.font = "bold 7px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 7px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = textColor;
         ctx.textAlign = "center";
         ctx.textBaseline = "top";
@@ -130,7 +130,7 @@ export function SaasProductsVisualization() {
         ctx.globalAlpha = 0.15;
         ctx.fill();
         ctx.globalAlpha = 1;
-        ctx.font = "6px var(--font-geist-mono, monospace)";
+        ctx.font = "6px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = isDark
           ? "rgba(129,140,248,0.5)"
           : "rgba(79,70,229,0.4)";

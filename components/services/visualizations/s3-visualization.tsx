@@ -117,7 +117,7 @@ export function S3Visualization() {
       ctx.arc(browserX, cy + 10, 8, Math.PI, 0);
       ctx.stroke();
 
-      ctx.font = "9px var(--font-geist-mono, monospace)";
+      ctx.font = "9px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = textColor;
       ctx.textAlign = "center";
       ctx.textBaseline = "top";
@@ -155,10 +155,10 @@ export function S3Visualization() {
       ctx.lineWidth = 1.5;
       ctx.stroke();
       ctx.fillStyle = s3Color;
-      ctx.font = "bold 9px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 9px var(--font-geist-sans, sans-serif)";
       ctx.textBaseline = "middle";
       ctx.fillText("S3/R2", s3X + 2, cy);
-      ctx.font = "9px var(--font-geist-mono, monospace)";
+      ctx.font = "9px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = textColor;
       ctx.textBaseline = "top";
       ctx.fillText("Object Store", s3X, cy + boxR + 4);
@@ -181,7 +181,7 @@ export function S3Visualization() {
         ctx.stroke();
         ctx.globalAlpha = 1;
       }
-      ctx.font = "8px var(--font-geist-mono, monospace)";
+      ctx.font = "8px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = cdnColor;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
@@ -240,7 +240,7 @@ export function S3Visualization() {
           ctx.fill();
 
           // label
-          ctx.font = `${thick ? "bold " : ""}9px var(--font-geist-mono, monospace)`;
+          ctx.font = `${thick ? "bold " : ""}9px var(--font-geist-sans, sans-serif)`;
           ctx.fillStyle = color;
           ctx.textAlign = "center";
           ctx.textBaseline = "bottom";

@@ -63,7 +63,7 @@ export function KotlinVisualization() {
 
       const totalCycle = LANE_CYCLE;
 
-      ctx.font = "500 11px var(--font-geist-mono, monospace)";
+      ctx.font = "500 11px var(--font-geist-sans, sans-serif)";
       ctx.textBaseline = "middle";
 
       for (let i = 0; i < laneCount; i++) {

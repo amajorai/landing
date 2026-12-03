@@ -104,7 +104,7 @@ export function SwiftVisualization() {
       }
 
       // Draw nodes
-      ctx.font = "600 10px var(--font-geist-mono, monospace)";
+      ctx.font = "600 10px var(--font-geist-sans, sans-serif)";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       for (let i = 0; i < NODES.length; i++) {
@@ -113,7 +113,7 @@ export function SwiftVisualization() {
         const appear = Math.min((frame - nodeStart) / (STEP * 0.5), 1);
         const { x, y } = nodePos[i];
         const label = NODES[i].label;
-        ctx.font = "600 10px var(--font-geist-mono, monospace)";
+        ctx.font = "600 10px var(--font-geist-sans, sans-serif)";
         const w = ctx.measureText(label).width + 14;
         const h = 18;
 

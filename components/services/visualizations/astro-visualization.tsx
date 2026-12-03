@@ -130,7 +130,7 @@ export function AstroVisualization() {
           ctx.globalAlpha = 1;
 
           // Label
-          ctx.font = "bold 9px var(--font-geist-mono, monospace)";
+          ctx.font = "bold 9px var(--font-geist-sans, sans-serif)";
           ctx.fillStyle = textColor;
           ctx.textAlign = "left";
           ctx.textBaseline = "top";
@@ -154,7 +154,7 @@ export function AstroVisualization() {
           ctx.lineWidth = 1;
           ctx.stroke();
           ctx.setLineDash([]);
-          ctx.font = "9px var(--font-geist-mono, monospace)";
+          ctx.font = "9px var(--font-geist-sans, sans-serif)";
           ctx.fillStyle = dim;
           ctx.textAlign = "left";
           ctx.textBaseline = "top";
@@ -163,7 +163,7 @@ export function AstroVisualization() {
       });
 
       // Footer legend
-      ctx.font = "8px var(--font-geist-mono, monospace)";
+      ctx.font = "8px var(--font-geist-sans, sans-serif)";
       ctx.textAlign = "left";
       ctx.textBaseline = "middle";
       const legendY = H - 10;

@@ -39,7 +39,7 @@ export function VercelVisualization() {
       const t = (frame % CYCLE) / CYCLE;
 
       ctx.clearRect(0, 0, w, h);
-      ctx.font = "11px var(--font-geist-mono, monospace)";
+      ctx.font = "11px var(--font-geist-sans, sans-serif)";
 
       const fg = dark ? "#e5e5e5" : "#171717";
       const muted = dark ? "#525252" : "#a3a3a3";
@@ -77,9 +77,9 @@ export function VercelVisualization() {
         ctx.fillStyle = fg;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.font = "bold 13px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 13px var(--font-geist-sans, sans-serif)";
         ctx.fillText(commitHash, startX - 30, stageY + stageH / 2);
-        ctx.font = "11px var(--font-geist-mono, monospace)";
+        ctx.font = "11px var(--font-geist-sans, sans-serif)";
         ctx.globalAlpha = 1;
       }
 
@@ -218,14 +218,14 @@ export function VercelVisualization() {
         const fadeAlpha = t > 0.93 ? Math.max(0, 1 - (t - 0.93) / 0.07) : 1;
         ctx.globalAlpha = liveAlpha * fadeAlpha;
         ctx.fillStyle = "#22c55e";
-        ctx.font = "bold 12px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 12px var(--font-geist-sans, sans-serif)";
         ctx.textAlign = "center";
         ctx.fillText(
           "● Live",
           w / 2,
           stageY + stageH + Math.min(60, h * 0.18) + Math.min(35, w * 0.06) + 18
         );
-        ctx.font = "11px var(--font-geist-mono, monospace)";
+        ctx.font = "11px var(--font-geist-sans, sans-serif)";
         ctx.globalAlpha = 1;
       }
 

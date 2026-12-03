@@ -1,6 +1,6 @@
 import { GoogleAnalytics } from "@next/third-parties/google";
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Geist, Instrument_Serif } from "next/font/google";
 import { Toaster } from "sileo";
 import { AgentationProvider } from "@/components/agentation-provider";
 import { PlausibleWrapper } from "@/components/analytics/plausible-provider";
@@ -19,11 +19,6 @@ import "./globals.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
   subsets: ["latin"],
 });
 
@@ -84,7 +79,7 @@ export default function RootLayout({
   return (
     <PlausibleWrapper>
       <html
-        className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable}`}
+        className={`${geistSans.variable} ${instrumentSerif.variable}`}
         lang="en"
         suppressHydrationWarning
       >

@@ -151,7 +151,7 @@ export function WebDesignVisualization() {
       }
 
       const label = p < 0.5 ? from.label : to.label;
-      ctx.font = "bold 10px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 10px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = textColor;
       ctx.textAlign = "center";
       ctx.textBaseline = "top";

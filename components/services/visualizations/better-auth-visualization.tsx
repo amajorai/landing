@@ -71,7 +71,7 @@ export function BetterAuthVisualization() {
       const bottomY = H - 6;
 
       // Headers
-      ctx.font = "bold 8px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 8px var(--font-geist-sans, sans-serif)";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       for (let i = 0; i < 3; i++) {
@@ -148,7 +148,7 @@ export function BetterAuthVisualization() {
         if (progress > 0.2) {
           const labelAlpha = Math.min((progress - 0.2) / 0.5, 1);
           ctx.globalAlpha = labelAlpha;
-          ctx.font = "7px var(--font-geist-mono, monospace)";
+          ctx.font = "7px var(--font-geist-sans, sans-serif)";
           ctx.fillStyle = isSuccess ? successColor : textColor;
           ctx.textAlign = "center";
           ctx.textBaseline = "bottom";

@@ -123,7 +123,7 @@ export function DrizzleVisualization() {
         justifyContent: "space-between",
         padding: "10px",
         gap: "8px",
-        fontFamily: "var(--font-geist-mono, monospace)",
+        fontFamily: "var(--font-geist-sans, sans-serif)",
         fontSize: "9px",
         lineHeight: 1.4,
       }}

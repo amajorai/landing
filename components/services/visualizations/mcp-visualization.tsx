@@ -78,7 +78,7 @@ export function McpVisualization() {
         ctx.arc(aiX, cy - 4 + i * 3, 8 - i * 1.5, Math.PI, 0);
         ctx.stroke();
       }
-      ctx.font = "bold 9px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 9px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = textColor;
       ctx.textAlign = "center";
       ctx.textBaseline = "top";
@@ -94,7 +94,7 @@ export function McpVisualization() {
         ctx.arc(aiX, cy, aiR + 4, 0, Math.PI * 2);
         ctx.stroke();
         ctx.globalAlpha = 1;
-        ctx.font = "9px var(--font-geist-mono, monospace)";
+        ctx.font = "9px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = responseColor;
         ctx.textAlign = "center";
         ctx.textBaseline = "bottom";
@@ -114,13 +114,13 @@ export function McpVisualization() {
       ctx.lineWidth = 1.5;
       ctx.stroke();
 
-      ctx.font = "bold 9px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 9px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = mcpColor;
       ctx.textAlign = "center";
       ctx.textBaseline = "top";
       ctx.fillText("MCP Server", mcpX, mcpTop + 4);
 
-      ctx.font = "8px var(--font-geist-mono, monospace)";
+      ctx.font = "8px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = textColor;
       ctx.textAlign = "left";
       ctx.fillText("- Tools", mcpLeft + 8, mcpTop + 20);
@@ -142,13 +142,13 @@ export function McpVisualization() {
       ctx.strokeStyle = responseColor;
       ctx.lineWidth = 1;
       ctx.stroke();
-      ctx.font = "7px var(--font-geist-mono, monospace)";
+      ctx.font = "7px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = responseColor;
       ctx.textAlign = "left";
       ctx.textBaseline = "middle";
       ctx.fillText("Auth \u2713", shieldX + 10, shieldY + 1);
 
-      ctx.font = "9px var(--font-geist-mono, monospace)";
+      ctx.font = "9px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = textColor;
       ctx.textAlign = "center";
       ctx.textBaseline = "top";
@@ -170,7 +170,7 @@ export function McpVisualization() {
         ctx.lineWidth =
           tool.target === i && elapsed > 900 && elapsed < 2500 ? 2 : 1;
         ctx.stroke();
-        ctx.font = "9px var(--font-geist-mono, monospace)";
+        ctx.font = "9px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = textColor;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
@@ -224,7 +224,7 @@ export function McpVisualization() {
           ctx.fill();
 
           if (label) {
-            ctx.font = "8px var(--font-geist-mono, monospace)";
+            ctx.font = "8px var(--font-geist-sans, sans-serif)";
             ctx.fillStyle = color;
             ctx.textAlign = "center";
             ctx.textBaseline = "bottom";

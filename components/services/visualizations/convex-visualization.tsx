@@ -162,7 +162,7 @@ export function ConvexVisualization() {
       ctx.lineWidth = 1.8;
       ctx.stroke();
 
-      ctx.font = "bold 8px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 8px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = textColor;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
@@ -170,7 +170,7 @@ export function ConvexVisualization() {
       ctx.fillText("DB", cx, cy + 6);
 
       // Clients
-      ctx.font = "7px var(--font-geist-mono, monospace)";
+      ctx.font = "7px var(--font-geist-sans, sans-serif)";
       for (let i = 0; i < clients.length; i++) {
         const c = clients[i];
         const flash = flashRef.current[i];
@@ -200,9 +200,9 @@ export function ConvexVisualization() {
 
         if (flash > 0) {
           ctx.fillStyle = updateColor;
-          ctx.font = "6px var(--font-geist-mono, monospace)";
+          ctx.font = "6px var(--font-geist-sans, sans-serif)";
           ctx.fillText("↑ updated", c.x, c.y + 7);
-          ctx.font = "7px var(--font-geist-mono, monospace)";
+          ctx.font = "7px var(--font-geist-sans, sans-serif)";
           flashRef.current[i] = flash - 1;
         }
       }

@@ -66,12 +66,12 @@ export function FullDeploymentVisualization() {
       ctx.lineWidth = 1.2;
       ctx.stroke();
 
-      ctx.font = "bold 8px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 8px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = textColor;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillText("Local", localX + localW / 2, yCenter - 4);
-      ctx.font = "6px var(--font-geist-mono, monospace)";
+      ctx.font = "6px var(--font-geist-sans, sans-serif)";
       ctx.globalAlpha = 0.5;
       ctx.fillText("staging", localX + localW / 2, yCenter + 7);
       ctx.globalAlpha = 1;
@@ -91,11 +91,11 @@ export function FullDeploymentVisualization() {
       ctx.lineWidth = 1.2;
       ctx.stroke();
 
-      ctx.font = "bold 8px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 8px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = textColor;
       ctx.textAlign = "center";
       ctx.fillText("Cloud", ccx, ccy + 10);
-      ctx.font = "6px var(--font-geist-mono, monospace)";
+      ctx.font = "6px var(--font-geist-sans, sans-serif)";
       ctx.globalAlpha = 0.5;
       ctx.fillText("production", ccx, ccy + 20);
       ctx.globalAlpha = 1;
@@ -151,7 +151,7 @@ export function FullDeploymentVisualization() {
 
       if (t > 0.75) {
         const checkT = Math.min(1, (t - 0.75) / 0.1);
-        ctx.font = `${12 * checkT}px var(--font-geist-mono, monospace)`;
+        ctx.font = `${12 * checkT}px var(--font-geist-sans, sans-serif)`;
         ctx.fillStyle = successColor;
         ctx.globalAlpha = checkT;
         ctx.textAlign = "center";
@@ -159,7 +159,7 @@ export function FullDeploymentVisualization() {
         ctx.fillText("✓", ccx, ccy - 4);
         ctx.globalAlpha = 1;
 
-        ctx.font = "bold 8px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 8px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = successColor;
         ctx.globalAlpha = checkT;
         ctx.fillText("Live", ccx, ccy + 26);

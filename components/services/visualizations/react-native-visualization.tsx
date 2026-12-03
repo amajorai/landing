@@ -116,12 +116,12 @@ export function ReactNativeVisualization() {
       ctx.lineWidth = 1.5 + updateGlow * 1.5;
       ctx.stroke();
 
-      ctx.font = "9px var(--font-geist-mono, monospace)";
+      ctx.font = "9px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = textColor;
       ctx.textAlign = "left";
       ctx.textBaseline = "top";
       ctx.fillText("React Component", compX + 8, compY + 6);
-      ctx.font = "bold 10px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 10px var(--font-geist-sans, sans-serif)";
       ctx.fillText("<View>", compX + 10, compY + 22);
       ctx.fillText("  <Text/>", compX + 10, compY + 36);
       ctx.fillText("</View>", compX + 10, compY + 50);
@@ -170,7 +170,7 @@ export function ReactNativeVisualization() {
         ctx.fillRect(x + phW / 2 - 5, y + 4, 10, 1.5);
 
         // Label
-        ctx.font = "bold 8px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 8px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = tint;
         ctx.textAlign = "center";
         ctx.textBaseline = "top";

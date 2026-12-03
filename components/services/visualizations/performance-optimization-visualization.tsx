@@ -103,7 +103,7 @@ export function PerformanceOptimizationVisualization() {
 
       const labels = ["Slow", "OK", "Fast"];
       const labelAngles = [0.15, 0.5, 0.85];
-      ctx.font = "7px var(--font-geist-mono, monospace)";
+      ctx.font = "7px var(--font-geist-sans, sans-serif)";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       for (let i = 0; i < labels.length; i++) {
@@ -130,14 +130,14 @@ export function PerformanceOptimizationVisualization() {
 
       for (let i = 0; i < metrics.length; i++) {
         const mx = metricStartX + i * metricSpacing;
-        ctx.font = "bold 7px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 7px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = textColor;
         ctx.globalAlpha = 0.5;
         ctx.textAlign = "center";
         ctx.fillText(metrics[i].label, mx, metricY);
         ctx.globalAlpha = 1;
 
-        ctx.font = "bold 10px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 10px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = needleColor;
         ctx.fillText(metrics[i].val, mx, metricY + 13);
       }

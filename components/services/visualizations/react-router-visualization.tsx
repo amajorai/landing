@@ -59,7 +59,7 @@ export function ReactRouterVisualization() {
       const activeIdx = Math.min(2, Math.floor(phase * 3));
 
       // Draw URL segments
-      ctx.font = "bold 11px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 11px var(--font-geist-sans, sans-serif)";
       ctx.textBaseline = "middle";
       ctx.textAlign = "left";
       let cursorX = pad + 8;
@@ -129,7 +129,7 @@ export function ReactRouterVisualization() {
         ctx.stroke();
         ctx.globalAlpha = 1;
 
-        ctx.font = "bold 9px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 9px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = textColor;
         ctx.globalAlpha = isActive ? 1 : 0.4;
         ctx.textAlign = "left";
@@ -173,7 +173,7 @@ export function ReactRouterVisualization() {
       ctx.stroke();
 
       // Parallel loader pulses from each active level
-      ctx.font = "7px var(--font-geist-mono, monospace)";
+      ctx.font = "7px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = loaderColor;
       ctx.textAlign = "right";
       ctx.textBaseline = "bottom";

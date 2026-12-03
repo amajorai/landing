@@ -124,13 +124,13 @@ export function RustVisualization() {
         { id: "z", x: W * 0.75 },
       ];
 
-      ctx.font = "600 12px var(--font-geist-mono, monospace)";
+      ctx.font = "600 12px var(--font-geist-sans, sans-serif)";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
 
       // Draw code label at top
       ctx.fillStyle = textColor;
-      ctx.font = "500 11px var(--font-geist-mono, monospace)";
+      ctx.font = "500 11px var(--font-geist-sans, sans-serif)";
       ctx.fillText(step.label, W / 2, 14);
 
       // Draw cell
@@ -148,7 +148,7 @@ export function RustVisualization() {
       ctx.stroke();
 
       ctx.fillStyle = isFreed ? freedColor : textColor;
-      ctx.font = "600 11px var(--font-geist-mono, monospace)";
+      ctx.font = "600 11px var(--font-geist-sans, sans-serif)";
       ctx.fillText(isFreed ? "freed" : "Cell A: 42", cellCx, cellY + cellH / 2);
 
       // Variables
@@ -180,7 +180,7 @@ export function RustVisualization() {
         ctx.stroke();
 
         ctx.fillStyle = textColor;
-        ctx.font = "700 12px var(--font-geist-mono, monospace)";
+        ctx.font = "700 12px var(--font-geist-sans, sans-serif)";
         ctx.fillText(v.id, v.x, varY);
 
         // X marker for moved
@@ -227,7 +227,7 @@ export function RustVisualization() {
       }
 
       // Borrow checker label
-      ctx.font = "600 10px var(--font-geist-mono, monospace)";
+      ctx.font = "600 10px var(--font-geist-sans, sans-serif)";
       ctx.textAlign = "right";
       ctx.fillStyle = "#4ade80";
       ctx.fillText("Borrow Checker: OK", W - 10, H - 10);

@@ -47,7 +47,7 @@ export function TanstackStartVisualization() {
       ctx.clearRect(0, 0, W, H);
 
       // Top label
-      ctx.font = "bold 9px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 9px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = textColor;
       ctx.globalAlpha = 0.7;
       ctx.textAlign = "center";
@@ -74,13 +74,13 @@ export function TanstackStartVisualization() {
       ctx.lineWidth = 1.5;
       ctx.stroke();
 
-      ctx.font = "bold 9px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 9px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = clientColor;
       ctx.textAlign = "left";
       ctx.textBaseline = "top";
       ctx.fillText("client", clientX + 6, topY + 5);
 
-      ctx.font = "8px var(--font-geist-mono, monospace)";
+      ctx.font = "8px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = textColor;
       const clientLines = [
         "const data =",
@@ -105,12 +105,12 @@ export function TanstackStartVisualization() {
       ctx.lineWidth = 1.5;
       ctx.stroke();
 
-      ctx.font = "bold 9px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 9px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = serverColor;
       ctx.textAlign = "left";
       ctx.fillText("server", serverX + 6, topY + 5);
 
-      ctx.font = "8px var(--font-geist-mono, monospace)";
+      ctx.font = "8px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = textColor;
       const serverLines = [
         "async function",
@@ -138,7 +138,7 @@ export function TanstackStartVisualization() {
       ctx.save();
       ctx.translate(boundaryX, topY + boxH / 2);
       ctx.rotate(-Math.PI / 2);
-      ctx.font = "bold 8px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 8px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = textColor;
       ctx.globalAlpha = 0.7;
       ctx.textAlign = "center";
@@ -179,7 +179,7 @@ export function TanstackStartVisualization() {
       ctx.fill();
       ctx.globalAlpha = 1;
 
-      ctx.font = "7px var(--font-geist-mono, monospace)";
+      ctx.font = "7px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = textColor;
       ctx.textAlign = "center";
       ctx.textBaseline = p < 0.5 ? "bottom" : "top";

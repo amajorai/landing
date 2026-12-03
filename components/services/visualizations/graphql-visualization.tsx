@@ -56,7 +56,7 @@ export function GraphqlVisualization() {
       const t = (frame % CYCLE) / CYCLE;
 
       ctx.clearRect(0, 0, w, h);
-      ctx.font = "10px var(--font-geist-mono, monospace)";
+      ctx.font = "10px var(--font-geist-sans, sans-serif)";
 
       const fg = dark ? "#e5e5e5" : "#171717";
       const muted = dark ? "#525252" : "#a3a3a3";
@@ -207,9 +207,9 @@ export function GraphqlVisualization() {
           ctx.fillStyle = fg;
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
-          ctx.font = "bold 10px var(--font-geist-mono, monospace)";
+          ctx.font = "bold 10px var(--font-geist-sans, sans-serif)";
           ctx.fillText(resolver.label, resolverX + resolverW / 2, ry + 16);
-          ctx.font = "10px var(--font-geist-mono, monospace)";
+          ctx.font = "10px var(--font-geist-sans, sans-serif)";
 
           // Activity indicator (spinning dot)
           if (isActive && myActiveT > 0 && myActiveT < 1) {
@@ -303,14 +303,14 @@ export function GraphqlVisualization() {
           const okAlpha = Math.min(1, (responseProgress - 0.5) * 4);
           ctx.globalAlpha = okAlpha * endFade;
           ctx.fillStyle = "#22c55e";
-          ctx.font = "bold 11px var(--font-geist-mono, monospace)";
+          ctx.font = "bold 11px var(--font-geist-sans, sans-serif)";
           ctx.textAlign = "left";
           ctx.fillText(
             "200 OK",
             responseX,
             respY + responseLines.length * lineH + 8
           );
-          ctx.font = "10px var(--font-geist-mono, monospace)";
+          ctx.font = "10px var(--font-geist-sans, sans-serif)";
           ctx.globalAlpha = 1;
         }
       }

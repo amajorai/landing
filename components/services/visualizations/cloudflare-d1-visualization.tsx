@@ -86,7 +86,7 @@ export function CloudflareD1Visualization() {
         ctx.strokeStyle = color;
         ctx.lineWidth = 1.5;
         ctx.stroke();
-        ctx.font = "bold 9px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 9px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = textColor;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
@@ -117,7 +117,7 @@ export function CloudflareD1Visualization() {
       ctx.stroke();
 
       // latency label
-      ctx.font = "bold 9px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 9px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = slowColor;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
@@ -128,7 +128,7 @@ export function CloudflareD1Visualization() {
       );
 
       // Title
-      ctx.font = "bold 9px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 9px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = mutedText;
       ctx.textAlign = "center";
       ctx.fillText("Traditional Remote", halfW / 2, 14);
@@ -180,7 +180,7 @@ export function CloudflareD1Visualization() {
       ctx.lineWidth = 1;
       ctx.stroke();
       ctx.setLineDash([]);
-      ctx.font = "8px var(--font-geist-mono, monospace)";
+      ctx.font = "8px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = d1Color;
       ctx.textAlign = "center";
       ctx.textBaseline = "top";
@@ -209,14 +209,14 @@ export function CloudflareD1Visualization() {
       ctx.lineWidth = 2;
       ctx.stroke();
 
-      ctx.font = "bold 9px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 9px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = fastColor;
       ctx.textAlign = "left";
       ctx.textBaseline = "middle";
       ctx.fillText("~0ms", R_centerX + 10, (R_workerY + R_dbY) / 2);
 
       // Title right
-      ctx.font = "bold 9px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 9px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = d1Color;
       ctx.textAlign = "center";
       ctx.fillText("Cloudflare D1", halfW + halfW / 2, 14);

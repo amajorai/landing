@@ -58,7 +58,7 @@ export function MvpScopingVisualization() {
       const rowW = 4 * chipW + 3 * chipGap;
       const rowStartX = cx - rowW / 2;
 
-      ctx.font = "bold 7px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 7px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = textColor;
       ctx.globalAlpha = 0.5;
       ctx.textAlign = "center";
@@ -106,7 +106,7 @@ export function MvpScopingVisualization() {
         ctx.lineWidth = isCore && funnelPhase > 0.5 ? 1.3 : 0.8;
         ctx.stroke();
 
-        ctx.font = "bold 7px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 7px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = textColor;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
@@ -137,7 +137,7 @@ export function MvpScopingVisualization() {
 
       if (t > 0.6) {
         const labelT = Math.min(1, (t - 0.6) / 0.15);
-        ctx.font = "bold 9px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 9px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = coreColor;
         ctx.globalAlpha = labelT;
         ctx.textAlign = "center";

@@ -55,7 +55,7 @@ export function FintechVisualization() {
       const cardBg = dark ? "#1a1a1a" : "#ffffff";
       const cardBorder = dark ? "#2a2a2a" : "#e5e5e5";
       const errorColor = dark ? "#f87171" : "#ef4444";
-      const font = "var(--font-geist-mono, monospace)";
+      const font = "var(--font-geist-sans, sans-serif)";
 
       ctx!.fillStyle = bg;
       ctx!.fillRect(0, 0, w, h);

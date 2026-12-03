@@ -65,7 +65,7 @@ export function WebAppsVisualization() {
         ctx.stroke();
         ctx.globalAlpha = 1;
 
-        ctx.font = "bold 10px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 10px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = textColor;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
@@ -143,7 +143,7 @@ export function WebAppsVisualization() {
         ctx.globalAlpha = 1;
       }
 
-      ctx.font = "7px var(--font-geist-mono, monospace)";
+      ctx.font = "7px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = isDark ? "rgba(96,165,250,0.5)" : "rgba(37,99,235,0.4)";
       ctx.textAlign = "center";
       const labelY = yCenter + colH / 2 + 14;

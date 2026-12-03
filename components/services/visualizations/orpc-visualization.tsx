@@ -78,7 +78,7 @@ export function OrpcVisualization() {
 
       // "header" label
       ctx.fillStyle = procedureColor;
-      ctx.font = `${Math.round(H * 0.05)}px var(--font-geist-mono, monospace)`;
+      ctx.font = `${Math.round(H * 0.05)}px var(--font-geist-sans, sans-serif)`;
       ctx.textAlign = "left";
       ctx.textBaseline = "top";
       ctx.fillText("procedure.ts", leftX + 6, leftY + 4);
@@ -91,7 +91,7 @@ export function OrpcVisualization() {
       const currentLineProgress =
         (frame % TYPING_FRAMES_PER_LINE) / TYPING_FRAMES_PER_LINE;
 
-      ctx.font = `${Math.round(H * 0.045)}px var(--font-geist-mono, monospace)`;
+      ctx.font = `${Math.round(H * 0.045)}px var(--font-geist-sans, sans-serif)`;
       ctx.fillStyle = textColor;
       const lineY0 = leftY + H * 0.11;
       const lineH = H * 0.085;
@@ -128,7 +128,7 @@ export function OrpcVisualization() {
         ctx.stroke();
 
         ctx.fillStyle = orpcColor;
-        ctx.font = `bold ${Math.round(engineR * 0.5)}px var(--font-geist-mono, monospace)`;
+        ctx.font = `bold ${Math.round(engineR * 0.5)}px var(--font-geist-sans, sans-serif)`;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         ctx.fillText("oRPC", cx, cy);
@@ -170,12 +170,12 @@ export function OrpcVisualization() {
         ctx.stroke();
 
         ctx.fillStyle = clientColor;
-        ctx.font = `${Math.round(H * 0.045)}px var(--font-geist-mono, monospace)`;
+        ctx.font = `${Math.round(H * 0.045)}px var(--font-geist-sans, sans-serif)`;
         ctx.textAlign = "left";
         ctx.textBaseline = "top";
         ctx.fillText("Type-safe client", rightX + 5, topY + 4);
         ctx.fillStyle = textColor;
-        ctx.font = `${Math.round(H * 0.04)}px var(--font-geist-mono, monospace)`;
+        ctx.font = `${Math.round(H * 0.04)}px var(--font-geist-sans, sans-serif)`;
         ctx.fillText("orpc.getUser({", rightX + 5, topY + boxH * 0.35);
         ctx.fillText("  id: string", rightX + 5, topY + boxH * 0.58);
         ctx.fillText("})", rightX + 5, topY + boxH * 0.8);
@@ -200,10 +200,10 @@ export function OrpcVisualization() {
         ctx.stroke();
 
         ctx.fillStyle = openApiColor;
-        ctx.font = `${Math.round(H * 0.045)}px var(--font-geist-mono, monospace)`;
+        ctx.font = `${Math.round(H * 0.045)}px var(--font-geist-sans, sans-serif)`;
         ctx.fillText("OpenAPI spec", rightX + 5, botY + 4);
         ctx.fillStyle = textColor;
-        ctx.font = `${Math.round(H * 0.04)}px var(--font-geist-mono, monospace)`;
+        ctx.font = `${Math.round(H * 0.04)}px var(--font-geist-sans, sans-serif)`;
         ctx.fillText('"GET /user":', rightX + 5, botY + boxH * 0.35);
         ctx.fillText("  params:", rightX + 5, botY + boxH * 0.58);
         ctx.fillText("    id", rightX + 5, botY + boxH * 0.8);

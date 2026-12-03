@@ -159,13 +159,13 @@ export function WorkflowAutomationVisualization() {
         ctx.stroke();
 
         // label
-        ctx.font = "bold 8px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 8px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = textColor;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         ctx.fillText(NODES[i].label, 0, -3);
 
-        ctx.font = "7px var(--font-geist-mono, monospace)";
+        ctx.font = "7px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = subColor;
         ctx.fillText(NODES[i].sub, 0, 7);
 
@@ -173,7 +173,7 @@ export function WorkflowAutomationVisualization() {
       }
 
       // title
-      ctx.font = "bold 8px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 8px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = subColor;
       ctx.textAlign = "center";
       ctx.textBaseline = "top";
@@ -183,7 +183,7 @@ export function WorkflowAutomationVisualization() {
       if (t > 0.5) {
         const alpha = Math.min(1, (t - 0.5) / 0.15);
         ctx.globalAlpha = alpha;
-        ctx.font = "bold 8px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 8px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = accent;
         ctx.textAlign = "center";
         ctx.textBaseline = "bottom";

@@ -93,13 +93,13 @@ export function MongooseVisualization() {
       ctx.lineWidth = 1.5;
       ctx.stroke();
 
-      ctx.font = "bold 8px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 8px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = borderColor;
       ctx.textAlign = "center";
       ctx.textBaseline = "top";
       ctx.fillText("Schema", schemaX + schemaW / 2, schemaY + 6);
 
-      ctx.font = "7px var(--font-geist-mono, monospace)";
+      ctx.font = "7px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = textColor;
       ctx.textAlign = "left";
       for (let i = 0; i < SCHEMA_RULES.length; i++) {
@@ -115,13 +115,13 @@ export function MongooseVisualization() {
       ctx.lineWidth = 1;
       ctx.stroke();
 
-      ctx.font = "bold 7px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 7px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = textColor;
       ctx.textAlign = "center";
       ctx.textBaseline = "top";
       ctx.fillText("document", docX + docW / 2, docY + 5);
 
-      ctx.font = "7px var(--font-geist-mono, monospace)";
+      ctx.font = "7px var(--font-geist-sans, sans-serif)";
       ctx.textAlign = "left";
       for (let i = 0; i < doc.length; i++) {
         const fy = docY + 20 + i * 12;
@@ -131,10 +131,10 @@ export function MongooseVisualization() {
 
         const fieldStart = SLIDE_IN + i * CHECK_PER_FIELD;
         if (frame >= fieldStart + 10) {
-          ctx.font = "bold 9px var(--font-geist-mono, monospace)";
+          ctx.font = "bold 9px var(--font-geist-sans, sans-serif)";
           ctx.fillStyle = f.valid ? validColor : errorColor;
           ctx.fillText(f.valid ? "✓" : "✗", docX + docW - 14, fy - 1);
-          ctx.font = "7px var(--font-geist-mono, monospace)";
+          ctx.font = "7px var(--font-geist-sans, sans-serif)";
         }
       }
 
@@ -172,7 +172,7 @@ export function MongooseVisualization() {
         ctx.lineWidth = active ? 1.8 : 0.8;
         ctx.stroke();
 
-        ctx.font = "bold 8px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 8px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = active ? color : isDark ? "#64748b" : "#94a3b8";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";

@@ -85,7 +85,7 @@ export function TauriVisualization() {
         );
       }
       ctx.globalAlpha = 1;
-      ctx.font = "600 10px var(--font-geist-mono, monospace)";
+      ctx.font = "600 10px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = textColor;
       ctx.textAlign = "center";
       ctx.textBaseline = "alphabetic";
@@ -102,10 +102,10 @@ export function TauriVisualization() {
 
       // fn invoke and labels
       ctx.fillStyle = textColor;
-      ctx.font = "600 10px var(--font-geist-mono, monospace)";
+      ctx.font = "600 10px var(--font-geist-sans, sans-serif)";
       ctx.textAlign = "left";
       ctx.fillText("fn invoke()", rightX + 10, boxY + 18);
-      ctx.font = "500 9px var(--font-geist-mono, monospace)";
+      ctx.font = "500 9px var(--font-geist-sans, sans-serif)";
       const apis = ["fs::read", "net::get", "os::info"];
       for (let i = 0; i < apis.length; i++) {
         ctx.fillStyle = rustColor;
@@ -114,7 +114,7 @@ export function TauriVisualization() {
       }
       ctx.globalAlpha = 1;
       ctx.fillStyle = textColor;
-      ctx.font = "600 10px var(--font-geist-mono, monospace)";
+      ctx.font = "600 10px var(--font-geist-sans, sans-serif)";
       ctx.textAlign = "center";
       ctx.fillText("Rust", rightX + rightW / 2, boxY + boxH - 8);
 
@@ -128,7 +128,7 @@ export function TauriVisualization() {
       ctx.stroke();
       ctx.setLineDash([]);
       ctx.fillStyle = ipcColor;
-      ctx.font = "700 9px var(--font-geist-mono, monospace)";
+      ctx.font = "700 9px var(--font-geist-sans, sans-serif)";
       ctx.textAlign = "center";
       ctx.fillText("IPC", centerX, boxY - 2);
 
@@ -180,7 +180,7 @@ export function TauriVisualization() {
 
         // Label above packet
         ctx.fillStyle = textColor;
-        ctx.font = "600 9px var(--font-geist-mono, monospace)";
+        ctx.font = "600 9px var(--font-geist-sans, sans-serif)";
         ctx.textAlign = "center";
         ctx.fillText(label, px, py - 12);
       };

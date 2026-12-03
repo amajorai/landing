@@ -65,7 +65,7 @@ export function MongodbVisualization() {
       const frame = frameRef.current;
 
       // Title
-      ctx.font = "bold 8px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 8px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = textColor;
       ctx.globalAlpha = 0.7;
       ctx.textAlign = "left";
@@ -117,7 +117,7 @@ export function MongodbVisualization() {
         ctx.lineWidth = isMatched ? 2 : 1;
         ctx.stroke();
 
-        ctx.font = "7px var(--font-geist-mono, monospace)";
+        ctx.font = "7px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = textColor;
         ctx.textAlign = "left";
         ctx.textBaseline = "top";
@@ -136,7 +136,7 @@ export function MongodbVisualization() {
         }
 
         if (isMatched) {
-          ctx.font = "bold 7px var(--font-geist-mono, monospace)";
+          ctx.font = "bold 7px var(--font-geist-sans, sans-serif)";
           ctx.fillStyle = matchColor;
           ctx.textAlign = "right";
           ctx.fillText("✓ match", x + docW - 6, y + docH - 10);
@@ -167,7 +167,7 @@ export function MongodbVisualization() {
           0,
           Math.min(charsShown, queryText.length)
         );
-        ctx.font = "9px var(--font-geist-mono, monospace)";
+        ctx.font = "9px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = queryColor;
         ctx.textAlign = "left";
         ctx.textBaseline = "middle";

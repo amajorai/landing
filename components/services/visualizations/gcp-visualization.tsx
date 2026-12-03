@@ -116,7 +116,7 @@ export function GcpVisualization() {
       ctx.fill();
 
       // Graph labels
-      ctx.font = "bold 8px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 8px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = mutedText;
       ctx.textAlign = "left";
       ctx.textBaseline = "top";
@@ -173,14 +173,14 @@ export function GcpVisualization() {
           ctx.stroke();
 
           // Container icon
-          ctx.font = "bold 10px var(--font-geist-mono, monospace)";
+          ctx.font = "bold 10px var(--font-geist-sans, sans-serif)";
           ctx.fillStyle = isActive ? accent : mutedText;
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
           ctx.fillText("▣", 0, -4);
 
           // Label
-          ctx.font = "bold 7px var(--font-geist-mono, monospace)";
+          ctx.font = "bold 7px var(--font-geist-sans, sans-serif)";
           ctx.fillStyle = isActive ? textColor : mutedText;
           ctx.fillText(`run-${idx + 1}`, 0, 8);
 
@@ -200,7 +200,7 @@ export function GcpVisualization() {
       }
 
       // Header
-      ctx.font = "bold 9px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 9px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = textColor;
       ctx.textAlign = "left";
       ctx.textBaseline = "top";

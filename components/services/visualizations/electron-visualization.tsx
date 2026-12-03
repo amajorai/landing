@@ -77,13 +77,13 @@ export function ElectronVisualization() {
       ctx.stroke();
       ctx.restore();
 
-      ctx.font = "bold 10px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 10px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = textColor;
       ctx.textAlign = "center";
       ctx.textBaseline = "top";
       ctx.fillText("Main Process", mainX + boxW / 2, boxY + 10);
 
-      ctx.font = "9px var(--font-geist-mono, monospace)";
+      ctx.font = "9px var(--font-geist-sans, sans-serif)";
       ctx.textAlign = "left";
       const apis = ["fs", "net", "child_process"];
       for (let i = 0; i < apis.length; i++) {
@@ -142,7 +142,7 @@ export function ElectronVisualization() {
       ctx.fillRect(rendererX + 8, contentY + 24, boxW - 20, 6);
       ctx.globalAlpha = 1;
 
-      ctx.font = "bold 9px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 9px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = textColor;
       ctx.textAlign = "center";
       ctx.textBaseline = "bottom";
@@ -163,7 +163,7 @@ export function ElectronVisualization() {
       ctx.stroke();
       ctx.restore();
 
-      ctx.font = "bold 9px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 9px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = textColor;
       ctx.textAlign = "center";
       ctx.textBaseline = "top";
@@ -209,7 +209,7 @@ export function ElectronVisualization() {
         ctx.lineWidth = 1;
         ctx.stroke();
 
-        ctx.font = "8px var(--font-geist-mono, monospace)";
+        ctx.font = "8px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = textColor;
         ctx.textAlign = "center";
         ctx.textBaseline = p.direction === 1 ? "bottom" : "top";

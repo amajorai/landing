@@ -134,7 +134,7 @@ export function BrowserExtensionsVisualization() {
       ctx.globalAlpha = eased * 0.9 + 0.1;
       ctx.stroke();
 
-      ctx.font = "bold 8px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 8px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = textColor;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
@@ -161,7 +161,7 @@ export function BrowserExtensionsVisualization() {
         }
       }
 
-      ctx.font = "bold 8px var(--font-geist-mono, monospace)";
+      ctx.font = "bold 8px var(--font-geist-sans, sans-serif)";
       ctx.fillStyle = textColor;
       ctx.textAlign = "center";
       ctx.fillText("Content Script Injection", cx, by + bH + 14);

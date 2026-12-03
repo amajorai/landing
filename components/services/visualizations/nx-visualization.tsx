@@ -191,7 +191,7 @@ export function NxVisualization() {
           ctx.globalAlpha = 1;
         }
 
-        ctx.font = "600 9px var(--font-geist-mono, monospace)";
+        ctx.font = "600 9px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = nodeText;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
@@ -199,7 +199,7 @@ export function NxVisualization() {
       }
 
       // Status label
-      ctx.font = "600 10px var(--font-geist-mono, monospace)";
+      ctx.font = "600 10px var(--font-geist-sans, sans-serif)";
       ctx.textAlign = "left";
       ctx.textBaseline = "alphabetic";
       ctx.fillStyle = nodeText;

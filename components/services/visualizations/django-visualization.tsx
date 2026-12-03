@@ -137,7 +137,7 @@ export function DjangoVisualization() {
         ctx.lineWidth = isActive ? 1.6 : 1;
         ctx.stroke();
 
-        ctx.font = "bold 9px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 9px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = textColor;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
@@ -159,7 +159,7 @@ export function DjangoVisualization() {
 
       // Info label near packet
       if (step.info) {
-        ctx.font = "8px var(--font-geist-mono, monospace)";
+        ctx.font = "8px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = textColor;
         ctx.textAlign = "center";
         ctx.fillText(step.info, (p1.x + p2.x) / 2, (p1.y + p2.y) / 2 - 8);
@@ -167,7 +167,7 @@ export function DjangoVisualization() {
 
       // SQL flash effect during DB step
       if (stepIdx === 3) {
-        ctx.font = "bold 8px var(--font-geist-mono, monospace)";
+        ctx.font = "bold 8px var(--font-geist-sans, sans-serif)";
         ctx.fillStyle = dbColor;
         ctx.textAlign = "center";
         ctx.fillText(

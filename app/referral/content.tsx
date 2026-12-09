@@ -2,14 +2,9 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { FaqAccordion } from "@/components/faq-accordion";
 import FuzzyText from "@/components/reactbits/fuzzy-text";
 import SilkDynamic from "@/components/silk-dynamic";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { CornerMark } from "@/components/ui/corner-mark";
 import { CrossMark } from "@/components/ui/cross-mark";
@@ -758,26 +753,7 @@ export default function ReferralContent() {
               style={{ bottom: 0, right: 0, transform: "translate(50%, 50%)" }}
             />
             <div className="mx-auto max-w-5xl px-6 py-8">
-              <Accordion className="w-full" collapsible type="single">
-                {faqItems.map((item) => (
-                  <div className="group" key={item.id}>
-                    <AccordionItem
-                      className="peer border-none px-0 py-1"
-                      value={item.id}
-                    >
-                      <AccordionTrigger className="cursor-pointer font-semibold text-base hover:no-underline">
-                        {item.question}
-                      </AccordionTrigger>
-                      <AccordionContent>
-                        <p className="text-muted-foreground text-sm">
-                          {item.answer}
-                        </p>
-                      </AccordionContent>
-                    </AccordionItem>
-                    <hr className="border-dashed group-last:hidden peer-data-[state=open]:opacity-0" />
-                  </div>
-                ))}
-              </Accordion>
+              <FaqAccordion items={faqItems} />
             </div>
           </div>
         </section>

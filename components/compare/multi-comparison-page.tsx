@@ -2,13 +2,8 @@ import { Bot, Brain } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import type { TocHeading } from "@/components/content/TableOfContents";
+import { FaqAccordion } from "@/components/faq-accordion";
 import { ServiceCta } from "@/components/services/service-cta";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
 import { FadeIn } from "@/components/ui/fade-in";
 import { PageHeader } from "@/components/ui/page-header";
 import { PageToc } from "@/components/ui/page-toc";
@@ -368,28 +363,12 @@ export function MultiComparisonPage({
             </h2>
             <div className="border-border border-y border-dashed">
               <div className="px-6 py-6">
-                <Accordion className="w-full" collapsible type="single">
-                  {config.faq.map((item, i) => (
-                    <div className="group" key={i}>
-                      <AccordionItem
-                        className="border-none px-0 py-1"
-                        value={`faq-${i}`}
-                      >
-                        <AccordionTrigger className="cursor-pointer font-semibold text-base hover:no-underline">
-                          {item.question}
-                        </AccordionTrigger>
-                        <AccordionContent>
-                          <p className="text-muted-foreground text-sm leading-relaxed">
-                            {item.answer}
-                          </p>
-                        </AccordionContent>
-                      </AccordionItem>
-                      {i < config.faq.length - 1 && (
-                        <hr className="border-dashed" />
-                      )}
-                    </div>
-                  ))}
-                </Accordion>
+                <FaqAccordion
+                  items={config.faq.map((item, i) => ({
+                    id: `faq-${i}`,
+                    ...item,
+                  }))}
+                />
               </div>
             </div>
           </section>

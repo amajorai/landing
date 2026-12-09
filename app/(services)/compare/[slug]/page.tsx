@@ -4,14 +4,9 @@ import { notFound } from "next/navigation";
 import { CompareLogo } from "@/components/compare/compare-logo";
 import { MultiComparisonPage } from "@/components/compare/multi-comparison-page";
 import type { TocHeading } from "@/components/content/TableOfContents";
+import { FaqAccordion } from "@/components/faq-accordion";
 import { ServiceCta } from "@/components/services/service-cta";
 import { ServiceLogo } from "@/components/services/service-logo";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
 import { FadeIn } from "@/components/ui/fade-in";
 import { PageHeader } from "@/components/ui/page-header";
 import { PageToc } from "@/components/ui/page-toc";
@@ -338,28 +333,12 @@ export default async function ComparePage({
               </h2>
               <div className="border-border border-y border-dashed">
                 <div className="px-6 py-6">
-                  <Accordion className="w-full" collapsible type="single">
-                    {comparison.faq.map((item, i) => (
-                      <div className="group" key={i}>
-                        <AccordionItem
-                          className="border-none px-0 py-1"
-                          value={`faq-${i}`}
-                        >
-                          <AccordionTrigger className="cursor-pointer font-semibold text-base hover:no-underline">
-                            {item.question}
-                          </AccordionTrigger>
-                          <AccordionContent>
-                            <p className="text-muted-foreground text-sm leading-relaxed">
-                              {item.answer}
-                            </p>
-                          </AccordionContent>
-                        </AccordionItem>
-                        {i < comparison.faq.length - 1 && (
-                          <hr className="border-dashed" />
-                        )}
-                      </div>
-                    ))}
-                  </Accordion>
+                  <FaqAccordion
+                    items={comparison.faq.map((item, i) => ({
+                      id: `faq-${i}`,
+                      ...item,
+                    }))}
+                  />
                 </div>
               </div>
             </section>

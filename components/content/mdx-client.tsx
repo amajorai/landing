@@ -5,6 +5,7 @@ import * as React from "react";
 import { sileo } from "sileo";
 import { Frame, FramePanel } from "@/components/ui/frame";
 import { cn } from "@/lib/utils";
+import { MermaidDiagram } from "./mermaid-diagram";
 
 const HEADING_CLASSES = {
   h1: "mt-8 mb-4 text-2xl",
@@ -46,7 +47,21 @@ export function Heading({
   );
 }
 
-export function CodeBlock({
+const MERMAID_CLASS = /language-mermaid(\s|$)/;
+
+export function CodeBlock(
+  props: React.ComponentProps<"pre"> & { icon?: unknown }
+) {
+  const codeClass = React.isValidElement<{ className?: string }>(props.children)
+    ? props.children.props.className
+    : undefined;
+  if (codeClass && MERMAID_CLASS.test(codeClass)) {
+    return <MermaidDiagram fallback={<PlainCodeBlock {...props} />} />;
+  }
+  return <PlainCodeBlock {...props} />;
+}
+
+function PlainCodeBlock({
   children,
   className,
   title,

@@ -59,6 +59,7 @@
     "gsap": "^3.15.0",
     "input-otp": "^1.4.2",
     "lucide-react": "^1.8.0",
+    "mermaid": "^12.4.1",
     "motion": "^12.6.5",
     "next": "16.4.6",
     "next-plausible": "^3.12.4",

@@ -30,6 +30,12 @@ import {
 // follows its own wording. Keep it that way: nothing that is not built yet.
 const FEATURES: { title: string; description: string; icon: LucideIcon }[] = [
   {
+    title: "Show what you're building",
+    description:
+      "Post your apps, developer tools, websites and open-source work, and see what other builders ship.",
+    icon: FolderKanban,
+  },
+  {
     title: "One directory",
     description:
       "AI tools, agent skills, MCP servers and components in one place, with a filter for each type.",
@@ -40,12 +46,6 @@ const FEATURES: { title: string; description: string; icon: LucideIcon }[] = [
     description:
       "AI developer news from outlets and the community in one feed, next to what people are building.",
     icon: Newspaper,
-  },
-  {
-    title: "Projects from builders",
-    description:
-      "Apps, developer tools, websites and open-source work, shared by the people who made them.",
-    icon: FolderKanban,
   },
   {
     title: "Find builders",
@@ -67,7 +67,7 @@ const FEATURES: { title: string; description: string; icon: LucideIcon }[] = [
   },
 ];
 
-function BetaBadge() {
+function StatusBadge() {
   return <StatusPill status={UPDATENIGHT_STATUS_KIND} />;
 }
 
@@ -163,7 +163,7 @@ export default function UpdateNightPage() {
                     <h1 className="font-semibold text-3xl tracking-tighter">
                       Update Night
                     </h1>
-                    <BetaBadge />
+                    <StatusBadge />
                   </div>
                   <p className="text-muted-foreground text-sm">
                     {UPDATENIGHT_TAGLINE}
@@ -235,11 +235,10 @@ export default function UpdateNightPage() {
           />
           <div className="relative z-10 mx-auto max-w-5xl px-6 text-center">
             <h2 className="font-medium text-2xl tracking-tighter">
-              Update Night is in beta.
+              Show what you&apos;re building.
             </h2>
             <p className="mt-4 text-muted-foreground">
-              Read today&apos;s AI news, find a tool, or share what you are
-              building.
+              See what others ship, find a tool or read today&apos;s AI news.
             </p>
             <div className="mt-6">
               <UpdateNightLinks centered />

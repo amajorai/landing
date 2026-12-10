@@ -18,13 +18,13 @@ export const metadata = genMeta({
   url: "/products/ryu",
   tags: [
     "Ryu",
-    "managed AI agent platform",
+    "Grok Bot alternative",
     "AI agents",
-    "open-source agent infrastructure",
-    "AI agent plugins",
-    "agentic apps",
-    "agent observability",
-    "agent access control",
+    "AI agents in chat apps",
+    "Claude Code",
+    "self-hosted AI agents",
+    "AI gateway",
+    "agent approvals",
   ],
 });
 

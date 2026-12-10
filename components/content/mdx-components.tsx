@@ -1,6 +1,6 @@
 import type { MDXComponents } from "mdx/types";
 import Link from "next/link";
-import type * as React from "react";
+import * as React from "react";
 import { Frame } from "@/components/ui/frame";
 import {
   Table,
@@ -10,7 +10,9 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { externalLinkHost } from "@/lib/favicon-urls";
 import { cn } from "@/lib/utils";
+import { LinkFavicon } from "./link-favicon";
 import { CodeBlock, Heading } from "./mdx-client";
 
 export function Callout({
@@ -30,6 +32,23 @@ export function Callout({
   );
 }
 
+/** True when the link wraps only an image or inline code, which get no icon */
+function linkHasOnlyMedia(children: React.ReactNode) {
+  const items = Array.isArray(children) ? children : [children];
+  const parts = items.filter((c) => !(typeof c === "string" && !c.trim()));
+  return (
+    parts.length > 0 &&
+    parts.every(
+      (c) =>
+        React.isValidElement(c) &&
+        (c.type === "img" ||
+          c.type === "code" ||
+          c.type === ImageComponent ||
+          c.type === InlineCode)
+    )
+  );
+}
+
 function Anchor({ href = "", children, ...props }: React.ComponentProps<"a">) {
   const className =
     "text-foreground underline underline-offset-2 transition-opacity hover:opacity-70";
@@ -40,6 +59,7 @@ function Anchor({ href = "", children, ...props }: React.ComponentProps<"a">) {
       </Link>
     );
   }
+  const host = linkHasOnlyMedia(children) ? null : externalLinkHost(href);
   return (
     <a
       className={className}
@@ -48,8 +68,35 @@ function Anchor({ href = "", children, ...props }: React.ComponentProps<"a">) {
       target="_blank"
       {...props}
     >
+      {host && <LinkFavicon host={host} />}
       {children}
     </a>
+  );
+}
+
+function InlineCode({ className, ...props }: React.ComponentProps<"code">) {
+  // Fenced blocks are styled by `pre`; only inline code gets the pill.
+  return className ? (
+    <code className={className} {...props} />
+  ) : (
+    <code
+      className="rounded bg-muted px-1 py-0.5 font-code text-foreground text-sm"
+      {...props}
+    />
+  );
+}
+
+function ImageComponent({ alt, src, ...props }: React.ComponentProps<"img">) {
+  return (
+    // biome-ignore lint/performance/noImgElement: MDX images may be remote or SVG
+    <img
+      alt={alt ?? ""}
+      className="my-6 h-auto w-full rounded-lg"
+      loading="lazy"
+      // Local images are compiled to static imports ({ src, width, height })
+      src={typeof src === "string" ? src : (src as { src?: string })?.src}
+      {...props}
+    />
   );
 }
 
@@ -102,28 +149,9 @@ export const mdxComponents: MDXComponents = {
     />
   ),
   hr: () => <hr className="my-8 border-border border-dashed" />,
-  code: ({ className, ...props }) =>
-    // Fenced blocks are styled by `pre`; only inline code gets the pill.
-    className ? (
-      <code className={className} {...props} />
-    ) : (
-      <code
-        className="rounded bg-muted px-1 py-0.5 font-code text-foreground text-sm"
-        {...props}
-      />
-    ),
+  code: InlineCode,
   pre: CodeBlock,
-  img: ({ alt, src, ...props }) => (
-    // biome-ignore lint/performance/noImgElement: MDX images may be remote or SVG
-    <img
-      alt={alt ?? ""}
-      className="my-6 h-auto w-full rounded-lg"
-      loading="lazy"
-      // Local images are compiled to static imports ({ src, width, height })
-      src={typeof src === "string" ? src : (src as { src?: string })?.src}
-      {...props}
-    />
-  ),
+  img: ImageComponent,
   table: ({ children }) => (
     <Frame className="my-4 w-full overflow-hidden py-0">
       <Table className="!mt-1.5 mb-1">{children}</Table>

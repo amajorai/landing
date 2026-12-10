@@ -1,28 +1,32 @@
 import type { NextRequest } from "next/server";
+import { ALCHEMY_PITCH } from "@/lib/alchemy";
+import { BACKSTAGE_PITCH } from "@/lib/backstage";
+import { RYU_PITCH } from "@/lib/ryu";
+import { UPDATENIGHT_PITCH } from "@/lib/updatenight";
 
 const MARKDOWN: Record<string, string> = {
   "/": `# A Major
 
-A Major is a company building the foundation for AI agents, a software company for the agent era, based in Singapore.
+A Major is a software company for the agent era, based in Singapore.
 
 ## Ryu
 
-Ryu is a managed platform for AI agents, built on open-source infrastructure. Start without building from scratch, add tools with plugins, and turn your agents into apps. Monitor every run and control what your agents can access.
+${RYU_PITCH}
 
 - Product page: https://amajor.ai/products/ryu
 - Homepage: https://ryuhq.com
 
 ## Backstage
 
-Backstage is a free, open-source desktop app for making YouTube thumbnails. Edit with layers, extract frames from video, remove backgrounds with local AI, and generate or remix images with Gemini.
+${BACKSTAGE_PITCH}
 
 - Product page: https://amajor.ai/products/backstage
 - Homepage: https://backstage.amajor.ai
 - Source: https://github.com/amajorai/backstage
 
-## Alchemy (Beta)
+## Alchemy
 
-Alchemy is open-source, programmable game server infrastructure. Build Minecraft, Team Fortress 2 and Counter-Strike 2 servers with one click, the API or your AI agent. Each server runs on its own cloud VM and sleeps when nobody plays, so you only pay for the hours you play.
+${ALCHEMY_PITCH}
 
 - Product page: https://amajor.ai/products/alchemy
 - Source: https://github.com/amajorai/alchemy
@@ -30,9 +34,9 @@ Alchemy is open-source, programmable game server infrastructure. Build Minecraft
 - Docs: https://alchemy-docs.titan.tf
 - Status: https://alchemy.titan.tf/status
 
-## Update Night (Beta)
+## Update Night
 
-Update Night puts the day's AI news next to build updates from people making software. Browse one directory of AI tools, agent skills, MCP servers and components, see what other builders are shipping, and join the next challenge.
+${UPDATENIGHT_PITCH}
 
 - Product page: https://amajor.ai/products/update-night
 - App: https://app.updatenight.com
@@ -69,10 +73,10 @@ Visit: https://amajor.ai/blog
 
 Most AI agents didn't deliver. We build the ones that do.
 
-- Ryu: a managed platform for AI agents. https://amajor.ai/products/ryu
-- Backstage: the open-source YouTube thumbnail maker. https://amajor.ai/products/backstage
-- Alchemy (Beta): programmable game server infrastructure. https://amajor.ai/products/alchemy
-- Update Night (Beta): AI news and build updates, side by side. https://amajor.ai/products/update-night
+- Ryu: AI agents you message from your chat apps. https://amajor.ai/products/ryu
+- Backstage: the open-source Canva alternative, with video built in. https://amajor.ai/products/backstage
+- Alchemy: open-source game server hosting. https://amajor.ai/products/alchemy
+- Update Night: the social network for builders. https://amajor.ai/products/update-night
 
 Visit: https://amajor.ai/products
 `,
@@ -80,7 +84,7 @@ Visit: https://amajor.ai/products
 
 const FALLBACK = `# A Major
 
-A Major is a company building the foundation for AI agents, a software company for the agent era. We build Ryu, a managed platform for AI agents, Backstage, the open-source YouTube thumbnail maker, and Alchemy, programmable game server infrastructure, now in beta.
+A Major is a software company for the agent era. We build Ryu, AI agents you message from your chat apps, Backstage, the open-source Canva alternative with video built in, Alchemy, open-source game server hosting, and Update Night, the social network for builders.
 
 Contact: contact@amajor.ai
 Website: https://amajor.ai

@@ -13,39 +13,39 @@ tags:
 
 WordPress changed the web. It gave millions of businesses an affordable way to get online. If your company launched a website in the last decade, there's a good chance it was built on WordPress.
 
-But in 2026, the landscape has shifted. And the problems we see across client sites keep repeating.
+In 2026 the same problems keep showing up across the client sites we see.
 
 ## The Problems We Keep Seeing
 
 ### Security Vulnerabilities
 
-WordPress sites are the #1 target for automated attacks. Every plugin is a potential entry point. Every missed update is an open door. We've onboarded clients who didn't know their site had been compromised for months -- hidden malware injecting spam links into their pages without them noticing.
+WordPress sites are the #1 target for automated attacks. Every plugin is a potential entry point. Every missed update is an open door. We've onboarded clients who didn't know their site had been compromised for months. Hidden malware was injecting spam links into their pages.
 
-### Plugin Dependency Hell
+### Plugin Dependencies
 
-A typical WordPress site runs 15-30 plugins. Each plugin is maintained by a different developer, updated on a different schedule, and tested against different PHP versions. When one plugin breaks, it can cascade. We've seen sites go down because a contact form plugin conflicted with a caching plugin after a routine update.
+A typical WordPress site runs 15-30 plugins. Each plugin is maintained by a different developer, updated on a different schedule, and tested against different PHP versions. When one plugin breaks, others can follow. We've seen sites go down because a contact form plugin conflicted with a caching plugin after a routine update.
 
 ### Performance Degradation
 
-WordPress sites slow down over time. More plugins, more database queries, more bloat. That loading spinner costs you real money. Google penalises slow sites in search rankings, and visitors abandon sites that take more than 3 seconds to load.
+WordPress sites slow down over time. More plugins, more database queries, more bloat. Slow pages cost you money: Google penalises slow sites in search rankings, and visitors abandon sites that take more than 3 seconds to load.
 
 ### Hosting Lock-in
 
-Managed WordPress hosting in Singapore runs $30-100/month. Sounds reasonable until you realise a modern static or hybrid site can be hosted for $5-20/month with better performance.
+Managed WordPress hosting in Singapore runs $30-100/month. That sounds reasonable until you see that a modern static or hybrid site can be hosted for $5-20/month with better performance.
 
 ### The "Just Add a Plugin" Trap
 
-Need analytics? Plugin. Need SEO? Plugin. Need a contact form? Plugin. Need security? Plugin. Each "simple" addition adds weight, complexity, and maintenance burden. The site that started clean becomes a Frankenstein of interdependent parts.
+Need analytics? Plugin. Need SEO? Plugin. Need a contact form? Plugin. Need security? Plugin. Each "simple" addition adds weight and maintenance work. A site that started clean ends up as a pile of interdependent parts.
 
 ## What We Build Instead
 
-We've moved our clients to a modern stack that solves these problems:
+We've moved our clients to a modern stack:
 
 ### Next.js + Headless CMS
 
-- **Next.js** handles the frontend -- fast, secure, and SEO-optimised out of the box
-- **A headless CMS** (like Sanity, Strapi, or Payload) gives clients an easy content editor without the WordPress baggage
-- **Static generation** means pages load instantly -- no database queries on every visit
+- **Next.js** handles the frontend and is fast, secure and SEO-optimised out of the box
+- **A headless CMS** (like Sanity, Strapi, or Payload) gives clients an easy content editor without WordPress's plugin overhead
+- **Static generation** means pages load instantly, with no database query on every visit
 
 ### The Benefits
 
@@ -60,30 +60,35 @@ We've moved our clients to a modern stack that solves these problems:
 
 ### But I Need to Edit Content Easily
 
-This is the #1 concern we hear. "WordPress is easy to use."
+The concern we hear most is "WordPress is easy to use."
 
-A headless CMS gives you the same (often better) editing experience. You get a clean dashboard where you update text, swap images, and publish pages -- without touching code. The difference is that your editor and your website are decoupled. The editor can be simple while the site stays fast and secure.
+A headless CMS gives you the same editing experience, often a better one. You get a clean dashboard where you update text, swap images, and publish pages without touching code. Your editor and your website are separate, so the editor stays simple while the site stays fast and secure.
 
 ## When WordPress Still Makes Sense
 
-We're not anti-WordPress. It still works well for:
+WordPress still works well for:
 
 - **Blog-heavy sites** where you publish daily and need the ecosystem of editorial plugins
 - **Very tight budgets** where a pre-built theme gets you 80% of the way there
 - **Sites managed by non-technical teams** who are already comfortable with WordPress
 
-But if you're a business investing in a site redesign, and performance, security, and long-term costs matter to you, there's a better way.
+But if you're investing in a site redesign and performance, security, and long-term costs matter to you, we'd build it differently.
 
 ## The Migration Process
 
-When we migrate a client off WordPress, here's what happens:
+When we migrate a client off WordPress, this is the process:
 
-1. **Audit the current site** -- what content exists, what's working, what's broken
-2. **Content migration** -- move all pages, posts, images, and metadata to the new CMS
-3. **Design refresh** -- we rebuild the design with modern standards (or redesign if needed)
-4. **SEO preservation** -- 301 redirects for every URL so you don't lose search rankings
-5. **Training** -- we walk you through the new CMS so you're comfortable editing
-6. **Launch & monitoring** -- cutover with zero downtime, then monitor for 2 weeks
+```mermaid
+flowchart TB
+  A["Audit"] --> B["Content migration"] --> C["Design refresh"] --> D["SEO preservation"] --> E["Training"] --> F["Launch and monitoring"]
+```
+
+1. **Audit the current site:** what content exists, what's working, what's broken
+2. **Content migration:** move all pages, posts, images, and metadata to the new CMS
+3. **Design refresh:** we rebuild the design with modern standards (or redesign if needed)
+4. **SEO preservation:** 301 redirects for every URL so you don't lose search rankings
+5. **Training:** we walk you through the new CMS so you're comfortable editing
+6. **Launch and monitoring:** cutover with zero downtime, then monitor for 2 weeks
 
 The whole process typically takes 4-6 weeks for a standard business site.
 

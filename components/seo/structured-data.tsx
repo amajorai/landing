@@ -4,6 +4,7 @@ import {
   BACKSTAGE_REPO_URL,
   BACKSTAGE_URL,
 } from "@/lib/backstage";
+import { RYU_PITCH, RYU_URL } from "@/lib/ryu";
 import {
   UPDATENIGHT_PITCH,
   UPDATENIGHT_STATUS,
@@ -25,7 +26,7 @@ const organizationSchema = {
   ],
   founder: { "@id": "https://amajor.ai/#founder" },
   description:
-    "A Major is a company building the foundation for AI agents, a software company for the agent era. We build Ryu, a managed platform for AI agents, Backstage, the open-source YouTube thumbnail maker, and Alchemy, programmable game server infrastructure, now in beta.",
+    "A Major is a company building the foundation for AI agents, a software company for the agent era. We build Ryu, AI agents you message from your chat apps, Backstage, the open-source Canva alternative with video built in, Alchemy, open-source game server hosting, and Update Night, the social network for builders.",
   hasPart: [
     // Agency — temporarily disabled while we focus on Ryu.
     // {
@@ -40,7 +41,7 @@ const organizationSchema = {
       name: "A Major Products",
       url: "https://amajor.ai/products",
       description:
-        "Products from A Major: Ryu, a managed platform for AI agents, Backstage, the open-source YouTube thumbnail maker, and Alchemy, programmable game server infrastructure, now in beta.",
+        "Products from A Major: Ryu, AI agents you message from your chat apps, Backstage, the open-source Canva alternative with video built in, Alchemy, open-source game server hosting, and Update Night, the social network for builders.",
     },
   ],
   contactPoint: {
@@ -155,7 +156,7 @@ const serviceSchema = {
     url: "https://amajor.ai",
   },
   description:
-    "Websites, apps, and enterprise systems with AI agents at the core, from the Agency arm. Agent-native products including Ryu, a managed platform for AI agents, from the Products arm.",
+    "Websites, apps, and enterprise systems with AI agents at the core, from the Agency arm. Agent-native products including Ryu, AI agents you message from your chat apps, from the Products arm.",
   offers: {
     "@type": "Offer",
     availability: "https://schema.org/InStock",
@@ -169,7 +170,7 @@ const localBusinessSchema = {
   image: "https://amajor.ai/og/index.png",
   url: "https://amajor.ai",
   description:
-    "Singapore-based company building the foundation for AI agents, a software company for the agent era. We build Ryu, a managed platform for AI agents, Backstage, the open-source YouTube thumbnail maker, and Alchemy, programmable game server infrastructure, now in beta.",
+    "Singapore-based company building the foundation for AI agents, a software company for the agent era. We build Ryu, AI agents you message from your chat apps, Backstage, the open-source Canva alternative with video built in, Alchemy, open-source game server hosting, and Update Night, the social network for builders.",
   priceRange: "$$$",
   areaServed: [
     { "@type": "Country", name: "Singapore" },
@@ -199,9 +200,9 @@ const ryuSchema = {
   "@type": "SoftwareApplication",
   name: "Ryu",
   applicationCategory: "DeveloperApplication",
-  description:
-    "Ryu is a managed platform for AI agents, built on open-source infrastructure. Start without building from scratch, add tools with plugins, and turn your agents into apps. Monitor every run and control what your agents can access.",
+  description: RYU_PITCH,
   url: "https://amajor.ai/products/ryu",
+  sameAs: [RYU_URL],
   operatingSystem: "Web",
   author: {
     "@type": "Organization",

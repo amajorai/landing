@@ -1,15 +1,16 @@
 import { generateMetadata as genMeta } from "@/lib/metadata";
+import { UPDATENIGHT_PITCH, UPDATENIGHT_TAGLINE } from "@/lib/updatenight";
 import UpdateNightPage from "./update-night-page";
 
 export const metadata = genMeta({
-  title: "Update Night: AI News and Build Updates, Side by Side (Beta)",
-  description:
-    "Update Night is a product from A Major, now in beta. Read the day's AI news next to build updates from people making software, browse a directory of AI tools, agent skills, MCP servers and components, and join the next challenge.",
+  title: `Update Night: ${UPDATENIGHT_TAGLINE}`,
+  description: UPDATENIGHT_PITCH,
   url: "/products/update-night",
   tags: [
     "Update Night",
+    "social network for builders",
+    "build in public",
     "AI news",
-    "AI developer news",
     "AI tools directory",
     "agent skills",
     "MCP servers",

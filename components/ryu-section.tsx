@@ -8,19 +8,23 @@ import { StarMark } from "@/components/ui/star-mark";
 // ── Inline visuals ────────────────────────────────────────────────────────────
 
 const RYU_MESSAGES = [
-  { role: "user" as const, text: "Summarise today's standups" },
-  { role: "agent" as const, text: "Done. 3 blockers found, 2 need follow-up." },
-  { role: "user" as const, text: "Draft the follow-up email" },
-  { role: "agent" as const, text: "Drafted. Review before I send?" },
-  { role: "user" as const, text: "Looks good, send it" },
-  { role: "agent" as const, text: "Sent to 4 recipients." },
-  { role: "user" as const, text: "Any blockers flagged?" },
+  { role: "user" as const, text: "What broke in last night's build?" },
   {
     role: "agent" as const,
-    text: "Yes. Deployment blocked on API keys. Jia Wei is assigned.",
+    text: "A failing test in checkout. The fix is on a new branch.",
   },
-  { role: "user" as const, text: "Escalate to urgent" },
-  { role: "agent" as const, text: "Escalated. Jia Wei notified on Slack." },
+  { role: "user" as const, text: "Open a PR for it" },
+  {
+    role: "agent" as const,
+    text: "Opening a PR needs your approval. Go ahead?",
+  },
+  { role: "user" as const, text: "Approved" },
+  { role: "agent" as const, text: "PR opened. I'll check the build at 9am." },
+  { role: "user" as const, text: "Also summarise the support inbox" },
+  {
+    role: "agent" as const,
+    text: "12 new tickets, 3 about the same login bug.",
+  },
 ];
 
 function AgentAppVisual() {
@@ -111,15 +115,15 @@ function AgentAppVisual() {
 }
 
 const ACCESS_RULES = [
-  { agent: "Support agent", resource: "Gmail", access: "read" },
-  { agent: "Ops agent", resource: "GitHub", access: "approval" },
-  { agent: "Sales agent", resource: "Billing", access: "denied" },
+  { agent: "Codex", resource: "Read files", access: "allowed" },
+  { agent: "Claude Code", resource: "Merge PR", access: "approval" },
+  { agent: "Gemini CLI", resource: "Over budget", access: "stopped" },
 ] as const;
 
 const ACCESS_STYLES = {
-  read: "bg-green-500/10 text-green-500/80",
+  allowed: "bg-green-500/10 text-green-500/80",
   approval: "bg-amber-400/10 text-amber-500/80",
-  denied: "bg-red-500/10 text-red-500/80",
+  stopped: "bg-red-500/10 text-red-500/80",
 } as const;
 
 function AccessVisual() {
@@ -137,21 +141,21 @@ function AccessVisual() {
     <div className="mt-3 space-y-1.5">
       {ACCESS_RULES.map((r, i) => (
         <div className="flex items-center gap-2 text-[9px]" key={r.agent}>
-          <span className="rounded bg-muted/30 px-1.5 py-0.5 font-mono text-muted-foreground/70">
+          <span className="rounded bg-muted/30 px-1.5 py-0.5 text-muted-foreground/70">
             {r.agent}
           </span>
           <div
             className={`h-px flex-1 border-t transition-all duration-300 ${pulsing === i ? "border-foreground/40 border-solid" : "border-border/40 border-dashed"}`}
           />
           <span
-            className={`rounded px-1.5 py-0.5 font-mono transition-opacity duration-300 ${ACCESS_STYLES[r.access]} ${pulsing === i ? "opacity-100" : "opacity-70"}`}
+            className={`rounded px-1.5 py-0.5 transition-opacity duration-300 ${ACCESS_STYLES[r.access]} ${pulsing === i ? "opacity-100" : "opacity-70"}`}
           >
             {r.access}
           </span>
           <div
             className={`h-px flex-1 border-t transition-all duration-300 ${pulsing === i ? "border-foreground/40 border-solid" : "border-border/40 border-dashed"}`}
           />
-          <span className="rounded bg-muted/30 px-1.5 py-0.5 font-mono text-muted-foreground/70">
+          <span className="rounded bg-muted/30 px-1.5 py-0.5 text-muted-foreground/70">
             {r.resource}
           </span>
         </div>
@@ -161,9 +165,9 @@ function AccessVisual() {
 }
 
 const PLUGINS = [
-  { label: "Slack", target: 90 },
-  { label: "GitHub", target: 70 },
-  { label: "Postgres", target: 55 },
+  { label: "GitHub", target: 90 },
+  { label: "Slack", target: 70 },
+  { label: "Memory", target: 55 },
 ];
 
 function PluginsVisual() {
@@ -243,31 +247,31 @@ function PluginsVisual() {
 
 const RUN_STEPS = [
   {
-    label: "Run started",
-    desc: "Triggered by Slack",
+    label: "Message",
+    desc: "From Telegram",
     color: "bg-blue-400/20 border-blue-400/30",
     activeColor: "bg-blue-400/40 border-blue-400/60",
   },
   {
-    label: "Plan",
-    desc: "Model call",
+    label: "Firewall",
+    desc: "Injection checked",
     color: "bg-amber-400/20 border-amber-400/30",
     activeColor: "bg-amber-400/40 border-amber-400/60",
   },
   {
-    label: "Tool call",
-    desc: "GitHub · read",
+    label: "Sensitive data",
+    desc: "Redacted",
     color: "bg-violet-400/20 border-violet-400/30",
     activeColor: "bg-violet-400/40 border-violet-400/60",
   },
   {
-    label: "Approval",
-    desc: "Access checked",
+    label: "Budget",
+    desc: "Under the cap",
     color: "bg-indigo-400/20 border-indigo-400/30",
     activeColor: "bg-indigo-400/40 border-indigo-400/60",
   },
   {
-    label: "Completed",
+    label: "Audit",
     desc: "Logged",
     color: "bg-green-400/20 border-green-400/30",
     activeColor: "bg-green-400/40 border-green-400/60",
@@ -337,10 +341,10 @@ function RunTraceVisual() {
 }
 
 const PLATFORM_LAYERS = [
-  { label: "Your agent", stable: true },
-  { label: "Plugins (12)", stable: true },
-  { label: "Memory", stable: true },
-  { label: "Open-source runtime", stable: true },
+  { label: "Claude Code", stable: true },
+  { label: "Codex", stable: true },
+  { label: "Gemini CLI", stable: true },
+  { label: "Your own agent", stable: true },
 ];
 
 function PlatformVisual() {
@@ -427,12 +431,12 @@ export default function RyuSection() {
                   product="ryu"
                   size={20}
                 />
-                How Ryu works
+                What Ryu does
               </h2>
             </div>
             <p className="max-w-xl text-muted-foreground">
-              Five things Ryu handles for every agent you run, so you can focus
-              on what the agent actually does.
+              Your agents use your apps, remember what they learn and keep going
+              on a schedule. You choose where they run and what they may do.
             </p>
           </div>
         </FadeIn>
@@ -456,38 +460,38 @@ export default function RyuSection() {
 
           <Card
             className="h-[380px] md:row-span-2 md:h-[560px]"
-            description="Give your agents an interface your team and customers can use."
-            title="Turn your agents into apps"
+            description="Telegram, Slack, Discord, WhatsApp or iMessage. Ask several agents at once with an @mention."
+            title="Message it where you chat"
           >
             <AgentAppVisual />
           </Card>
 
           <Card
-            description="Ryu is built on open-source infrastructure, so you never start from scratch."
-            title="Start without building from scratch"
+            description="Run it on a local model, your own keys or a Ryu plan."
+            title="Any agent, any model"
           >
             <PlatformVisual />
           </Card>
 
           <Card
-            description="Give your agents the tools they need by adding plugins."
-            title="Add tools with plugins"
+            description="Agents work in the apps you already use and keep what they learn for next time."
+            title="Uses your apps, remembers"
           >
             <PluginsVisual />
           </Card>
 
           <Card
             className="md:col-span-2"
-            description="Decide which tools and data each agent can reach, and require approval where it matters."
-            title="Control what your agents can access"
+            description="Sending, posting and merging wait for your approval. Budgets cap what each agent can spend."
+            title="You stay in charge"
           >
             <AccessVisual />
           </Card>
 
           <Card
             className="md:col-span-2"
-            description="See every run step by step, from trigger to tool call to result."
-            title="Monitor every run"
+            description="The Gateway checks every model call for prompt injection, blocks or redacts sensitive data, enforces budgets and keeps an audit log."
+            title="Every call goes through the Gateway"
           >
             <RunTraceVisual />
           </Card>

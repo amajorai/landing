@@ -42,7 +42,7 @@ export const PRODUCT_PLATES: ProductPlate[] = [
     name: "Backstage",
     line: BACKSTAGE_SHORT,
     status: BACKSTAGE_STATUS_KIND,
-    logo: "/brand/backstage-logo.svg",
+    logo: "/brand/backstage-icon.svg",
     surface: "bg-[#ffe9c2]",
     href: "/products/backstage",
     site: { label: "backstage.amajor.ai", href: BACKSTAGE_URL },

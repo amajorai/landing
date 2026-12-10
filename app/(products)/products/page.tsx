@@ -6,16 +6,16 @@ import { CrossMark } from "@/components/ui/cross-mark";
 import { FadeIn } from "@/components/ui/fade-in";
 import { PageHeader } from "@/components/ui/page-header";
 import {
-  ALCHEMY_REPO_URL,
   ALCHEMY_SHORT,
   ALCHEMY_STATUS_KIND,
   ALCHEMY_TAGLINE,
+  ALCHEMY_URL,
 } from "@/lib/alchemy";
 import {
-  BACKSTAGE_REPO_URL,
   BACKSTAGE_SHORT,
   BACKSTAGE_STATUS_KIND,
   BACKSTAGE_TAGLINE,
+  BACKSTAGE_URL,
 } from "@/lib/backstage";
 import { generateMetadata as genMeta } from "@/lib/metadata";
 import { RYU_SHORT, RYU_STATUS_KIND, RYU_TAGLINE, RYU_URL } from "@/lib/ryu";
@@ -31,7 +31,7 @@ import {
 export const metadata = genMeta({
   title: "Products",
   description:
-    "Products from A Major: Ryu, a managed platform for AI agents, Backstage, the open-source YouTube thumbnail maker, Alchemy, programmable game server infrastructure, and Update Night, AI news next to build updates from people making software. Alchemy and Update Night are in beta.",
+    "Products from A Major: Ryu, AI agents you message from your chat apps, Backstage, the open-source Canva alternative with video built in, Alchemy, open-source game server hosting, and Update Night, the social network for builders.",
   url: "/products",
   tags: [
     "AI agents",
@@ -39,16 +39,17 @@ export const metadata = genMeta({
     "agent-native products",
     "Ryu",
     "Ryu AI agents",
-    "managed AI agent platform",
+    "AI agents in chat apps",
     "agent orchestration",
     "LLM integration",
     "MCP server",
     "Backstage",
-    "YouTube thumbnail maker",
+    "open source Canva alternative",
+    "screen recorder",
     "Alchemy",
     "game server hosting",
     "Update Night",
-    "AI news",
+    "social network for builders",
     "A Major Products",
   ],
 });
@@ -85,7 +86,7 @@ const PRODUCTS: {
     description: BACKSTAGE_SHORT,
     status: BACKSTAGE_STATUS_KIND,
     href: "/products/backstage",
-    externalUrl: BACKSTAGE_REPO_URL,
+    externalUrl: BACKSTAGE_URL,
     logo: "backstage",
     logoClassName: "rounded-[22%]",
     cardClassName: "",
@@ -97,7 +98,7 @@ const PRODUCTS: {
     description: ALCHEMY_SHORT,
     status: ALCHEMY_STATUS_KIND,
     href: "/products/alchemy",
-    externalUrl: ALCHEMY_REPO_URL,
+    externalUrl: ALCHEMY_URL,
     logo: "alchemy",
     logoClassName: "rounded-[22%]",
     cardClassName: "",

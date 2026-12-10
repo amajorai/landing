@@ -9,8 +9,8 @@ import { cn } from "@/lib/utils";
 export const PRODUCT_LOGOS = {
   ryu: { light: "/logos/ryu.png", dark: "/logos/ryu-white.png" },
   backstage: {
-    light: "/logos/backstage.png",
-    dark: "/logos/backstage-white.png",
+    light: "/logos/backstage-icon.svg",
+    dark: "/logos/backstage-icon-white.svg",
   },
   alchemy: { light: "/logos/alchemy.png", dark: "/logos/alchemy-white.png" },
   updatenight: {

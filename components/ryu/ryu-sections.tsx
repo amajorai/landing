@@ -2,20 +2,17 @@
 
 import type { LucideIcon } from "lucide-react";
 import {
-  AppWindow,
-  Bell,
-  Blocks,
-  Box,
-  Building2,
+  AtSign,
   Check,
   Cloud,
+  Code2,
   ExternalLink,
-  Fingerprint,
-  Gauge,
-  Mail,
-  Rocket,
+  HardDrive,
+  Laptop,
+  MessageCircle,
+  Moon,
+  Server,
   ShieldCheck,
-  Wrench,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -29,7 +26,7 @@ import { CrossMark } from "@/components/ui/cross-mark";
 import { DotGridBackground } from "@/components/ui/dot-grid-background";
 import { FadeIn } from "@/components/ui/fade-in";
 import { StarMark } from "@/components/ui/star-mark";
-import { RYU_STATUS, RYU_URL } from "@/lib/ryu";
+import { RYU_DOWNLOAD_URL, RYU_URL } from "@/lib/ryu";
 
 function Stars() {
   return (
@@ -75,25 +72,32 @@ function SectionHeading({
 
 const STEPS = [
   {
-    step: "01",
-    title: "Start from a working agent",
+    step: "1",
+    title: "Install Ryu",
     description:
-      "Ryu runs on open-source infrastructure, so your agent gets a runtime, memory and hosting from day one. Bring your own agent or start from one that already works.",
-    tags: ["Open source", "Runs 24/7", "Cloud or self-hosted"],
+      "Get the app, or run it with Docker on your own server. It comes with a local model, so you need no API key to start.",
+    tags: ["Mac, Windows, Linux", "Docker", "Local model"],
   },
   {
-    step: "02",
-    title: "Plug in the tools it needs",
+    step: "2",
+    title: "Pick your agent",
     description:
-      "Add tools with plugins instead of writing integrations. Connect Gmail, Slack, Notion, GitHub and more, and choose exactly what each agent is allowed to do with them.",
-    tags: ["Plugins", "Access rules", "Approvals"],
+      "Claude Code, Codex, Gemini CLI or your own, on a local model, your own keys or a Ryu plan.",
+    tags: ["Any agent", "Any model"],
   },
   {
-    step: "03",
-    title: "Ship it as an app",
+    step: "3",
+    title: "Set its limits",
     description:
-      "Turn your agent into an app your team or customers can use, then watch every run as it happens and step in when something needs a human.",
-    tags: ["Agentic apps", "Run history", "Alerts"],
+      "Turn on the firewall, set a budget and keep the audit log. Sending, posting and merging wait for you.",
+    tags: ["Firewall", "Budgets", "Audit"],
+  },
+  {
+    step: "4",
+    title: "Let it work",
+    description:
+      "Message it from your chat apps or put it on a schedule, on your computer, your server or Ryu Cloud.",
+    tags: ["Chat apps", "Schedules"],
   },
 ];
 
@@ -104,37 +108,28 @@ export function RyuGetStarted() {
       id="get-started"
     >
       <SectionHeading
-        description="From an empty project to an agent your team relies on, in three steps."
-        title="Get started without building from scratch"
+        description="From install to an agent doing real work, in four steps."
+        title="How it works"
       />
       <FadeIn duration={0.4}>
-        <div className="relative grid grid-cols-1 border-border border-y border-dashed md:grid-cols-3">
+        <div className="relative grid grid-cols-1 border-border border-y border-dashed sm:grid-cols-2 lg:grid-cols-4">
           <Stars />
-          <CrossMark
-            className="hidden md:block"
-            style={{
-              bottom: 0,
-              left: "33.333%",
-              transform: "translate(-50%, 50%)",
-            }}
-          />
-          <CrossMark
-            className="hidden md:block"
-            style={{
-              bottom: 0,
-              left: "66.667%",
-              transform: "translate(-50%, 50%)",
-            }}
-          />
+          {["25%", "50%", "75%"].map((left) => (
+            <CrossMark
+              className="hidden lg:block"
+              key={left}
+              style={{ bottom: 0, left, transform: "translate(-50%, 50%)" }}
+            />
+          ))}
           {STEPS.map((step, index) => (
             <div
               className={[
-                "flex flex-col space-y-3 border-border border-r border-b border-dashed p-6 md:border-b-0",
-                index === STEPS.length - 1 ? "md:border-r-0" : "",
+                "flex flex-col space-y-3 border-border border-r border-b border-dashed p-6 lg:border-b-0",
+                index === STEPS.length - 1 ? "lg:border-r-0" : "",
               ].join(" ")}
               key={step.step}
             >
-              <span className="font-mono text-muted-foreground/50 text-xs">
+              <span className="font-medium text-muted-foreground/50 text-xs tabular-nums">
                 {step.step}
               </span>
               <h3 className="font-medium text-base">{step.title}</h3>
@@ -144,7 +139,7 @@ export function RyuGetStarted() {
               <div className="flex flex-wrap gap-1.5 pt-2">
                 {step.tags.map((tag) => (
                   <span
-                    className="rounded bg-muted/30 px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground/70"
+                    className="rounded bg-muted/30 px-1.5 py-0.5 text-[10px] text-muted-foreground/70"
                     key={tag}
                   >
                     {tag}
@@ -167,49 +162,39 @@ const PLATFORM: {
   icon: LucideIcon;
 }[] = [
   {
-    name: "Ryu Cloud",
-    description: "Deploy agents and keep them running 24/7.",
-    icon: Cloud,
+    name: "Ryu Desktop",
+    description:
+      "The app on your computer. Run coding agents on a folder or branch and review the diff.",
+    icon: Laptop,
   },
   {
-    name: "Ryu Connect",
-    description: "Plugins that give agents access to the tools they need.",
-    icon: Blocks,
+    name: "Ryu Core",
+    description:
+      "Runs your agents and models. Open source, with a local model built in.",
+    icon: HardDrive,
   },
   {
     name: "Ryu Gateway",
-    description: "Access rules and approvals before agents act.",
+    description:
+      "Firewall, sensitive data rules, budgets, key vault and audit for every model call. Open source.",
     icon: ShieldCheck,
   },
   {
-    name: "Ryu Console",
-    description: "One place to see every agent and every run.",
-    icon: Gauge,
+    name: "Ryu Cloud",
+    description:
+      "Managed nodes in the EU or Singapore, so scheduled runs keep going while your devices sleep.",
+    icon: Cloud,
   },
   {
-    name: "Ryu Apps",
-    description: "Turn agents into apps: sites, inboxes, boards and docs.",
-    icon: AppWindow,
+    name: "Self-hosted",
+    description: "Run Core and Gateway with Docker on your own server.",
+    icon: Server,
   },
   {
-    name: "Ryu Passport",
-    description: "A verified identity for each of your agents.",
-    icon: Fingerprint,
-  },
-  {
-    name: "Ryu Box",
-    description: "Workspaces where agents build and preview their work.",
-    icon: Box,
-  },
-  {
-    name: "Ryu Mail",
-    description: "An inbox your agents can send and receive from.",
-    icon: Mail,
-  },
-  {
-    name: "Ryu Notify",
-    description: "Events and alerts when runs finish or need you.",
-    icon: Bell,
+    name: "Chat apps",
+    description:
+      "Message your agents from Telegram, Slack, Discord, WhatsApp or iMessage.",
+    icon: MessageCircle,
   },
 ];
 
@@ -220,8 +205,8 @@ export function RyuPlatform() {
       id="platform"
     >
       <SectionHeading
-        description="Everything an agent needs to run in production, managed for you."
-        title="One platform, every piece"
+        description="The agent, the model and where it runs are separate choices."
+        title="How it fits together"
       />
       <FadeIn duration={0.4}>
         <div className="relative grid grid-cols-1 border-border border-t border-l border-dashed sm:grid-cols-2 md:grid-cols-3">
@@ -261,28 +246,28 @@ const AUDIENCES: {
   examples: string[];
 }[] = [
   {
+    label: "Code",
+    title: "Coding agents from your desktop",
+    description:
+      "Point an agent at a folder or a branch, let it work in its own worktree, review the diff, then apply it or open a PR.",
+    icon: Code2,
+    examples: ["Worktrees", "Diff review", "Pull requests"],
+  },
+  {
     label: "Teams",
-    title: "Put agents to work without running servers",
+    title: "Ask several agents at once",
     description:
-      "Hand repetitive work to agents that run around the clock, with the tools and rules your team already uses.",
-    icon: Building2,
-    examples: ["Inbox triage", "Standup summaries", "CRM updates"],
+      "@mention the agents you want in one chat and compare what each one comes back with.",
+    icon: AtSign,
+    examples: ["@mentions", "Chat apps"],
   },
   {
-    label: "Builders",
-    title: "Ship agent products, not infrastructure",
+    label: "Schedules",
+    title: "Runs while your devices sleep",
     description:
-      "Skip the plumbing. Start on open-source infrastructure, add plugins, and turn your agent into an app people can use.",
-    icon: Wrench,
-    examples: ["Customer-facing apps", "Internal tools", "Agent templates"],
-  },
-  {
-    label: "Operators",
-    title: "Know what every agent did, and why",
-    description:
-      "Monitor every run, set what each agent can access, and require approval before anything sensitive happens.",
-    icon: Rocket,
-    examples: ["Run history", "Access rules", "Approvals"],
+      "Scheduled and event-driven runs keep going on a cloud node, with retries for each step.",
+    icon: Moon,
+    examples: ["Schedules", "Events", "Retries"],
   },
 ];
 
@@ -290,8 +275,8 @@ export function RyuWhoFor() {
   return (
     <section className="scroll-mt-24 pt-10 md:pt-14" id="who-is-this-for">
       <SectionHeading
-        description="If you want agents doing real work without building the platform underneath them, Ryu is for you."
-        title="Who is Ryu for?"
+        description="A few of the jobs people hand to Ryu."
+        title="What you can do with it"
       />
       <FadeIn duration={0.4}>
         <div className="relative grid grid-cols-1 border-border border-t border-l border-dashed md:grid-cols-3">
@@ -338,14 +323,14 @@ export function RyuWhoFor() {
 // ── Why Ryu ──────────────────────────────────────────────────────────────────
 
 const PERKS = [
-  "Built on open-source infrastructure",
-  "Agents run 24/7 in the cloud",
-  "Cloud, self-hosted or team setups",
-  "Plugins for the tools you already use",
-  "Approval before sensitive actions",
-  "Every run monitored and logged",
-  "A verified identity for every agent",
-  "Turn any agent into an app",
+  "Any agent, any model",
+  "Free local model, no API key needed",
+  "Approval before sending, posting or merging",
+  "Budgets with hard stops",
+  "Firewall for prompt injection",
+  "Sensitive data blocked or redacted",
+  "Audit log on by default",
+  "Open-source Core and Gateway",
 ];
 
 const PERK_H = 52;
@@ -415,12 +400,9 @@ export function RyuWhy() {
         <div className="relative z-10 max-w-xl space-y-3">
           <h2 className="font-medium text-2xl tracking-tighter">Why Ryu</h2>
           <p className="text-muted-foreground">
-            Most AI agents never make it past the demo. The agent itself is
-            rarely the problem. Everything around it is: hosting, tools,
-            permissions, and knowing what it actually did.
-          </p>
-          <p className="text-muted-foreground">
-            Ryu is that layer, managed for you, so your agents can do real work.
+            An agent that can act for you can also send the wrong email or spend
+            too much. Ryu puts limits around it: risky actions wait for you,
+            budgets stop the spend, and every model call is logged.
           </p>
         </div>
       </div>
@@ -430,8 +412,8 @@ export function RyuWhy() {
         <div className="border-border border-b border-dashed md:border-r md:border-b-0">
           <div className="grid grid-cols-2">
             {[
-              ["Without Ryu", "Glue code, cron jobs, API keys everywhere"],
-              ["With Ryu", "Plugins, managed runtime, scoped access"],
+              ["Without Ryu", "Keys in every tool, no limits, no record"],
+              ["With Ryu", "Approvals, budgets and an audit log"],
             ].map(([label, text], i) => (
               <div
                 className={`space-y-2 border-border border-b border-dashed p-6 ${i === 0 ? "border-r" : ""}`}
@@ -476,42 +458,42 @@ const FAQ = [
     id: "what",
     question: "What is Ryu?",
     answer:
-      "Ryu is a managed platform for AI agents, built on open-source infrastructure. It hosts your agents, connects them to tools through plugins, turns them into apps, and lets you monitor every run and control what they can access.",
+      "Ryu gives you AI agents that do real work. You message them from the chat apps you already use, they use your apps and remember what they learn, and they keep going on a schedule. You choose where they run and what they may do.",
   },
   {
-    id: "scratch",
-    question: "Do I need to build my own agent first?",
+    id: "key",
+    question: "Do I need an API key?",
     answer:
-      "No. Ryu is built so you can start without building from scratch. Bring an agent you already have, or start from one that works and customise it.",
+      "No. Ryu Core downloads a local model, so you can start without one. Add your own keys when you want a bigger model.",
   },
   {
-    id: "tools",
-    question: "Which tools can my agents use?",
+    id: "models",
+    question: "Which models and agents can I use?",
     answer:
-      "Agents get tools through plugins, such as Gmail, Slack, Notion and GitHub. You choose which plugins each agent has and what it is allowed to do with them.",
+      "Models from OpenAI, Anthropic, Gemini and Ollama, or a Ryu plan. Agents like Claude Code, Codex, Gemini CLI, or your own.",
   },
   {
     id: "control",
-    question: "How do I stay in control of what agents do?",
+    question: "How do I stay in control?",
     answer:
-      "Every run is monitored, so you can see what an agent did step by step. Access rules limit what each agent can reach, and sensitive actions can require your approval before they happen.",
+      "Sending, posting and merging wait for your approval. Budgets per agent, user, team or key stop the spend, and every model call goes through the Gateway's firewall and audit log.",
   },
   {
-    id: "hosting",
-    question: "Where do my agents run?",
+    id: "open",
+    question: "Is Ryu open source?",
     answer:
-      "In Ryu Cloud, where they keep running 24/7. Teams that need it can also run parts of Ryu self-hosted.",
+      "Ryu Core and Ryu Gateway are open source and you can host them yourself. The desktop app is source-available.",
   },
   {
-    id: "preview",
-    question: `What does "${RYU_STATUS}" mean?`,
+    id: "cost",
+    question: "What does it cost?",
     answer:
-      "Ryu is available to use today while we keep building it in the open. Expect new plugins and features often, and some things to change as we learn from early users.",
+      "On your own computer, every feature is free for 7 days and local chat stays free after. Managed nodes come with the Teams and Business plans.",
   },
   {
     id: "start",
     question: "How do I get started?",
-    answer: "Head to ryuhq.com to download Ryu or have us set it up for you.",
+    answer: "Download Ryu from ryuhq.com, pick your agent and set its limits.",
   },
 ];
 
@@ -581,16 +563,27 @@ export function RyuCta() {
           Put your first agent to work.
         </h2>
         <p className="mt-4 text-muted-foreground">
-          Start without building from scratch. Ryu is in{" "}
-          {RYU_STATUS.toLowerCase()}.
+          Download Ryu, pick your agent and set its limits.
         </p>
-        <div className="mt-6 flex justify-center">
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
           <Button asChild className="rounded-full">
-            <a href={RYU_URL} rel="noopener noreferrer" target="_blank">
-              Get started at ryuhq.com
+            <a
+              href={RYU_DOWNLOAD_URL}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              Download Ryu
               <ExternalLink className="ml-1 h-3.5 w-3.5" />
             </a>
           </Button>
+          <a
+            className="font-medium text-muted-foreground text-sm transition-colors hover:text-foreground"
+            href={RYU_URL}
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            Visit ryuhq.com →
+          </a>
         </div>
       </div>
     </section>

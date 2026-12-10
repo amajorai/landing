@@ -31,7 +31,7 @@ import {
 export const metadata = generateMetadata({
   title: "The foundation for AI agents",
   description:
-    "A Major is a company building the foundation for AI agents, a software company for the agent era. We build Ryu and Backstage, plus Alchemy and Update Night, now in beta.",
+    "A Major is a software company for the agent era. We build Ryu, Backstage, Alchemy and Update Night.",
   url: "/",
 });
 

@@ -13,8 +13,8 @@ mark/      The mark alone, for when the name is already nearby.
            amajor-mark-black / -white           transparent background
            amajor-tile-black / -white           rounded tile for avatars and app icons
 products/  Logos for Ryu, Backstage, Alchemy and Update Night.
-           Backstage has its full kit at amajor.ai/brand. The others are
-           building theirs.
+           Backstage, Alchemy and Update Night keep their full kits on
+           their own sites, at /brand.
 
 Every A Major file comes as SVG (vector, any size) and PNG (transparent).
 Black files go on light backgrounds. White files go on dark backgrounds.

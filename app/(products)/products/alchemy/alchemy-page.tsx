@@ -1,11 +1,11 @@
 import type { LucideIcon } from "lucide-react";
 import {
   Activity,
+  Archive,
   BookOpen,
   ExternalLink,
   Gamepad2,
   GitFork,
-  Globe,
   Moon,
   PanelsTopLeft,
   Rocket,
@@ -27,48 +27,48 @@ import {
   ALCHEMY_URL,
 } from "@/lib/alchemy";
 
-// Every point below comes from the Alchemy README. Keep it that way: no
-// prices or features that are not built yet.
+// Every point below follows Alchemy's own site (alchemy.titan.tf). Keep it
+// that way: nothing that is not built yet.
 const FEATURES: { title: string; description: string; icon: LucideIcon }[] = [
   {
-    title: "Pick a game",
+    title: "12 games",
     description:
-      "Minecraft Java or Bedrock, Team Fortress 2 and Counter-Strike 2.",
+      "Counter-Strike 2, Team Fortress 2, Left 4 Dead 2, Rust, Valheim, Project Zomboid, Palworld, Minecraft Java and Bedrock, Terraria, Satisfactory and Garry's Mod.",
     icon: Gamepad2,
   },
   {
-    title: "Sleeps when nobody plays",
+    title: "One click builds the whole server",
     description:
-      "Idle servers hibernate. The VM is removed and your data volume is kept for the next session.",
-    icon: Moon,
-  },
-  {
-    title: "Its own VM",
-    description:
-      "Every server gets its own cloud VM, provisioned when you deploy it.",
+      "Firewall, storage, machine and game, on a machine of its own in Europe. Players can join in minutes.",
     icon: Server,
   },
   {
-    title: "Manage it anywhere",
+    title: "Run it from one panel",
     description:
-      "A full web panel, a mobile app and a browser extension for status at a glance.",
+      "Console, files, players, mods, backups and schedules, all in the browser.",
     icon: PanelsTopLeft,
+  },
+  {
+    title: "Pay for the hours people play",
+    description:
+      "Servers sleep when nobody plays and wake when someone joins. Plans start at $29.99 a month, or pay by the running hour.",
+    icon: Moon,
+  },
+  {
+    title: "A world you cannot lose",
+    description:
+      "Backups before risky changes and on a schedule, with one-click restore.",
+    icon: Archive,
   },
   {
     title: "Open source",
     description:
-      "AGPL-3.0. Run it yourself, or use the hosted service once you are in.",
+      "AGPL-3.0, with an API and an MCP server, so your AI agent can run it too.",
     icon: GitFork,
-  },
-  {
-    title: "EU first",
-    description:
-      "New servers start in EU regions. The US and Singapore come later.",
-    icon: Globe,
   },
 ];
 
-function BetaBadge() {
+function StatusBadge() {
   return <StatusPill status={ALCHEMY_STATUS_KIND} />;
 }
 
@@ -164,7 +164,7 @@ export default function AlchemyPage() {
                     <h1 className="font-semibold text-3xl tracking-tighter">
                       Alchemy
                     </h1>
-                    <BetaBadge />
+                    <StatusBadge />
                   </div>
                   <p className="text-muted-foreground text-sm">
                     {ALCHEMY_TAGLINE}
@@ -236,10 +236,10 @@ export default function AlchemyPage() {
           />
           <div className="relative z-10 mx-auto max-w-5xl px-6 text-center">
             <h2 className="font-medium text-2xl tracking-tighter">
-              Alchemy is in beta.
+              Your server is one click away.
             </h2>
             <p className="mt-4 text-muted-foreground">
-              Build a server in one click, or from the API or your AI agent.
+              Build it in one click, or from the API or your AI agent.
             </p>
             <div className="mt-6">
               <AlchemyLinks centered />

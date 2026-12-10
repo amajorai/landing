@@ -1,12 +1,13 @@
 "use client";
 
 import {
+  Bot,
+  Check,
+  Download,
   ExternalLink,
-  Film,
   GitFork,
   ImageIcon,
   Layers,
-  Sparkles,
   Wand2,
 } from "lucide-react";
 import Link from "next/link";
@@ -16,13 +17,95 @@ import { StatusPill } from "@/components/status-pill";
 import { DotGridBackground } from "@/components/ui/dot-grid-background";
 import { FadeIn } from "@/components/ui/fade-in";
 import { StarMark } from "@/components/ui/star-mark";
-import { BACKSTAGE_STATUS_KIND, BACKSTAGE_TAGLINE } from "@/lib/backstage";
+import {
+  BACKSTAGE_DOWNLOAD_URL,
+  BACKSTAGE_PITCH,
+  BACKSTAGE_REPO_URL,
+  BACKSTAGE_STATUS_KIND,
+  BACKSTAGE_TAGLINE,
+} from "@/lib/backstage";
 
 // ── Feature cards ─────────────────────────────────────────────────────────────
 
+function RecordVisual() {
+  const sources = ["Screen", "Camera", "Mic"];
+  const [seconds, setSeconds] = useState(0);
+
+  useEffect(() => {
+    const id = setInterval(() => setSeconds((p) => (p + 1) % 60), 1000);
+    return () => clearInterval(id);
+  }, []);
+
+  return (
+    <div className="flex h-full flex-col items-center justify-center gap-3 px-4 py-4">
+      <div className="flex items-center gap-2 rounded-full bg-foreground/[0.06] px-3 py-1.5 text-xs">
+        <span className="size-2 animate-pulse rounded-full bg-red-500" />
+        <span className="font-medium tabular-nums">
+          0:{seconds.toString().padStart(2, "0")}
+        </span>
+      </div>
+      <div className="flex gap-1">
+        {sources.map((source) => (
+          <span
+            className="rounded bg-muted/30 px-2 py-0.5 text-[10px] text-muted-foreground"
+            key={source}
+          >
+            {source}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function TimelineVisual() {
+  const [at, setAt] = useState(0);
+  const total = 40;
+
+  useEffect(() => {
+    const id = setInterval(() => setAt((p) => (p + 1) % total), 120);
+    return () => clearInterval(id);
+  }, []);
+
+  // Clips on the timeline, as fractions of its width. The gap is a cut silence.
+  const clips = [
+    [0, 0.34],
+    [0.4, 0.72],
+    [0.76, 1],
+  ];
+  const zoomed = at / total > 0.4 && at / total < 0.72;
+
+  return (
+    <div className="flex h-full flex-col items-center justify-center gap-3 px-6 py-4">
+      <div className="relative h-14 w-28 overflow-hidden rounded bg-muted/30">
+        <div
+          className="absolute inset-2 rounded-sm bg-foreground/15 transition-transform duration-500"
+          style={{ transform: zoomed ? "scale(1.6)" : "scale(1)" }}
+        />
+      </div>
+      <div className="relative h-3 w-full">
+        {clips.map(([from, to]) => (
+          <div
+            className="absolute inset-y-0 rounded-sm bg-foreground/15"
+            key={from}
+            style={{ left: `${from * 100}%`, width: `${(to - from) * 100}%` }}
+          />
+        ))}
+        <div
+          className="absolute inset-y-[-3px] w-px bg-foreground"
+          style={{ left: `${(at / total) * 100}%` }}
+        />
+      </div>
+      <p className="text-[10px] text-muted-foreground">
+        {zoomed ? "Zoom on click" : "Silence cut"}
+      </p>
+    </div>
+  );
+}
+
 function LayerEditorVisual() {
   const [active, setActive] = useState(0);
-  const layers = ["Background", "Image", "Text", "Overlay"];
+  const layers = ["Title", "Cut-out", "Frame", "Background"];
 
   useEffect(() => {
     const id = setInterval(
@@ -51,48 +134,7 @@ function LayerEditorVisual() {
   );
 }
 
-function FrameExtractVisual() {
-  const [frame, setFrame] = useState(0);
-  const total = 24;
-
-  useEffect(() => {
-    const id = setInterval(() => setFrame((p) => (p + 1) % total), 120);
-    return () => clearInterval(id);
-  }, []);
-
-  return (
-    <div className="flex h-full flex-col items-center justify-center gap-3 px-4 py-4">
-      <div className="relative h-16 w-28 overflow-hidden rounded border border-border bg-muted/30">
-        <div
-          className="absolute inset-0 transition-all duration-100"
-          style={{
-            background: `hsl(${(frame / total) * 60 + 200}deg 40% 30%)`,
-          }}
-        />
-        <div className="absolute inset-0 flex items-center justify-center">
-          <Film className="h-5 w-5 text-white/50" />
-        </div>
-      </div>
-      <div className="flex items-center gap-1">
-        {Array.from({ length: 8 }).map((_, i) => (
-          <div
-            className={`h-1 w-4 rounded-full transition-all duration-100 ${
-              Math.floor((frame / total) * 8) === i
-                ? "bg-foreground"
-                : "bg-muted-foreground/20"
-            }`}
-            key={i}
-          />
-        ))}
-      </div>
-      <p className="text-[10px] text-muted-foreground">
-        Frame {frame + 1} / {total}
-      </p>
-    </div>
-  );
-}
-
-function AIRemovalVisual() {
+function CutOutVisual() {
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
@@ -119,7 +161,7 @@ function AIRemovalVisual() {
       </div>
       <div className="w-full">
         <div className="mb-1 flex justify-between text-[10px] text-muted-foreground">
-          <span>Background removal</span>
+          <span>On this computer</span>
           <span>{progress}%</span>
         </div>
         <div className="h-1 w-full overflow-hidden rounded-full bg-muted/30">
@@ -133,31 +175,46 @@ function AIRemovalVisual() {
   );
 }
 
-function AIGenerationVisual() {
-  const [dots, setDots] = useState(0);
+function AgentVisual() {
+  const steps = [
+    "Record the screen",
+    "Cut the silences",
+    "Add captions",
+    "Export MP4",
+  ];
+  const [done, setDone] = useState(0);
 
   useEffect(() => {
-    const id = setInterval(() => setDots((p) => (p + 1) % 4), 500);
+    const id = setInterval(
+      () => setDone((p) => (p + 1) % (steps.length + 1)),
+      800
+    );
     return () => clearInterval(id);
   }, []);
 
   return (
-    <div className="flex h-full flex-col items-center justify-center gap-3 px-4 py-4">
-      <div className="flex h-20 w-28 items-center justify-center rounded border border-border border-dashed bg-muted/10">
-        <Sparkles className="h-6 w-6 text-muted-foreground/50" />
-      </div>
-      <p className="text-center text-[11px] text-muted-foreground">
-        Generating image{".".repeat(dots)}
-      </p>
-      <p className="text-center text-[10px] text-muted-foreground/50">
-        Powered by Gemini
-      </p>
+    <div className="flex h-full flex-col justify-center gap-1.5 px-5 py-4">
+      {steps.map((step, i) => (
+        <div
+          className={`flex items-center gap-2 text-xs transition-colors duration-300 ${
+            i < done ? "text-foreground" : "text-muted-foreground/50"
+          }`}
+          key={step}
+        >
+          {i < done ? (
+            <Check className="h-3 w-3 shrink-0" />
+          ) : (
+            <Bot className="h-3 w-3 shrink-0" />
+          )}
+          {step}
+        </div>
+      ))}
     </div>
   );
 }
 
 function ExportVisual() {
-  const formats = ["PNG", "JPEG", "WebP", "APNG", "GIF"];
+  const formats = ["MP4", "GIF", "WebM", "PNG", "PDF", "SVG"];
   const [active, setActive] = useState(0);
 
   useEffect(() => {
@@ -185,86 +242,46 @@ function ExportVisual() {
           </span>
         ))}
       </div>
-      <p className="text-[10px] text-muted-foreground">Multi-format export</p>
-    </div>
-  );
-}
-
-function CarouselVisual() {
-  const [page, setPage] = useState(0);
-  const pages = 4;
-
-  useEffect(() => {
-    const id = setInterval(() => setPage((p) => (p + 1) % pages), 800);
-    return () => clearInterval(id);
-  }, []);
-
-  return (
-    <div className="flex h-full flex-col items-center justify-center gap-3 px-4 py-4">
-      <div className="relative flex h-16 w-36 items-center justify-center">
-        {Array.from({ length: pages }).map((_, i) => (
-          <div
-            className="absolute h-12 w-24 rounded border border-border bg-muted/20 transition-all duration-500"
-            key={i}
-            style={{
-              transform: `translateX(${(i - page + pages) % pages === 0 ? 0 : ((i - page + pages) % pages) * 8 - 4}px) scale(${(i - page + pages) % pages === 0 ? 1 : 0.85})`,
-              zIndex: pages - ((i - page + pages) % pages),
-              opacity: (i - page + pages) % pages < 3 ? 1 : 0,
-            }}
-          />
-        ))}
-      </div>
-      <div className="flex gap-1">
-        {Array.from({ length: pages }).map((_, i) => (
-          <div
-            className={`h-1 w-4 rounded-full transition-all duration-300 ${
-              i === page ? "bg-foreground" : "bg-muted-foreground/20"
-            }`}
-            key={i}
-          />
-        ))}
-      </div>
-      <p className="text-[10px] text-muted-foreground">Carousel generator</p>
     </div>
   );
 }
 
 const FEATURES = [
   {
-    title: "Layer-Based Editor",
+    title: "Record your screen",
     description:
-      "Drag, resize, and rotate elements with a professional layer system, with undo/redo and auto-save included.",
+      "The whole screen, a window or a region, with your camera in a bubble and your mic. Every click is tracked for zooms later.",
+    visual: <RecordVisual />,
+  },
+  {
+    title: "Edit the video",
+    description:
+      "Zooms follow your clicks. Split, trim and change speed, cut the silences and add captions in 25 languages without uploading anything.",
+    visual: <TimelineVisual />,
+  },
+  {
+    title: "Design the image",
+    description:
+      "Grab a frame from your video or start from a template, then build it on layers you can group, lock and align.",
     visual: <LayerEditorVisual />,
   },
   {
-    title: "Video Frame Extraction",
+    title: "Cut-outs on your device",
     description:
-      "Scrub through any video and export frames as high-resolution images directly into your thumbnail.",
-    visual: <FrameExtractVisual />,
+      "Remove the background from a photo or a frame without sending it anywhere.",
+    visual: <CutOutVisual />,
   },
   {
-    title: "AI Background Removal",
+    title: "Hand it to an agent",
     description:
-      "Remove backgrounds instantly with WebAssembly-based inference or the BRIA RMBG-1.4 model, no cloud required.",
-    visual: <AIRemovalVisual />,
+      "Claude Code, the Claude Agent SDK or Ryu can record, edit and export for you over a local, token-protected connection.",
+    visual: <AgentVisual />,
   },
   {
-    title: "AI Image Generation",
+    title: "Export what you need",
     description:
-      "Generate images with Gemini directly inside the editor. Bring your own API key.",
-    visual: <AIGenerationVisual />,
-  },
-  {
-    title: "Multi-Format Export",
-    description:
-      "Export thumbnails as PNG, JPEG, WebP, APNG, or GIF at any resolution.",
+      "Video as MP4, GIF or WebM. Images as PNG, JPEG, WebP, PDF or SVG, up to 3x.",
     visual: <ExportVisual />,
-  },
-  {
-    title: "Carousel Generator",
-    description:
-      "Create multi-page thumbnail layouts for carousel-style YouTube content in one session.",
-    visual: <CarouselVisual />,
   },
 ];
 
@@ -352,17 +369,22 @@ export default function BackstagePage() {
               </div>
 
               <p className="max-w-2xl text-muted-foreground leading-relaxed">
-                Backstage is a free, open-source desktop application for
-                designing high-performing YouTube thumbnails. Layer-based
-                editing, AI-powered background removal, video frame extraction,
-                and AI image generation, all running locally on your machine. No
-                cloud subscriptions, no data leaving your device.
+                {BACKSTAGE_PITCH}
               </p>
 
               <div className="flex flex-wrap items-center gap-4 pt-2">
                 <a
                   className="inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-2.5 font-medium text-background text-sm transition-opacity hover:opacity-80"
-                  href="https://github.com/amajorai/backstage"
+                  href={BACKSTAGE_DOWNLOAD_URL}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  <Download className="h-3.5 w-3.5" />
+                  Download free
+                </a>
+                <a
+                  className="inline-flex items-center gap-2 font-medium text-muted-foreground text-sm transition-colors hover:text-foreground"
+                  href={BACKSTAGE_REPO_URL}
                   rel="noopener noreferrer"
                   target="_blank"
                 >
@@ -370,12 +392,10 @@ export default function BackstagePage() {
                   View on GitHub
                   <ExternalLink className="h-3.5 w-3.5" />
                 </a>
-                <div className="flex items-center gap-2 text-muted-foreground text-sm">
-                  <span>Free &amp; open-source</span>
-                  <span>·</span>
-                  <span>Windows · macOS · Linux</span>
-                </div>
               </div>
+              <p className="text-muted-foreground text-sm">
+                Free and open source · Mac, Windows and Linux
+              </p>
             </div>
           </FadeIn>
         </div>
@@ -405,21 +425,21 @@ export default function BackstagePage() {
           />
           <div className="relative z-10 mx-auto max-w-5xl px-6 text-center">
             <h2 className="font-medium text-2xl tracking-tighter">
-              Professional thumbnails. Zero subscriptions.
+              Make the next one backstage.
             </h2>
             <p className="mt-4 text-muted-foreground">
-              Free, open-source, and runs entirely on your machine.
+              Free to use, with a small badge on exports. Pay once to take it
+              off, no subscription.
             </p>
             <div className="mt-6 flex justify-center">
               <a
                 className="inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-2.5 font-medium text-background text-sm transition-opacity hover:opacity-80"
-                href="https://github.com/amajorai/backstage"
+                href={BACKSTAGE_DOWNLOAD_URL}
                 rel="noopener noreferrer"
                 target="_blank"
               >
-                <GitFork className="h-3.5 w-3.5" />
-                Get Backstage on GitHub
-                <ExternalLink className="h-3.5 w-3.5" />
+                <Download className="h-3.5 w-3.5" />
+                Download Backstage
               </a>
             </div>
           </div>

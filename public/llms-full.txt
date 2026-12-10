@@ -1,5 +1,5 @@
 # A Major — Full Content Corpus
-# Source: https://amajor.ai | Generated: 2026-11-29
+# Source: https://amajor.ai | Generated: 2026-12-10
 
 ---
 
@@ -15,40 +15,42 @@ A Major is a company building the foundation for AI agents, a software company f
 
 ## Ryu
 
-> A managed platform for AI agents.
+> The Grok Bot alternative you can trust.
 
-Ryu is a managed platform for AI agents, built on open-source infrastructure. Start without building from scratch, add tools with plugins, and turn your agents into apps. Monitor every run and control what your agents can access.
+Ryu gives you AI agents that do real work. Message them from Telegram, Slack, Discord, WhatsApp or iMessage, use any model, and run them on your computer, your server or Ryu Cloud. Sending, posting and merging wait for your approval.
 
-- Start without building from scratch
-- Add tools with plugins
-- Turn your agents into apps
-- Monitor every run
-- Control what your agents can access
+- Message your agents from Telegram, Slack, Discord, WhatsApp or iMessage
+- Run Claude Code, Codex, Gemini CLI or your own agent, on any model
+- Run on your computer, your own server or Ryu Cloud
+- Sending, posting and merging wait for your approval
+- Scheduled runs keep going while your devices sleep
 
-- **Status:** Research Preview
+- **Status:** Research preview
 - **Product page:** https://amajor.ai/products/ryu
 - **Homepage:** https://ryuhq.com
+- **Download:** https://ryuhq.com/download
 
 ---
 
 ## Backstage
 
-> The open-source YouTube thumbnail maker.
+> The open-source Canva alternative, with video built in.
 
-Backstage is a free, open-source desktop app for making YouTube thumbnails. Edit with layers, extract frames from video, remove backgrounds with local AI, and generate or remix images with Gemini.
+Backstage is an open-source desktop app for agentic video and image editing. Record your screen and take screenshots, then edit the video and design the image. Do it yourself or hand it to an AI agent, on Mac, Windows and Linux, and it all stays on your own computer.
 
-- Layer-based editor with drag, resize, rotate, undo/redo, and auto-save
-- Video frame extraction
-- Background removal
-- AI image generation with Gemini (bring your own API key)
-- Carousel generator for multi-page thumbnail layouts
-- Gallery with search, sort, bulk operations, and 30-day trash
-- Export to PNG, JPEG, WebP, APNG, and GIF
+- Record the whole screen, a window or a region, with your camera in a bubble and your mic
+- Zooms follow your clicks. Split, trim and change speed, cut the silences and add captions in 25 languages without uploading anything
+- Grab a frame from your video or start from a template, then build the image on layers you can group, lock and align
+- Remove the background from a photo or a frame on your own device
+- Claude Code, the Claude Agent SDK or Ryu can record, edit and export for you over a local, token-protected connection
+- Export video as MP4, GIF or WebM, and images as PNG, JPEG, WebP, PDF or SVG, up to 3x
+- Free to use, with a small badge on exports. Pay once to take it off, no subscription
 
-- **Status:** Available Now
-- **Platforms:** Windows, macOS, Linux
+- **Status:** Available now
+- **Platforms:** macOS, Windows, Linux
 - **Product page:** https://amajor.ai/products/backstage
 - **Homepage:** https://backstage.amajor.ai
+- **Download:** https://backstage.amajor.ai/download
 - **Source:** https://github.com/amajorai/backstage
 
 ---
@@ -57,43 +59,42 @@ Backstage is a free, open-source desktop app for making YouTube thumbnails. Edit
 
 > Programmable game server infrastructure.
 
-Alchemy is open-source, programmable game server infrastructure. Build Minecraft, Team Fortress 2 and Counter-Strike 2 servers with one click, the API or your AI agent. Each server runs on its own cloud VM and sleeps when nobody plays, so you only pay for the hours you play.
+Alchemy is open-source game server hosting for 12 games, including Counter-Strike 2, Minecraft, Team Fortress 2, Rust and Valheim. Build a server with one click, the API or your AI agent. Each one gets its own machine and sleeps when nobody plays, so you only pay for the hours people play.
 
-- Games: Minecraft Java and Bedrock, Team Fortress 2, Counter-Strike 2
-- Idle servers hibernate: the VM is removed and the data volume is kept
-- Its own cloud VM per server
-- Web panel, mobile app and browser extension
-- Open source under AGPL-3.0: run it yourself or use the hosted service
-- New servers start in EU regions
+- 12 games: Counter-Strike 2, Team Fortress 2, Left 4 Dead 2, Rust, Valheim, Project Zomboid, Palworld, Minecraft Java and Bedrock, Terraria, Satisfactory and Garry's Mod
+- One click builds the whole server: firewall, storage, machine and game, on a machine of its own in Europe
+- Console, files, players, mods, backups and schedules, all in the browser
+- Servers sleep when nobody plays and wake when someone joins. Plans start at $29.99 a month, or pay by the running hour
+- Backups before risky changes and on a schedule, with one-click restore
+- Open source under AGPL-3.0, with an API and an MCP server, so your AI agent can run it too
 
-- **Status:** Beta
+- **Status:** Available now
 - **Product page:** https://amajor.ai/products/alchemy
 - **Source:** https://github.com/amajorai/alchemy
 - **App:** https://alchemy.titan.tf
 - **Docs:** https://alchemy-docs.titan.tf
-- **Status:** https://alchemy.titan.tf/status
+- **Status page:** https://alchemy.titan.tf/status
 
 ---
 
 ## Update Night
 
-> AI news and build updates, side by side.
+> The social network for builders.
 
-Update Night puts the day's AI news next to build updates from people making software. Browse one directory of AI tools, agent skills, MCP servers and components, see what other builders are shipping, and join the next challenge.
+Update Night is the social network for builders. Post what you're building, see what others ship, find AI tools, agent skills and MCP servers in one directory, keep up with the day's AI news and join the next challenge.
 
+- Post your apps, developer tools, websites and open-source work, and see what other builders ship
 - One directory of AI tools, agent skills, MCP servers and components
 - AI developer news from outlets and the community, newest first
-- Projects shared by builders: apps, developer tools, websites and open-source work
 - Find builders by skill, experience and availability
 - Build challenges, hackathons and community events
 - Save tools, skills and MCP servers when signed in
 
-- **Status:** Beta
+- **Status:** Available now
 - **Product page:** https://amajor.ai/products/update-night
 - **App:** https://app.updatenight.com
 
 ---
-
 ## Products
 
 > Most AI agents didn't deliver. We build the ones that do.
@@ -102,8 +103,8 @@ Industry research puts real enterprise value from AI agents under 10%. A Major b
 
 - **Ryu:** https://amajor.ai/products/ryu
 - **Backstage:** https://amajor.ai/products/backstage
-- **Alchemy (Beta):** https://amajor.ai/products/alchemy
-- **Update Night (Beta):** https://amajor.ai/products/update-night
+- **Alchemy:** https://amajor.ai/products/alchemy
+- **Update Night:** https://amajor.ai/products/update-night
 - **All products:** https://amajor.ai/products
 
 ---

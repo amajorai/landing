@@ -12,24 +12,29 @@ import { DotGridBackground } from "@/components/ui/dot-grid-background";
 import { FadeIn } from "@/components/ui/fade-in";
 import { PageHeader } from "@/components/ui/page-header";
 import { StarMark } from "@/components/ui/star-mark";
-import { RYU_PITCH, RYU_STATUS_KIND, RYU_TAGLINE, RYU_URL } from "@/lib/ryu";
+import {
+  RYU_DOWNLOAD_URL,
+  RYU_PITCH,
+  RYU_STATUS_KIND,
+  RYU_TAGLINE,
+} from "@/lib/ryu";
 
 const RUNS = [
   {
-    agent: "support-agent",
-    task: "Triage inbox",
+    agent: "Claude Code",
+    task: "Fix the failing test",
     state: "running",
     target: 70,
   },
   {
-    agent: "ops-agent",
-    task: "Merge release PR",
+    agent: "Codex",
+    task: "Merge the release PR",
     state: "approval",
     target: 45,
   },
   {
-    agent: "sales-agent",
-    task: "Update CRM",
+    agent: "Gemini CLI",
+    task: "Sort the inbox",
     state: "done",
     target: 100,
   },
@@ -135,7 +140,7 @@ export default function RyuHero() {
             <FadeIn direction="down" duration={0.6}>
               <PageHeader
                 line1={`Ryu. ${RYU_TAGLINE}.`}
-                line2="Built on open-source infrastructure."
+                line2="Message it from the chat apps you already use."
                 tag={
                   <ProductLogo
                     alt="Ryu"
@@ -156,8 +161,12 @@ export default function RyuHero() {
             <FadeIn delay={0.4} duration={0.5}>
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <Button asChild className="!py-0 !h-9 rounded-full px-4">
-                  <a href={RYU_URL} rel="noopener noreferrer" target="_blank">
-                    Get started
+                  <a
+                    href={RYU_DOWNLOAD_URL}
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    Download Ryu
                     <ExternalLink className="ml-1 h-3.5 w-3.5" />
                   </a>
                 </Button>
@@ -210,7 +219,7 @@ export default function RyuHero() {
                         )}
                       </div>
                       <div>
-                        <p className="font-mono text-xs">{run.agent}</p>
+                        <p className="font-medium text-xs">{run.agent}</p>
                         <p className="text-[10px] text-muted-foreground/60">
                           {run.task}
                         </p>
@@ -230,11 +239,11 @@ export default function RyuHero() {
               <span className="inline-flex items-center gap-2 text-sm">
                 <Pause className="size-3.5 text-amber-500" />
                 <span className="font-medium text-foreground">
-                  Every run monitored. Sensitive actions wait for you.
+                  Sending, posting and merging wait for your approval.
                 </span>
               </span>
               <span className="text-muted-foreground text-xs">
-                Agents run around the clock; you stay in control.
+                Scheduled runs keep going while your devices sleep.
               </span>
             </div>
           </div>

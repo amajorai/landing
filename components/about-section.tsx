@@ -254,9 +254,9 @@ export default function ContentSection() {
                 />
                 Ryu
               </a>
-              , end-to-end managed infrastructure for AI agents. Pick your
-              engine (Hermes, OpenClaw, ZeroClaw, or any compatible agent) and
-              Ryu handles everything around it.
+              , AI agents you message from your chat apps. Use any model, run
+              them on your computer, your server or Ryu Cloud, and approve
+              anything risky first.
             </p>
           </div>
 

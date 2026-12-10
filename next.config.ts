@@ -67,6 +67,17 @@ const nextConfig: NextConfig = {
         destination: "/products/update-night",
         permanent: true,
       },
+      // Backstage's brand kit now lives on its own site.
+      {
+        source: "/brand/backstage/:file*",
+        destination: "https://backstage.amajor.ai/brand",
+        permanent: false,
+      },
+      {
+        source: "/brand/backstage-logo.:ext(svg|png)",
+        destination: "/brand/backstage-icon.:ext",
+        permanent: false,
+      },
     ];
   },
   async headers() {

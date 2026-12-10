@@ -1,26 +1,26 @@
 // Single source for Update Night positioning copy used across the site.
-// Copy follows the live app's own description (app.updatenight.com).
-export const UPDATENIGHT_TAGLINE = "AI news and build updates, side by side";
+// Copy follows the live app's own title and description (app.updatenight.com).
+export const UPDATENIGHT_TAGLINE = "The social network for builders";
 
 export const UPDATENIGHT_URL = "https://app.updatenight.com";
 
-export const UPDATENIGHT_STATUS_KIND = "beta" as const;
+export const UPDATENIGHT_STATUS_KIND = "live" as const;
 
 export const UPDATENIGHT_LOGO = "/logos/updatenight.svg";
 
 // One line for cards and the home page.
 export const UPDATENIGHT_SHORT =
-  "The day's AI news next to updates from people making software. Find tools, meet builders and join the next challenge.";
+  "Show what you're building, see what others ship, find tools and stay up to date on AI.";
 
 // The page about Update Night on amajor.ai.
 export const UPDATENIGHT_PAGE = "/products/update-night";
 
-export const UPDATENIGHT_STATUS = "Beta";
+export const UPDATENIGHT_STATUS = "Available now";
 
 // Longer pitch for the product page. Every claim follows the live app's own
 // pages and navigation (directory, news, projects, people, challenges).
 export const UPDATENIGHT_PITCH =
-  "Update Night puts the day's AI news next to build updates from people making software. Browse one directory of AI tools, agent skills, MCP servers and components, see what other builders are shipping, and join the next challenge.";
+  "Update Night is the social network for builders. Post what you're building, see what others ship, find AI tools, agent skills and MCP servers in one directory, keep up with the day's AI news and join the next challenge.";
 
 export const UPDATENIGHT_DIRECTORY_URL =
   "https://app.updatenight.com/directory";

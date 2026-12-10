@@ -4,7 +4,7 @@ export const UPDATENIGHT_TAGLINE = "The social network for builders";
 
 export const UPDATENIGHT_URL = "https://app.updatenight.com";
 
-export const UPDATENIGHT_STATUS_KIND = "live" as const;
+export const UPDATENIGHT_STATUS_KIND = "soon" as const;
 
 // One line for cards and the home page.
 export const UPDATENIGHT_SHORT =
@@ -12,8 +12,6 @@ export const UPDATENIGHT_SHORT =
 
 // The page about Update Night on amajor.ai.
 export const UPDATENIGHT_PAGE = "/products/update-night";
-
-export const UPDATENIGHT_STATUS = "Available now";
 
 // Longer pitch for the product page. Every claim follows the live app's own
 // pages and navigation (directory, news, projects, people, challenges).

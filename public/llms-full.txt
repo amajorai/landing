@@ -46,7 +46,7 @@ Backstage is an open-source desktop app for agentic video and image editing. Rec
 - Export video as MP4, GIF or WebM, and images as PNG, JPEG, WebP, PDF or SVG, up to 3x
 - Free to use, with a small badge on exports. Pay once to take it off, no subscription
 
-- **Status:** Available now
+- **Status:** New major release
 - **Platforms:** macOS, Windows, Linux
 - **Product page:** https://amajor.ai/products/backstage
 - **Homepage:** https://backstage.amajor.ai
@@ -68,7 +68,7 @@ Alchemy is open-source game server hosting for 12 games, including Counter-Strik
 - Backups before risky changes and on a schedule, with one-click restore
 - Open source under AGPL-3.0, with an API and an MCP server, so your AI agent can run it too
 
-- **Status:** Available now
+- **Status:** New
 - **Product page:** https://amajor.ai/products/alchemy
 - **Source:** https://github.com/amajorai/alchemy
 - **App:** https://alchemy.titan.tf
@@ -90,7 +90,7 @@ Update Night is the social network for builders. Post what you're building, see 
 - Build challenges, hackathons and community events
 - Save tools, skills and MCP servers when signed in
 
-- **Status:** Available now
+- **Status:** Coming soon
 - **Product page:** https://amajor.ai/products/update-night
 - **App:** https://app.updatenight.com
 

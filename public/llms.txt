@@ -19,7 +19,7 @@ Ryu gives you AI agents that do real work. Message them from Telegram, Slack, Di
 Backstage is an open-source desktop app for agentic video and image editing. Record your screen and take screenshots, then edit the video and design the image. Do it yourself or hand it to an AI agent, on Mac, Windows and Linux, and it all stays on your own computer.
 
 - [Backstage](https://amajor.ai/products/backstage): Product overview
-- [backstage.amajor.ai](https://backstage.amajor.ai): Backstage homepage (Available now)
+- [backstage.amajor.ai](https://backstage.amajor.ai): Backstage homepage (New major release)
 - [Download](https://backstage.amajor.ai/download): Download Backstage
 - [Source](https://github.com/amajorai/backstage): Open-source repository
 

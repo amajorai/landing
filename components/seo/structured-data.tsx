@@ -1,13 +1,18 @@
-import { ALCHEMY_PITCH, ALCHEMY_REPO_URL, ALCHEMY_STATUS } from "@/lib/alchemy";
+import {
+  ALCHEMY_PITCH,
+  ALCHEMY_REPO_URL,
+  ALCHEMY_STATUS_KIND,
+} from "@/lib/alchemy";
 import {
   BACKSTAGE_PITCH,
   BACKSTAGE_REPO_URL,
   BACKSTAGE_URL,
 } from "@/lib/backstage";
 import { RYU_PITCH, RYU_URL } from "@/lib/ryu";
+import { STATUS_LABEL } from "@/lib/status";
 import {
   UPDATENIGHT_PITCH,
-  UPDATENIGHT_STATUS,
+  UPDATENIGHT_STATUS_KIND,
   UPDATENIGHT_URL,
 } from "@/lib/updatenight";
 
@@ -237,7 +242,7 @@ const updateNightSchema = {
   url: "https://amajor.ai/products/update-night",
   sameAs: [UPDATENIGHT_URL],
   operatingSystem: "Web",
-  releaseNotes: UPDATENIGHT_STATUS,
+  releaseNotes: STATUS_LABEL[UPDATENIGHT_STATUS_KIND],
   author: {
     "@type": "Organization",
     name: "A Major",
@@ -255,7 +260,7 @@ const alchemySchema = {
   url: "https://amajor.ai/products/alchemy",
   sameAs: [ALCHEMY_REPO_URL],
   operatingSystem: "Web",
-  releaseNotes: ALCHEMY_STATUS,
+  releaseNotes: STATUS_LABEL[ALCHEMY_STATUS_KIND],
   license: "https://www.gnu.org/licenses/agpl-3.0.html",
   author: {
     "@type": "Organization",

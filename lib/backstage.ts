@@ -12,7 +12,7 @@ export const BACKSTAGE_DOWNLOAD_URL = "https://backstage.amajor.ai/download";
 
 export const BACKSTAGE_REPO_URL = "https://github.com/amajorai/backstage";
 
-export const BACKSTAGE_STATUS_KIND = "live" as const;
+export const BACKSTAGE_STATUS_KIND = "major" as const;
 
 // One line for cards and the home page.
 export const BACKSTAGE_SHORT =

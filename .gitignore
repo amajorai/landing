@@ -44,8 +44,17 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# PWA files
-**/public/workbox-*.js
-**/public/sw.js
-**/public/worker-*.js
-**/public/fallback-*.js
+# agent tools: skills, settings, caches and scratch output
+.claude/
+.agents/
+.codex/
+.cursor/
+.windsurf/
+.fallow/
+skills-lock.json
+drafts/
+*.log
+*.bak
+*.orig
+*.rej
+*.tmp

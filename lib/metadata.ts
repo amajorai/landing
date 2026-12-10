@@ -210,28 +210,6 @@ export function generatePageMetadata(page: Page): Metadata {
   });
 }
 
-export function generateServiceMetadata(service: {
-  name: string;
-  description: string;
-  slug: string;
-  pageType?: string;
-  category?: string;
-}): Metadata {
-  const suffix = service.pageType === "offering" ? "Services" : "Development";
-  return generateMetadata({
-    title: `${service.name} ${suffix} | Singapore Software Agency`,
-    description: service.description,
-    url: `/services/${service.slug}`,
-    tags: [
-      service.name,
-      `${service.name} Singapore`,
-      `${service.name} agency`,
-      "software development",
-      "A Major",
-    ],
-  });
-}
-
 function extractDescription(content: string, maxLength = 160): string {
   if (!content) return "";
   // Remove markdown syntax

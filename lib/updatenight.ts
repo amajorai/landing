@@ -6,8 +6,6 @@ export const UPDATENIGHT_URL = "https://app.updatenight.com";
 
 export const UPDATENIGHT_STATUS_KIND = "live" as const;
 
-export const UPDATENIGHT_LOGO = "/logos/updatenight.svg";
-
 // One line for cards and the home page.
 export const UPDATENIGHT_SHORT =
   "Show what you're building, see what others ship, find tools and stay up to date on AI.";

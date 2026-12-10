@@ -12086,9 +12086,6 @@ export function getServiceBySlug(slug: string): ServiceConfig | undefined {
 export const frontendServices = servicesConfig.filter(
   (s) => s.category === "frontend"
 );
-export const fullStackServices = servicesConfig.filter(
-  (s) => s.category === "full-stack"
-);
 export const backendServices = servicesConfig.filter(
   (s) => s.category === "backend"
 );

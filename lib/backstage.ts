@@ -6,8 +6,6 @@ export const BACKSTAGE_TAGLINE =
 export const BACKSTAGE_PITCH =
   "Backstage is an open-source desktop app for agentic video and image editing. Record your screen and take screenshots, then edit the video and design the image. Do it yourself or hand it to an AI agent, on Mac, Windows and Linux, and it all stays on your own computer.";
 
-export const BACKSTAGE_STATUS = "Available now";
-
 export const BACKSTAGE_URL = "https://backstage.amajor.ai";
 
 export const BACKSTAGE_DOWNLOAD_URL = "https://backstage.amajor.ai/download";

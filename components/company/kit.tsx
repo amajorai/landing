@@ -135,55 +135,6 @@ export function Chapter({
   );
 }
 
-/** A filled card. `tone="ink"` inverts it for emphasis. */
-export function Tile({
-  title,
-  children,
-  kicker,
-  tone = "soft",
-  className,
-}: {
-  title: ReactNode;
-  children?: ReactNode;
-  kicker?: ReactNode;
-  tone?: "soft" | "ink";
-  className?: string;
-}) {
-  return (
-    <div
-      className={cn(
-        "flex flex-col rounded-3xl p-6",
-        tone === "ink"
-          ? "bg-foreground text-background"
-          : "bg-foreground/[0.04] dark:bg-white/[0.05]",
-        className
-      )}
-    >
-      {kicker ? (
-        <div
-          className={cn(
-            "mb-5 font-medium text-sm",
-            tone === "ink" ? "text-background/60" : "text-muted-foreground/70"
-          )}
-        >
-          {kicker}
-        </div>
-      ) : null}
-      <h3 className="font-medium text-lg tracking-tight">{title}</h3>
-      {children ? (
-        <div
-          className={cn(
-            "mt-2 text-sm leading-relaxed",
-            tone === "ink" ? "text-background/70" : "text-muted-foreground"
-          )}
-        >
-          {children}
-        </div>
-      ) : null}
-    </div>
-  );
-}
-
 /**
  * The brand's surfaces. The same fills hold the logos and swatches on /brand,
  * so the company pages read as pages of the same book.

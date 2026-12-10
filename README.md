@@ -34,6 +34,14 @@
    bun dev
    ```
 
+4. Check before you push
+
+   ```bash
+   bun run typecheck && bun run test && bun run build
+   ```
+
+Vercel installs with npm from `package-lock.json`, so update both lockfiles when dependencies change.
+
 ### Content
 
 Blog posts and standalone pages are MDX files managed with [Fumadocs MDX](https://fumadocs.dev/docs/mdx):

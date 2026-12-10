@@ -1,11 +1,6 @@
 "use client";
 
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
+import { FaqAccordion } from "@/components/faq-accordion";
 
 export default function FAQsFour() {
   const faqItems = [
@@ -78,26 +73,7 @@ export default function FAQsFour() {
 
       <div className="relative border-border border-y border-dashed">
         <div className="mx-auto max-w-5xl px-6 py-8">
-          <Accordion className="w-full" collapsible type="single">
-            {faqItems.map((item) => (
-              <div className="group" key={item.id}>
-                <AccordionItem
-                  className="peer border-none px-0 py-1"
-                  value={item.id}
-                >
-                  <AccordionTrigger className="cursor-pointer font-semibold text-base hover:no-underline">
-                    {item.question}
-                  </AccordionTrigger>
-                  <AccordionContent>
-                    <p className="text-muted-foreground text-sm">
-                      {item.answer}
-                    </p>
-                  </AccordionContent>
-                </AccordionItem>
-                <hr className="border-dashed group-last:hidden peer-data-[state=open]:opacity-0" />
-              </div>
-            ))}
-          </Accordion>
+          <FaqAccordion items={faqItems} />
         </div>
       </div>
     </section>

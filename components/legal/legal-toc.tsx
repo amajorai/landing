@@ -4,6 +4,7 @@ import {
   TableOfContents,
   type TocHeading,
 } from "@/components/content/TableOfContents";
+import { BouncyAccordion } from "@/components/motion/bouncy-accordion";
 
 function scrollToHeading(id: string) {
   const el = document.getElementById(id);
@@ -30,20 +31,29 @@ export function LegalToc({ headings }: { headings: TocHeading[] }) {
 /** Below xl the contents fold under the title instead of floating. */
 export function LegalInlineToc({ headings }: { headings: TocHeading[] }) {
   return (
-    <details className="group mt-6 rounded-2xl bg-foreground/[0.04] px-4 py-3 text-sm xl:hidden dark:bg-white/[0.05]">
-      <summary className="cursor-pointer list-none font-medium text-muted-foreground transition-colors hover:text-foreground [&::-webkit-details-marker]:hidden">
-        <span className="mr-2 inline-block transition-transform group-open:rotate-90">
-          ›
-        </span>
-        Contents
-      </summary>
-      <div className="mt-3">
-        <TableOfContents
-          alwaysExpanded
-          headings={headings}
-          onItemClick={scrollToHeading}
-        />
-      </div>
-    </details>
+    <BouncyAccordion
+      className="mt-6 xl:hidden"
+      classNames={{
+        item: "bg-foreground/[0.04] dark:bg-white/[0.05]",
+        trigger: "min-h-[46px] cursor-pointer rounded-2xl",
+        title:
+          "font-medium text-muted-foreground text-sm transition-colors hover:text-foreground",
+        description: "text-foreground",
+      }}
+      items={[
+        {
+          id: "contents",
+          title: "Contents",
+          description: (
+            <TableOfContents
+              alwaysExpanded
+              headings={headings}
+              onItemClick={scrollToHeading}
+            />
+          ),
+        },
+      ]}
+      radius={18}
+    />
   );
 }

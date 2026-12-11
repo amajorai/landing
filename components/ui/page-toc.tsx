@@ -52,11 +52,12 @@ export function PageToc({ headings }: { headings: TocHeading[] }) {
               <span className="sr-only">Page sections</span>
             </button>
           </DrawerTrigger>
-          <DrawerContent className="w-72 overflow-y-auto">
+          {/* Above the button and the site's docks; the list scrolls inside the card */}
+          <DrawerContent className="z-[240]" overlayClassName="z-[240]">
             <DrawerHeader>
               <DrawerTitle>Contents</DrawerTitle>
             </DrawerHeader>
-            <div className="px-4 pb-4">
+            <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-4">
               <TableOfContents
                 alwaysExpanded
                 headings={headings}

@@ -23,7 +23,9 @@ export function PageToc({ headings }: { headings: TocHeading[] }) {
       window.history.replaceState(null, "", `#${id}`);
       const timer = setTimeout(() => {
         const el = document.getElementById(id);
-        if (!el) return;
+        if (!el) {
+          return;
+        }
         const top = el.getBoundingClientRect().top + window.scrollY - 96;
         window.scrollTo({ top, behavior: "smooth" });
       }, 350);
@@ -31,7 +33,9 @@ export function PageToc({ headings }: { headings: TocHeading[] }) {
     }
   }, [open]);
 
-  if (headings.length === 0) return null;
+  if (headings.length === 0) {
+    return null;
+  }
 
   return (
     <>

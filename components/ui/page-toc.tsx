@@ -23,7 +23,9 @@ export function PageToc({ headings }: { headings: TocHeading[] }) {
       window.history.replaceState(null, "", `#${id}`);
       const timer = setTimeout(() => {
         const el = document.getElementById(id);
-        if (!el) return;
+        if (!el) {
+          return;
+        }
         const top = el.getBoundingClientRect().top + window.scrollY - 96;
         window.scrollTo({ top, behavior: "smooth" });
       }, 350);
@@ -31,7 +33,9 @@ export function PageToc({ headings }: { headings: TocHeading[] }) {
     }
   }, [open]);
 
-  if (headings.length === 0) return null;
+  if (headings.length === 0) {
+    return null;
+  }
 
   return (
     <>
@@ -52,11 +56,12 @@ export function PageToc({ headings }: { headings: TocHeading[] }) {
               <span className="sr-only">Page sections</span>
             </button>
           </DrawerTrigger>
-          <DrawerContent className="w-72 overflow-y-auto">
+          {/* Above the button and the site's docks; the list scrolls inside the card */}
+          <DrawerContent className="z-[240]" overlayClassName="z-[240]">
             <DrawerHeader>
               <DrawerTitle>Contents</DrawerTitle>
             </DrawerHeader>
-            <div className="px-4 pb-4">
+            <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-4">
               <TableOfContents
                 alwaysExpanded
                 headings={headings}

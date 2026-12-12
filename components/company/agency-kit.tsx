@@ -55,7 +55,7 @@ function HeroStrip({
           <CornerMark corner="bl" size={10} />
           <CornerMark corner="br" size={10} />
           {[33.333, 66.667].map((at) => (
-            <span aria-hidden key={at}>
+            <span aria-hidden className="contents" key={at}>
               <span
                 className="absolute -top-[7px] z-10 size-3.5 rounded-full border border-border border-dashed bg-background"
                 style={{ left: `calc(${at}% - 7px)` }}

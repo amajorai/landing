@@ -134,7 +134,9 @@ export default function FooterSection() {
         <div className="mt-8 mb-12 px-4 text-center text-muted-foreground text-sm">
           <span itemScope itemType="http://schema.org/Organization">
             © {new Date().getFullYear()}{" "}
-            <span itemProp="name">A Major Pte. Ltd.</span>,{" "}
+            <span className="whitespace-nowrap" itemProp="name">
+              A Major Pte. Ltd.
+            </span>,{" "}
             <span itemProp="location">Singapore</span>. <br />
             (UEN: <span itemProp="taxID">202616096G</span>)
             <meta content="2025-01-01" itemProp="foundingDate" />

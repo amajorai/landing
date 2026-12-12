@@ -152,7 +152,7 @@ export default function AboutPage() {
         <div className="mt-3 grid gap-3 md:grid-cols-2">
           <Plate
             art={<PlateWord className="text-white">The reason.</PlateWord>}
-            note="Agent-native software under the A Major name, starting with Ryu."
+            note="Agent-native software under the A&nbsp;Major name, starting with Ryu."
             surface="ink"
             title="Products are the reason"
           />

@@ -32,7 +32,7 @@ export function LegalToc({ headings }: { headings: TocHeading[] }) {
 export function LegalInlineToc({ headings }: { headings: TocHeading[] }) {
   return (
     <BouncyAccordion
-      className="mt-6 xl:hidden"
+      className="mb-4"
       classNames={{
         item: "bg-foreground/[0.04] dark:bg-white/[0.05]",
         trigger: "min-h-[46px] cursor-pointer rounded-2xl",

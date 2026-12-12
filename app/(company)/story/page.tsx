@@ -1,21 +1,17 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { KeyStaff } from "@/components/company/key-staff";
+import Link from "next/link";
 import {
-  Chapter,
-  CompanyCta,
-  CompanyHero,
-  CompanyPage,
-  Plate,
-  PlateWord,
-  StatRow,
-  SURFACES,
-  type Surface,
-} from "@/components/company/kit";
-import { FadeIn } from "@/components/ui/fade-in";
+  AgencyCell,
+  AgencyCta,
+  AgencyHero,
+  AgencySection,
+  CellLabel,
+} from "@/components/company/agency-kit";
+import { KeyStaff } from "@/components/company/key-staff";
+import { Button } from "@/components/ui/button";
 import { getPage } from "@/lib/content";
 import { generatePageMetadata } from "@/lib/metadata";
-import { cn } from "@/lib/utils";
 
 export function generateMetadata(): Metadata {
   const result = getPage("story");
@@ -36,8 +32,6 @@ const ORIGIN = [
     line: "Agent-native products, and A\u00a0Major Agency building custom software for Singapore SMBs and funded startups.",
   },
 ];
-
-const ORIGIN_SURFACES = ["ink", "bg-[#f1efe9]", "dither"];
 
 const METAPHOR: { music: string; ai: string }[] = [
   {
@@ -100,215 +94,206 @@ const BELIEFS = [
   "Ubiquitous computing is the endgame",
 ];
 
-// The beliefs on the brand's surfaces, in the order of the Colour chapter.
-const BELIEF_SURFACES: Surface[] = [
-  "ink",
-  "dither",
-  "paper",
-  "ink",
-  "paper",
-  "ink",
-  "dither",
-  "paper",
+const STATS = [
+  { value: "41%", label: "of all code in 2025 was AI-generated" },
+  { value: "1.7×", label: "more issues in AI-assisted pull requests" },
+  { value: "+30%", label: "higher change failure rates" },
 ];
 
 export default function StoryPage() {
   return (
-    <CompanyPage>
-      <CompanyHero
-        accent="Every agent needs a foundation."
-        art={<KeyStaff />}
+    <>
+      <AgencyHero
         lead="In music theory, A major is the key that defines the structure. It makes no sound itself. It makes sure everything resolves together."
-        title="Every composition needs a key."
+        line1="Every composition needs a key."
+        line2="Every agent needs a foundation."
+        strip={[
+          {
+            label: "The name",
+            value: "amajor.ai",
+            note: "Reads as “a major AI”",
+            lit: true,
+          },
+          {
+            label: "The flagship",
+            value: "Ryu",
+            note: "The runtime the name pointed at",
+          },
+          {
+            label: "Two arms",
+            value: "Products and agency",
+            note: "The agency is the runway",
+          },
+        ]}
       />
 
-      <Chapter index={1} title="The name">
-        <div className="grid gap-3 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
-          <Plate
-            art={
-              <PlateWord className="max-w-md text-4xl sm:text-5xl">
-                The key everything plays in.
-              </PlateWord>
-            }
-            note="That is what A&nbsp;Major builds for the agent era."
-            surface="dither"
-            title="A foundation, not a sound"
-          />
-          <Plate
-            art={<PlateWord className="text-6xl">amajor.ai</PlateWord>}
-            delay={0.08}
-            note="Reads as “a major AI”. Typing the URL already says what we do."
-            surface="ink"
-            title="Say the domain"
-          />
-        </div>
-        <div className="mt-3 rounded-3xl bg-foreground/[0.04] p-6 md:hidden dark:bg-white/[0.05]">
-          <KeyStaff compact />
-        </div>
-      </Chapter>
+      <AgencySection cols={2} title="The name">
+        <AgencyCell className="flex flex-col">
+          <CellLabel>A foundation, not a sound</CellLabel>
+          <p className="text-balance font-medium text-3xl leading-tight tracking-tighter sm:text-4xl">
+            The key everything plays in.
+          </p>
+          <p className="mt-3 text-muted-foreground text-sm leading-relaxed">
+            {"That is what A Major builds for the agent era."}
+          </p>
+          <KeyStaff className="mt-auto pt-8" compact />
+        </AgencyCell>
+        <AgencyCell className="flex flex-col">
+          <CellLabel>Say the domain</CellLabel>
+          <p className="font-medium text-5xl tracking-tighter sm:text-6xl">
+            amajor.ai
+          </p>
+          <p className="mt-3 text-muted-foreground text-sm leading-relaxed">
+            Reads as “a major AI”. Typing the URL already says what we do.
+          </p>
+        </AgencyCell>
+      </AgencySection>
 
-      <Chapter index={2} title="The origin">
-        <ol className="grid gap-3 md:grid-cols-3">
-          {ORIGIN.map((item, i) => (
-            <li className="h-full" key={item.step}>
-              <Plate
-                art={
-                  item.step === "Ryu" ? (
-                    <Image
-                      alt="Ryu logo"
-                      className="size-20 rounded-[1.25rem] object-contain"
-                      height={80}
-                      src="/brand/ryu-logo.png"
-                      unoptimized
-                      width={80}
-                    />
-                  ) : (
-                    <PlateWord className="text-5xl">
-                      {item.step === "The name" ? <>a major</> : <>Two arms</>}
-                    </PlateWord>
-                  )
-                }
-                aspect="aspect-[4/3]"
-                delay={i * 0.06}
-                note={item.line}
-                surface={ORIGIN_SURFACES[i]}
-                title={`${i + 1} · ${item.step}`}
-              />
-            </li>
-          ))}
-        </ol>
-        <FadeIn>
-          <p className="mt-8 text-balance font-medium text-3xl leading-tight tracking-tighter sm:text-4xl">
+      <AgencySection cols={3} title="The origin">
+        {ORIGIN.map((item, i) => (
+          <AgencyCell className="flex flex-col" key={item.step}>
+            <CellLabel>{`Step ${i + 1}`}</CellLabel>
+            <div className="flex items-center gap-3">
+              {item.step === "Ryu" ? (
+                <Image
+                  alt="Ryu logo"
+                  className="size-9 rounded-xl object-contain"
+                  height={36}
+                  src="/brand/ryu-logo.png"
+                  unoptimized
+                  width={36}
+                />
+              ) : null}
+              <p className="font-medium text-xl tracking-tighter">
+                {item.step}
+              </p>
+            </div>
+            <p className="mt-2 text-muted-foreground text-sm leading-relaxed">
+              {item.line}
+            </p>
+          </AgencyCell>
+        ))}
+        <AgencyCell className="bg-muted/40 dark:bg-muted/10" wide>
+          <p className="text-balance font-medium text-2xl leading-tight tracking-tighter sm:text-3xl">
             The agency is the runway. The products are the reason.
           </p>
-        </FadeIn>
-      </Chapter>
+        </AgencyCell>
+      </AgencySection>
 
-      <Chapter
-        index={3}
+      <AgencySection
         intro="Read across. Each line of the music has its twin in what we build."
         title="The metaphor"
       >
-        <div className="overflow-hidden rounded-[2rem] bg-foreground/[0.04] p-3 dark:bg-white/[0.05]">
-          <div className="grid grid-cols-2 gap-3 px-4 pt-2 pb-3 font-medium text-muted-foreground text-xs sm:px-5">
-            <span>In music</span>
-            <span>At A&nbsp;Major</span>
-          </div>
-          <ul className="grid gap-1.5">
-            {METAPHOR.map((row, i) => (
-              <FadeIn delay={i * 0.04} key={row.music}>
-                <li className="grid grid-cols-2 items-center gap-3 rounded-[1.25rem] bg-background px-4 py-4 sm:px-5">
-                  <span className="text-balance font-medium text-muted-foreground text-xl leading-tight tracking-tighter sm:text-2xl">
-                    {row.music}
-                  </span>
-                  <span className="font-medium text-sm leading-snug">
-                    {row.ai}
-                  </span>
-                </li>
-              </FadeIn>
-            ))}
-          </ul>
-        </div>
-      </Chapter>
+        <AgencyCell className="grid grid-cols-2 gap-6 bg-muted/40 py-4 md:py-5 dark:bg-muted/10">
+          <p className="text-[9px] text-muted-foreground/60 uppercase tracking-widest">
+            In music
+          </p>
+          <p className="text-[9px] text-muted-foreground/60 uppercase tracking-widest">
+            {"At A Major"}
+          </p>
+        </AgencyCell>
+        {METAPHOR.map((row) => (
+          <AgencyCell
+            className="grid grid-cols-2 items-center gap-6 py-5 md:py-6"
+            key={row.music}
+          >
+            <p className="text-balance font-medium text-lg text-muted-foreground leading-tight tracking-tighter sm:text-2xl">
+              {row.music}
+            </p>
+            <p className="font-medium text-sm leading-snug">{row.ai}</p>
+          </AgencyCell>
+        ))}
+      </AgencySection>
 
-      <Chapter index={4} title="The two arms">
-        <div className="grid gap-3 md:grid-cols-2">
-          {(["products", "agency"] as const).map((arm) => (
-            <FadeIn
-              className="h-full"
-              delay={arm === "agency" ? 0.08 : 0}
-              key={arm}
-            >
-              <div
-                className={cn(
-                  "h-full rounded-3xl p-6 sm:p-8",
-                  arm === "products"
-                    ? "bg-zinc-950 text-white dark:bg-zinc-900"
-                    : "bg-[#B497CF] text-zinc-950"
-                )}
-              >
-                <h3 className="font-medium text-5xl tracking-tighter">
-                  {arm === "products" ? "Products" : "A\u00a0Major Agency"}
-                </h3>
-                <dl className="mt-8 grid gap-2">
-                  {ARMS.map((row) => (
-                    <div
-                      className={cn(
-                        "rounded-2xl px-4 py-3",
-                        arm === "products" ? "bg-white/[0.08]" : "bg-white/45"
-                      )}
-                      key={row.label}
-                    >
-                      <dt className="text-xs opacity-60">{row.label}</dt>
-                      <dd className="mt-1 text-sm leading-relaxed">
-                        {row[arm]}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-            </FadeIn>
-          ))}
-        </div>
-      </Chapter>
+      <AgencySection cols={2} title="The two arms">
+        {(["products", "agency"] as const).map((arm) => (
+          <AgencyCell key={arm}>
+            <CellLabel>
+              {arm === "products" ? "The reason" : "The runway"}
+            </CellLabel>
+            <p className="font-medium text-3xl tracking-tighter">
+              {arm === "products" ? "Products" : "A Major Agency"}
+            </p>
+            <dl className="mt-6 grid gap-4">
+              {ARMS.map((row) => (
+                <div key={row.label}>
+                  <dt className="text-[9px] text-muted-foreground/60 uppercase tracking-widest">
+                    {row.label}
+                  </dt>
+                  <dd className="mt-1 text-sm leading-relaxed">{row[arm]}</dd>
+                </div>
+              ))}
+            </dl>
+          </AgencyCell>
+        ))}
+      </AgencySection>
 
-      <Chapter
-        index={5}
+      <AgencySection
+        cols={4}
         intro="Not aspirations. Every feature, partnership and trade-off passes through them."
         title="The belief"
       >
-        <ol className="grid grid-cols-2 gap-3 rounded-[2rem] bg-foreground/[0.04] p-3 lg:grid-cols-4 dark:bg-white/[0.05]">
-          {BELIEFS.map((belief, i) => (
-            <FadeIn className="h-full" delay={(i % 4) * 0.05} key={belief}>
-              <li
-                className={cn(
-                  "flex h-full min-h-44 flex-col justify-between rounded-3xl p-5",
-                  SURFACES[BELIEF_SURFACES[i]]
-                )}
-              >
-                <span className="font-medium text-4xl leading-none tracking-tighter opacity-40">
-                  {i + 1}
-                </span>
-                <span className="mt-6 text-balance font-medium text-2xl leading-[1.05] tracking-tighter">
-                  {belief}
-                </span>
-              </li>
-            </FadeIn>
-          ))}
-        </ol>
-      </Chapter>
+        {BELIEFS.map((belief, i) => (
+          <AgencyCell
+            className="flex min-h-40 flex-col justify-between md:p-6"
+            key={belief}
+          >
+            <span className="font-medium text-3xl text-muted-foreground/40 leading-none tracking-tighter">
+              {i + 1}
+            </span>
+            <span className="mt-6 text-balance font-medium text-xl leading-[1.1] tracking-tighter">
+              {belief}
+            </span>
+          </AgencyCell>
+        ))}
+      </AgencySection>
 
-      <Chapter
-        index={6}
+      <AgencySection
+        cols={3}
         intro="Everyone talks about what AI can build. Few talk about what keeps breaking."
         title="The standard"
       >
-        <StatRow
-          footnote="The 2025 DORA report found AI acts as an amplifier: it magnifies a team's existing strengths and weaknesses."
-          stats={[
-            { value: "41%", label: "of all code in 2025 was AI-generated" },
-            {
-              value: "1.7×",
-              label: "more issues in AI-assisted pull requests",
-            },
-            { value: "+30%", label: "higher change failure rates" },
-          ]}
-        />
-        <FadeIn>
-          <p className="mt-8 text-balance font-medium text-3xl leading-tight tracking-tighter sm:text-4xl">
+        {STATS.map((stat) => (
+          <AgencyCell key={stat.value}>
+            <p className="font-medium text-5xl tracking-tighter">
+              {stat.value}
+            </p>
+            <p className="mt-2 text-muted-foreground text-sm leading-relaxed">
+              {stat.label}
+            </p>
+          </AgencyCell>
+        ))}
+        <AgencyCell className="bg-muted/40 dark:bg-muted/10" wide>
+          <p className="text-balance font-medium text-2xl leading-tight tracking-tighter sm:text-3xl">
             In a world where anyone can ship fast, we ship reliably.
           </p>
-        </FadeIn>
-      </Chapter>
+          <p className="mt-3 max-w-xl text-muted-foreground text-xs leading-relaxed">
+            The 2025 DORA report found AI acts as an amplifier: it magnifies a
+            team's existing strengths and weaknesses.
+          </p>
+        </AgencyCell>
+      </AgencySection>
 
-      <CompanyCta
-        links={[
-          { label: "About us", href: "/about" },
-          { label: "Brand kit", href: "/brand" },
-        ]}
-        primary={{ label: "Contact us", href: "mailto:contact@amajor.ai" }}
+      <AgencyCta
+        body="Building with agents, or need software that just works? Start in our key."
         title="Play in our key."
-      />
-    </CompanyPage>
+      >
+        <Button asChild className="!py-0 !h-9 rounded-full px-4" size="lg">
+          <a href="mailto:contact@amajor.ai">Contact us</a>
+        </Button>
+        <Link
+          className="text-muted-foreground text-sm transition-colors hover:text-foreground"
+          href="/about"
+        >
+          About us
+        </Link>
+        <Link
+          className="text-muted-foreground text-sm transition-colors hover:text-foreground"
+          href="/brand"
+        >
+          Brand kit
+        </Link>
+      </AgencyCta>
+    </>
   );
 }

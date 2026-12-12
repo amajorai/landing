@@ -1,25 +1,29 @@
 import type { MDXComponents } from "mdx/types";
 import { notFound } from "next/navigation";
-import type { ReactNode } from "react";
+import { AgencyHero } from "@/components/company/agency-kit";
 import { Heading } from "@/components/content/mdx-client";
 import { mdxComponents } from "@/components/content/mdx-components";
 import { LegalActions } from "@/components/legal/legal-actions";
-import { LegalInlineToc, LegalToc } from "@/components/legal/legal-toc";
+import { LegalInlineToc } from "@/components/legal/legal-toc";
 import { getMarkdown, getPage, tocToHeadings } from "@/lib/content";
 import { siteConfig } from "@/lib/metadata";
 
-// Legal pages follow the ryuhq.com terms layout, with the lead on the
-// brand's lavender plate: a large title, the update
-// date, page actions, then a reading column with a contents rail beside it
-// on wide screens. The legal wording comes unchanged from content/pages.
+// Legal pages sit in the agency frame, like /about and /manifesto: the
+// agency hero with the page actions and a ticket strip of the key facts,
+// then one reading column with the contents folded under it. The legal
+// wording comes unchanged from content/pages; each page's summary callout
+// is the hero's lead, so the callout itself is not drawn again.
 
-function LegalLead({ children }: { icon?: string; children: ReactNode }) {
-  return (
-    <div className="mb-10 rounded-3xl bg-[#B497CF] p-6 text-lg text-zinc-950 leading-8 sm:p-8 [&>*:last-child]:mb-0 [&_a]:text-zinc-950 [&_p]:text-zinc-950">
-      {children}
-    </div>
-  );
-}
+const HERO: Record<string, { line2: string; lead: string }> = {
+  privacy: {
+    line2: "How we handle your data.",
+    lead: "This Privacy Policy explains how A\u00a0Major Pte. Ltd. collects, uses, and protects your personal data when you use our services.",
+  },
+  terms: {
+    line2: "The rules for using our services.",
+    lead: "These Terms govern your access to and use of services provided by A\u00a0Major Pte. Ltd. By using our services, you agree to these Terms.",
+  },
+};
 
 const legalComponents: MDXComponents = {
   ...mdxComponents,
@@ -55,7 +59,7 @@ const legalComponents: MDXComponents = {
   strong: (props) => (
     <strong className="font-semibold text-foreground" {...props} />
   ),
-  Callout: LegalLead,
+  Callout: () => null,
 };
 
 export async function LegalPage({ slug }: { slug: string }) {
@@ -70,34 +74,42 @@ export async function LegalPage({ slug }: { slug: string }) {
   const markdown = await getMarkdown(entry);
   const updated = (entry.data as { updated?: string }).updated;
 
+  const hero = HERO[slug];
+
   return (
-    <main className="mx-auto w-full max-w-2xl px-6 pt-24 pb-24 md:pt-32 xl:grid xl:max-w-[66rem] xl:grid-cols-[minmax(0,42rem)_17rem] xl:gap-20">
-      <article className="min-w-0">
-        <header className="mb-12">
-          <h1 className="text-pretty font-medium text-5xl leading-[1.05] tracking-tighter md:text-6xl">
-            {page.title}
-          </h1>
-          {updated ? (
-            <p className="mt-4 text-muted-foreground text-sm">
-              Updated {updated}
-            </p>
-          ) : null}
-          <div className="mt-6">
-            <LegalActions
-              markdown={markdown}
-              title={page.title}
-              url={`${siteConfig.url}/${slug}`}
-            />
-          </div>
+    <>
+      <AgencyHero
+        actions={
+          <LegalActions
+            markdown={markdown}
+            title={page.title}
+            url={`${siteConfig.url}/${slug}`}
+          />
+        }
+        lead={hero?.lead ?? ""}
+        line1={page.title}
+        line2={hero?.line2 ?? "A\u00a0Major Pte. Ltd."}
+        strip={[
+          {
+            label: "Updated",
+            value: updated ?? "2026",
+            note: "The version in force",
+            lit: true,
+          },
+          {
+            label: "Company",
+            value: "A\u00a0Major Pte. Ltd.",
+            note: "UEN 202616096G, Singapore",
+          },
+          { label: "Questions", value: "Email us", note: "hey@amajor.ai" },
+        ]}
+      />
+      <section className="px-6 pt-8 pb-16 md:px-10 md:pb-20">
+        <article className="mx-auto min-w-0 max-w-2xl">
           <LegalInlineToc headings={headings} />
-        </header>
-        <MDX components={legalComponents} />
-      </article>
-      <aside aria-label="Table of contents" className="hidden xl:block">
-        <div className="sticky top-28">
-          <LegalToc headings={headings} />
-        </div>
-      </aside>
-    </main>
+          <MDX components={legalComponents} />
+        </article>
+      </section>
+    </>
   );
 }

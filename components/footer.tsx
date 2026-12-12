@@ -136,8 +136,8 @@ export default function FooterSection() {
             © {new Date().getFullYear()}{" "}
             <span className="whitespace-nowrap" itemProp="name">
               A Major Pte. Ltd.
-            </span>,{" "}
-            <span itemProp="location">Singapore</span>. <br />
+            </span>
+            , <span itemProp="location">Singapore</span>. <br />
             (UEN: <span itemProp="taxID">202616096G</span>)
             <meta content="2025-01-01" itemProp="foundingDate" />
             <meta content="https://amajor.ai" itemProp="url" />

@@ -48,10 +48,13 @@ function DrawerOverlay({
 function DrawerContent({
   className,
   overlayClassName,
+  showHandle = true,
   children,
   ...props
 }: React.ComponentProps<typeof DrawerPrimitive.Content> & {
   overlayClassName?: string;
+  /** Drag handle on bottom drawers. Turn off when an input sits at the top. */
+  showHandle?: boolean;
 }) {
   return (
     <DrawerPortal data-slot="drawer-portal">
@@ -68,7 +71,9 @@ function DrawerContent({
         data-slot="drawer-content"
         {...props}
       >
-        <div className="mx-auto mt-4 hidden h-1.5 w-[100px] shrink-0 rounded-full bg-muted group-data-[vaul-drawer-direction=bottom]/drawer-content:block" />
+        {showHandle ? (
+          <div className="mx-auto mt-4 hidden h-1.5 w-[100px] shrink-0 rounded-full bg-muted group-data-[vaul-drawer-direction=bottom]/drawer-content:block" />
+        ) : null}
         {children}
       </DrawerPrimitive.Content>
     </DrawerPortal>

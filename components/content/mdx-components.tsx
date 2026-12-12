@@ -114,6 +114,9 @@ export const mdxComponents: MDXComponents = {
   strong: (props) => (
     <strong className="font-semibold text-foreground" {...props} />
   ),
+  // Allo ships no italic, so emphasis is a heavier upright weight; a browser
+  // would otherwise fake a slant.
+  em: (props) => <em className="font-medium not-italic" {...props} />,
   ul: ({ className, ...props }) => (
     <ul
       className={cn(
@@ -144,7 +147,7 @@ export const mdxComponents: MDXComponents = {
   input: (props) => <input className="h-4 w-4" readOnly {...props} />,
   blockquote: (props) => (
     <blockquote
-      className="my-4 border-primary border-l-4 pl-4 italic"
+      className="my-4 border-primary border-l-4 pl-4"
       {...props}
     />
   ),

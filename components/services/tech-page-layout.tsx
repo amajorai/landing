@@ -391,7 +391,7 @@ export function TechPageLayout({ service }: TechPageLayoutProps) {
             line1={service.name}
             line2={service.tagline}
             tag={
-              <span className="relative -top-px inline-block rounded-full border border-border px-2 py-0.5 align-middle font-normal text-muted-foreground text-xs">
+              <span className="relative -top-px inline-block rounded-full border border-border px-2 py-0.5 align-middle font-normal text-muted-foreground text-xs tracking-normal">
                 {categoryLabel[service.category] ?? service.category}
               </span>
             }

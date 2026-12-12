@@ -65,7 +65,7 @@ export default function AboutPage() {
         }
         lead="A Singapore software company building the foundation for AI agents. We ship our own products and build for other teams."
         meta={["Founded 2026", "Singapore", "Founder-led"]}
-        title="We are A Major."
+        title="We are A&nbsp;Major."
       />
 
       <Chapter
@@ -163,7 +163,7 @@ export default function AboutPage() {
                   className="font-medium text-foreground underline underline-offset-4"
                   href="/agency"
                 >
-                  A Major Agency
+                  A&nbsp;Major Agency
                 </Link>
               </>
             }

@@ -178,6 +178,13 @@ const PRODUCTS: {
   },
 ];
 
+const TYPE_WEIGHTS = [
+  { name: "Regular", value: 400, className: "font-normal" },
+  { name: "Medium", value: 500, className: "font-medium" },
+  { name: "Semibold", value: 600, className: "font-semibold" },
+  { name: "Bold", value: 700, className: "font-bold" },
+] as const;
+
 const ACCENT_STOPS = [
   "oklch(0.831 0.139 72)",
   "oklch(0.699 0.226 351.9)",
@@ -301,7 +308,7 @@ export default function BrandPage() {
           </div>
         }
         display
-        lead="Everything you need to show A Major right. Free for press, partners and friends."
+        lead="Everything you need to show A&nbsp;Major right. Free for press, partners and friends."
         title="Brand kit"
       />
       <div className="relative z-10 -mt-6 flex flex-wrap items-center gap-x-4 gap-y-3 px-6 pb-4 sm:px-10">
@@ -479,28 +486,36 @@ export default function BrandPage() {
               <p className="font-medium text-xl tracking-tight">Allo Round</p>
               <p className="mt-1 text-background/70 text-sm">
                 Interface, headings and body text. Medium for headings, regular
-                for reading. By Josh Puckett, free under the SIL Open Font
-                License:{" "}
+                for reading.
+              </p>
+            </div>
+          </div>
+          <div className="flex flex-col justify-between rounded-3xl bg-foreground/[0.04] p-6 sm:p-8 dark:bg-white/[0.05]">
+            <ul className="text-3xl leading-[1.2] tracking-tight sm:text-4xl">
+              {TYPE_WEIGHTS.map((weight) => (
+                <li
+                  className="flex items-baseline justify-between gap-4"
+                  key={weight.value}
+                >
+                  <span className={weight.className}>{weight.name}</span>
+                  <span className="text-muted-foreground text-sm tabular-nums tracking-normal">
+                    {weight.value}
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-8">
+              <p className="font-medium text-xl tracking-tight">Four weights</p>
+              <p className="mt-1 text-muted-foreground text-sm">
+                Allo by Josh Puckett, free under the SIL Open Font License:{" "}
                 <a
-                  className="underline underline-offset-4"
+                  className="text-foreground underline underline-offset-4"
                   href="https://allo.joshpuckett.me/"
                   rel="noopener noreferrer"
                   target="_blank"
                 >
                   allo.joshpuckett.me
                 </a>
-                .
-              </p>
-            </div>
-          </div>
-          <div className="flex flex-col justify-between rounded-3xl bg-foreground/[0.04] p-6 sm:p-8 dark:bg-white/[0.05]">
-            <p className="font-code text-[7rem] leading-none tracking-tight">
-              Aa
-            </p>
-            <div className="mt-8">
-              <p className="font-code text-xl tracking-tight">Geist Mono</p>
-              <p className="mt-1 text-muted-foreground text-sm">
-                Code only: code blocks and inline code.
               </p>
             </div>
           </div>

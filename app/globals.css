@@ -111,6 +111,11 @@
      hints) stays Allo; code blocks and inline code use font-code. */
   --font-mono: var(--font-sans);
   --font-code: var(--font-geist-mono), ui-monospace, monospace;
+  /* Allo's display sizes are already tight (optical size axis), so the
+     tighter steps are half of Tailwind's defaults; at -0.05em word spaces
+     disappear in large headings. */
+  --tracking-tighter: -0.025em;
+  --tracking-tight: -0.0125em;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -256,6 +261,15 @@
   pre,
   code {
     font-family: var(--font-code);
+  }
+  /* No single word left alone on the last line of a heading or paragraph. */
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
   }
   body {
     @apply bg-background text-foreground;

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ProductLogo, type ProductLogoName } from "@/components/product-logo";
-import { StatusPill } from "@/components/status-pill";
+import { LinkPill, type PillLink, StatusPill } from "@/components/status-pill";
 import { DotGridBackground } from "@/components/ui/dot-grid-background";
 import type { ProductStatus } from "@/lib/status";
 import { cn } from "@/lib/utils";
@@ -13,8 +13,10 @@ interface HomeProductPanelProps {
   /** Which product icon to show. It turns white in dark mode. */
   logo: ProductLogoName;
   logoClassName?: string;
-  status: ProductStatus;
+  status?: ProductStatus;
   statusNote?: string;
+  /** A link pill shown in place of a status, for a product that is live. */
+  link?: PillLink;
   href: string;
   className?: string;
   /** Extra actions under the copy. Without them the whole panel is a link. */
@@ -29,6 +31,7 @@ function PanelBody({
   logoClassName,
   status,
   statusNote,
+  link,
   actions,
 }: Omit<HomeProductPanelProps, "href" | "className">) {
   return (
@@ -40,7 +43,8 @@ function PanelBody({
           size={32}
         />
         <span className="font-medium text-xl tracking-tighter">{name}</span>
-        <StatusPill note={statusNote} status={status} />
+        {status ? <StatusPill note={statusNote} status={status} /> : null}
+        {link ? <LinkPill {...link} /> : null}
       </div>
       <p className="mt-4 font-medium text-muted-foreground text-xl tracking-tighter">
         {tagline}
@@ -68,7 +72,7 @@ export function HomeProductPanel(props: HomeProductPanelProps) {
       spacing={28}
     />
   );
-  if (props.actions) {
+  if (props.actions || props.link) {
     // Links can't nest, so the whole card is covered by one link and the
     // extra actions sit above it.
     return (

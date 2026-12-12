@@ -4,7 +4,11 @@ export const UPDATENIGHT_TAGLINE = "The social network for builders";
 
 export const UPDATENIGHT_URL = "https://app.updatenight.com";
 
-export const UPDATENIGHT_STATUS_KIND = "soon" as const;
+// Update Night is live, so cards carry a link to the app instead of a status.
+export const UPDATENIGHT_LINK = {
+  href: UPDATENIGHT_URL,
+  label: "app.updatenight.com",
+} as const;
 
 // One line for cards and the home page.
 export const UPDATENIGHT_SHORT =

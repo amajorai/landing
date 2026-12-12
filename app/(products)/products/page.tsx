@@ -1,6 +1,7 @@
 import { GridScan } from "@/components/GridScan";
 import { HomeProductPanel } from "@/components/home-product-panel";
 import type { ProductLogoName } from "@/components/product-logo";
+import type { PillLink } from "@/components/status-pill";
 import { TriggerResize } from "@/components/trigger-resize";
 import { CrossMark } from "@/components/ui/cross-mark";
 import { FadeIn } from "@/components/ui/fade-in";
@@ -21,9 +22,9 @@ import { generateMetadata as genMeta } from "@/lib/metadata";
 import { RYU_SHORT, RYU_STATUS_KIND, RYU_TAGLINE, RYU_URL } from "@/lib/ryu";
 import type { ProductStatus } from "@/lib/status";
 import {
+  UPDATENIGHT_LINK,
   UPDATENIGHT_PAGE,
   UPDATENIGHT_SHORT,
-  UPDATENIGHT_STATUS_KIND,
   UPDATENIGHT_TAGLINE,
   UPDATENIGHT_URL,
 } from "@/lib/updatenight";
@@ -59,8 +60,9 @@ const PRODUCTS: {
   name: string;
   tagline: string;
   description: string;
-  status: ProductStatus;
+  status?: ProductStatus;
   statusNote?: string;
+  link?: PillLink;
   href: string;
   externalUrl: string;
   logo: ProductLogoName;
@@ -108,7 +110,7 @@ const PRODUCTS: {
     name: "Update Night",
     tagline: UPDATENIGHT_TAGLINE,
     description: UPDATENIGHT_SHORT,
-    status: UPDATENIGHT_STATUS_KIND,
+    link: UPDATENIGHT_LINK,
     href: UPDATENIGHT_PAGE,
     externalUrl: UPDATENIGHT_URL,
     logo: "updatenight",
@@ -180,6 +182,7 @@ export default function ProductsPage() {
                   href={product.href}
                   key={product.slug}
                   line={product.description}
+                  link={product.link}
                   logo={product.logo}
                   logoClassName={product.logoClassName}
                   name={product.name}

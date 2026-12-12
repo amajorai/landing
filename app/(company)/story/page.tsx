@@ -33,7 +33,7 @@ const ORIGIN = [
   },
   {
     step: "Two arms",
-    line: "Agent-native products, and A Major Agency building custom software for Singapore SMBs and funded startups.",
+    line: "Agent-native products, and A\u00a0Major Agency building custom software for Singapore SMBs and funded startups.",
   },
 ];
 
@@ -42,7 +42,7 @@ const ORIGIN_SURFACES = ["ink", "bg-[#f1efe9]", "dither"];
 const METAPHOR: { music: string; ai: string }[] = [
   {
     music: "A key is the tonal foundation",
-    ai: "A Major is the foundation our products run on",
+    ai: "A\u00a0Major is the foundation our products run on",
   },
   {
     music: "Every note resolves to the tonal centre",
@@ -84,7 +84,7 @@ const ARMS = [
   },
   {
     label: "Role",
-    products: "The reason A Major exists",
+    products: "The reason A\u00a0Major exists",
     agency: "The runway that funds it",
   },
 ];
@@ -130,7 +130,7 @@ export default function StoryPage() {
                 The key everything plays in.
               </PlateWord>
             }
-            note="That is what A Major builds for the agent era."
+            note="That is what A&nbsp;Major builds for the agent era."
             surface="dither"
             title="A foundation, not a sound"
           />
@@ -192,7 +192,7 @@ export default function StoryPage() {
         <div className="overflow-hidden rounded-[2rem] bg-foreground/[0.04] p-3 dark:bg-white/[0.05]">
           <div className="grid grid-cols-2 gap-3 px-4 pt-2 pb-3 font-medium text-muted-foreground text-xs sm:px-5">
             <span>In music</span>
-            <span>At A Major</span>
+            <span>At A&nbsp;Major</span>
           </div>
           <ul className="grid gap-1.5">
             {METAPHOR.map((row, i) => (
@@ -228,7 +228,7 @@ export default function StoryPage() {
                 )}
               >
                 <h3 className="font-medium text-5xl tracking-tighter">
-                  {arm === "products" ? "Products" : "A Major Agency"}
+                  {arm === "products" ? "Products" : "A\u00a0Major Agency"}
                 </h3>
                 <dl className="mt-8 grid gap-2">
                   {ARMS.map((row) => (

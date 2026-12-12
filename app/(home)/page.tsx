@@ -22,9 +22,9 @@ import {
 import { generateMetadata } from "@/lib/metadata";
 import { RYU_SHORT, RYU_STATUS_KIND, RYU_TAGLINE } from "@/lib/ryu";
 import {
+  UPDATENIGHT_LINK,
   UPDATENIGHT_PAGE,
   UPDATENIGHT_SHORT,
-  UPDATENIGHT_STATUS_KIND,
   UPDATENIGHT_TAGLINE,
 } from "@/lib/updatenight";
 
@@ -116,10 +116,10 @@ export default function RootPage() {
           <HomeProductPanel
             href={UPDATENIGHT_PAGE}
             line={UPDATENIGHT_SHORT}
+            link={UPDATENIGHT_LINK}
             logo="updatenight"
             logoClassName="rounded-[22%]"
             name="Update Night"
-            status={UPDATENIGHT_STATUS_KIND}
             tagline={UPDATENIGHT_TAGLINE}
           />
 

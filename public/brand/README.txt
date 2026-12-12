@@ -36,9 +36,10 @@ colours are in view.
 
 TYPE
 
-Geist              interface, headings and body text
-Instrument Serif   display only: big headlines and pull quotes
-Both are free on Google Fonts.
+Allo Round         interface, headings and body text
+Geist Mono         code only
+Allo is free under the SIL Open Font License: https://allo.joshpuckett.me/
+Geist Mono is free on Google Fonts.
 
 USE IT WELL
 

@@ -22,7 +22,7 @@ export function CompanyHero({
   title: ReactNode;
   /** Second headline line, muted. */
   accent?: ReactNode;
-  /** Display serif titles, only for /brand. */
+  /** Larger, tighter titles, only for /brand. */
   display?: boolean;
   lead: ReactNode;
   meta?: string[];
@@ -36,7 +36,7 @@ export function CompanyHero({
             className={cn(
               "text-balance",
               display
-                ? "font-display text-[3.4rem] leading-[0.95] tracking-tight sm:text-7xl"
+                ? "font-medium text-[3.4rem] leading-[0.95] tracking-tighter sm:text-7xl"
                 : "font-medium text-5xl leading-[1.02] tracking-tighter sm:text-6xl"
             )}
           >
@@ -46,7 +46,7 @@ export function CompanyHero({
                 className={cn(
                   "mt-2 block text-muted-foreground",
                   display
-                    ? "text-[0.62em] italic leading-[1.02]"
+                    ? "text-[0.62em] leading-[1.02]"
                     : "text-[0.55em] leading-[1.1]"
                 )}
               >
@@ -107,10 +107,10 @@ export function Chapter({
       <FadeIn>
         {display ? (
           <div className="flex items-baseline gap-3">
-            <span className="font-display text-4xl text-muted-foreground/50 italic sm:text-5xl">
+            <span className="font-medium text-4xl text-muted-foreground/50 tracking-tighter sm:text-5xl">
               {ROMAN[index - 1] ?? index}.
             </span>
-            <h2 className="font-display text-4xl tracking-tight sm:text-5xl">
+            <h2 className="font-medium text-4xl tracking-tighter sm:text-5xl">
               {title}
             </h2>
           </div>

@@ -1,6 +1,7 @@
 import { GoogleAnalytics } from "@next/third-parties/google";
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { Toaster } from "sileo";
 import { PlausibleWrapper } from "@/components/analytics/plausible-provider";
 import { FloatingBookingButton } from "@/components/floating-booking-button";
@@ -16,9 +17,17 @@ import { analyticsConfig } from "@/lib/analytics-config";
 import { getNavProducts } from "@/lib/nav-products";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+// Allo by Josh Puckett (SIL Open Font License 1.1, app/fonts/OFL.txt), self-hosted.
+// The variable font pinned to the Round style (ROND 100), weights 400 to 700,
+// optical size kept. This is the Latin file, preloaded; the rest of the
+// character set is the "Allo Ext" face in globals.css, fetched only when a
+// page uses one of its characters. Interface, headings and body text.
+const allo = localFont({
+  src: "./fonts/AlloRound-Latin.woff2",
+  variable: "--font-allo",
+  weight: "400 700",
+  display: "swap",
+  adjustFontFallback: "Arial",
 });
 
 // Code samples only (code blocks and inline code). Not preloaded, so the
@@ -27,14 +36,6 @@ const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
   preload: false,
-});
-
-// Display face for the company story pages and the brand kit.
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
 });
 
 import { generateMetadata, siteConfig } from "@/lib/metadata";
@@ -86,7 +87,7 @@ export default function RootLayout({
   return (
     <PlausibleWrapper>
       <html
-        className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable}`}
+        className={`${allo.variable} ${geistMono.variable}`}
         lang="en"
         suppressHydrationWarning
       >

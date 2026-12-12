@@ -103,14 +103,45 @@
   animation-fill-mode: both;
 }
 
+/* The rest of Allo Round's character set (Central European, Vietnamese,
+   Cyrillic, extra arrows and symbols). It sits first in the font stack and
+   is limited by unicode-range, so the browser fetches it only when a page
+   uses one of these characters. The Latin file is loaded in app/layout.tsx. */
+@font-face {
+  font-family: "Allo Ext";
+  src: url("./fonts/AlloRound-Ext.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range:
+    U+0100-0130, U+0132-0148, U+014A-0151, U+0154-017F, U+0192, U+01A0-01A1,
+    U+01AF-01B0, U+0218-021B, U+0237, U+0251, U+0254, U+0259, U+026A, U+0283,
+    U+028A, U+0292, U+02C4-02C5, U+02C8, U+02CC, U+02D0, U+02DD, U+02E2, U+02EE,
+    U+0300-0303, U+0306-0307, U+0309-030A, U+030C, U+031B, U+0323, U+0327-0328,
+    U+03B8, U+03C0, U+0400-045F, U+0490-0491, U+1E24-1E25, U+1E36-1E37,
+    U+1E80-1E85, U+1E9E, U+1EA0-1EF9, U+2080-2089, U+20A1, U+20A6, U+20A9-20AB,
+    U+20AD-20AE, U+20B1-20B2, U+20B4-20B5, U+20B8-20BA, U+20BC-20C0, U+2103,
+    U+2109, U+2116, U+2153-2154, U+215B-215E, U+2195-2199, U+21A9, U+21B5,
+    U+21BA-21BB, U+21D0, U+21D4, U+21E5, U+221E, U+2248, U+22EF, U+2303-2304,
+    U+2315, U+2326, U+238B, U+2423, U+25A0-25A1, U+25B2, U+25B4, U+25B6, U+25B8,
+    U+25BC, U+25BE, U+25C0, U+25C2, U+25C6, U+25CB, U+26A0, U+2717, U+276E-276F;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans:
+    "Allo Ext", var(--font-allo), ui-sans-serif, system-ui, sans-serif;
   /* Monospace is for code samples only. font-mono (labels, counters, keyboard
-     hints) stays Geist; code blocks and inline code use font-code. */
-  --font-mono: var(--font-geist-sans);
+     hints) stays Allo; code blocks and inline code use font-code. */
+  --font-mono: var(--font-sans);
   --font-code: var(--font-geist-mono), ui-monospace, monospace;
+  /* Allo's display sizes are already tight (optical size axis), so the
+     tighter steps are about half of Tailwind's defaults; at -0.05em word
+     spaces disappear in large headings. Tracking in em is inherited as a
+     fixed pixel value, so smaller text inside a tight heading sets its own. */
+  --tracking-tighter: -0.025em;
+  --tracking-tight: -0.015em;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -167,7 +198,7 @@
 
   --font-heading: var(--font-sans);
 
-  --font-display: var(--font-instrument-serif), ui-serif, Georgia, serif;
+  --font-display: var(--font-sans);
 
   --radius-2xl: calc(var(--radius) * 1.8);
 
@@ -256,6 +287,15 @@
   pre,
   code {
     font-family: var(--font-code);
+  }
+  /* No single word left alone on the last line of a heading or paragraph. */
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
   }
   body {
     @apply bg-background text-foreground;

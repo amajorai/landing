@@ -87,7 +87,7 @@ Update Night is the social network for builders. Post what you're building, see 
 - Build challenges, hackathons and community events
 - Save tools, skills and MCP servers when signed in
 
-- **Status:** Coming soon
+- **Status:** Live
 - **App:** https://app.updatenight.com
 
 ---

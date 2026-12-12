@@ -5,16 +5,19 @@ import { Fragment } from "react";
 import { Logo } from "@/components/logo";
 import { FadeIn } from "@/components/ui/fade-in";
 
+// The header carries no page links for now, so every page link lives here.
 const links = [
+  { title: "About", href: "/about" },
   { title: "Manifesto", href: "/manifesto" },
-  { title: "Brand Story", href: "/story" },
-  { title: "Privacy", href: "/privacy" },
-  { title: "Terms", href: "/terms" },
+  { title: "Blog", href: "/blog" },
   {
     title: "Careers",
     href: "https://www.notion.so/42d020b872164c31aaae5aa30b2c30fc?pvs=106",
   },
+  { title: "Brand Story", href: "/story" },
   { title: "Brand Kit", href: "/brand" },
+  { title: "Privacy", href: "/privacy" },
+  { title: "Terms", href: "/terms" },
 ];
 
 export default function FooterSection() {
@@ -54,7 +57,7 @@ export default function FooterSection() {
 
         {/* Horizontal links */}
         <FadeIn delay={0.15} duration={0.4}>
-          <div className="my-8 flex flex-col flex-wrap items-center justify-center gap-4 text-sm sm:flex-row md:gap-6">
+          <div className="mx-auto my-8 flex max-w-xs flex-row flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm sm:max-w-none md:gap-6">
             {links.map((link) => (
               <Fragment key={link.title}>
                 {link.href.startsWith("/") ? (
@@ -134,8 +137,10 @@ export default function FooterSection() {
         <div className="mt-8 mb-12 px-4 text-center text-muted-foreground text-sm">
           <span itemScope itemType="http://schema.org/Organization">
             © {new Date().getFullYear()}{" "}
-            <span itemProp="name">A Major Pte. Ltd.</span>,{" "}
-            <span itemProp="location">Singapore</span>. <br />
+            <span className="whitespace-nowrap" itemProp="name">
+              A Major Pte. Ltd.
+            </span>
+            , <span itemProp="location">Singapore</span>. <br />
             (UEN: <span itemProp="taxID">202616096G</span>)
             <meta content="2025-01-01" itemProp="foundingDate" />
             <meta content="https://amajor.ai" itemProp="url" />

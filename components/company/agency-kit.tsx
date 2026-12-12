@@ -1,5 +1,7 @@
+import { Check } from "lucide-react";
 import type { ReactNode } from "react";
 import Prism from "@/components/reactbits/prism";
+import { CornerMark } from "@/components/ui/corner-mark";
 import { DotGridBackground } from "@/components/ui/dot-grid-background";
 import { FadeIn } from "@/components/ui/fade-in";
 import { PageHeader } from "@/components/ui/page-header";
@@ -25,58 +27,157 @@ function BottomStars() {
   );
 }
 
+export interface StripCell {
+  label: string;
+  value: string;
+  note?: string;
+  /** The green, ticked cell the agency page uses for its open slot. */
+  lit?: boolean;
+}
+
+/**
+ * The agency page's ticket strip under the hero: three dashed cells with
+ * corner ticks and perforation notches on the dividers.
+ */
+function HeroStrip({
+  cells,
+  footnote,
+}: {
+  cells: StripCell[];
+  footnote?: ReactNode;
+}) {
+  return (
+    <FadeIn delay={0.5} duration={0.5}>
+      <div className="relative border-border border-t border-dashed">
+        <CornerMark corner="tl" size={10} />
+        <CornerMark corner="tr" size={10} />
+        <div className="relative grid grid-cols-3">
+          <CornerMark corner="bl" size={10} />
+          <CornerMark corner="br" size={10} />
+          {[33.333, 66.667].map((at) => (
+            <span aria-hidden key={at}>
+              <span
+                className="absolute -top-[7px] z-10 size-3.5 rounded-full border border-border border-dashed bg-background"
+                style={{ left: `calc(${at}% - 7px)` }}
+              />
+              <span
+                className="absolute -bottom-[7px] z-10 size-3.5 rounded-full border border-border border-dashed bg-background"
+                style={{ left: `calc(${at}% - 7px)` }}
+              />
+            </span>
+          ))}
+          {cells.map((cell, i) => (
+            <div
+              className={cn(
+                "flex min-w-0 flex-col gap-2 border-border border-dashed p-4 sm:p-5",
+                i < cells.length - 1 && "border-r",
+                footnote && "border-b",
+                !cell.lit && "bg-muted/40 dark:bg-muted/10"
+              )}
+              key={cell.label}
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span
+                  className={cn(
+                    "truncate font-medium text-[9px] uppercase tracking-widest",
+                    cell.lit
+                      ? "text-green-600 dark:text-green-400"
+                      : "text-muted-foreground/60"
+                  )}
+                >
+                  {cell.label}
+                </span>
+                {cell.lit ? (
+                  <Check
+                    className="size-3.5 shrink-0 text-green-600 dark:text-green-400"
+                    strokeWidth={3}
+                  />
+                ) : null}
+              </div>
+              <p className="text-balance font-medium text-base leading-tight tracking-tight sm:text-lg">
+                {cell.value}
+              </p>
+              {cell.note ? (
+                <span className="text-[10px] text-muted-foreground/60 leading-snug">
+                  {cell.note}
+                </span>
+              ) : null}
+            </div>
+          ))}
+        </div>
+        {footnote ? (
+          <div className="flex items-center justify-center gap-2 px-6 py-4 text-center font-medium text-sm">
+            <span className="relative flex size-2 shrink-0">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-500 opacity-75" />
+              <span className="relative inline-flex size-2 rounded-full bg-green-500" />
+            </span>
+            {footnote}
+          </div>
+        ) : null}
+      </div>
+    </FadeIn>
+  );
+}
+
 export function AgencyHero({
   line1,
   line2,
   lead,
   actions,
+  strip,
+  footnote,
 }: {
   line1: string;
   line2: string;
   lead: string;
   actions?: ReactNode;
+  strip?: StripCell[];
+  footnote?: ReactNode;
 }) {
   return (
-    <section className="relative overflow-hidden border-border border-b border-dashed pt-6 lg:pt-20">
+    <section className="relative border-border border-b border-dashed pt-6 lg:pt-20">
       <BottomStars />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 hidden dark:block"
-        style={{ zIndex: 0, opacity: 0.35 }}
-      >
-        <Prism
-          animationType="rotate"
-          bloom={0.8}
-          colorFrequency={1.2}
-          glow={0.8}
-          noise={0.15}
-          scale={3.8}
-          timeScale={0.3}
-          transparent
+      <div className="relative overflow-hidden">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 hidden dark:block"
+          style={{ zIndex: 0, opacity: 0.35 }}
+        >
+          <Prism
+            animationType="rotate"
+            bloom={0.8}
+            colorFrequency={1.2}
+            glow={0.8}
+            noise={0.15}
+            scale={3.8}
+            timeScale={0.3}
+            transparent
+          />
+        </div>
+        <DotGridBackground
+          className="text-zinc-950 opacity-[0.05] dark:text-white dark:opacity-[0.09]"
+          dotRadius={1}
+          spacing={28}
         />
-      </div>
-      <DotGridBackground
-        className="text-zinc-950 opacity-[0.05] dark:text-white dark:opacity-[0.09]"
-        dotRadius={1}
-        spacing={28}
-      />
-      <div className="relative z-10 px-6 py-20 lg:py-14">
-        <FadeIn direction="down" duration={0.6}>
-          <PageHeader line1={line1} line2={line2} />
-        </FadeIn>
-        <FadeIn delay={0.3} duration={0.5}>
-          <p className="mt-4 max-w-2xl text-muted-foreground text-sm leading-relaxed">
-            {lead}
-          </p>
-        </FadeIn>
-        {actions ? (
-          <FadeIn delay={0.4} duration={0.5}>
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              {actions}
-            </div>
+        <div className="relative z-10 px-6 py-20 lg:py-14">
+          <FadeIn direction="down" duration={0.6}>
+            <PageHeader line1={line1} line2={line2} />
           </FadeIn>
-        ) : null}
+          <FadeIn delay={0.3} duration={0.5}>
+            <p className="mt-4 max-w-2xl text-muted-foreground text-sm leading-relaxed">
+              {lead}
+            </p>
+          </FadeIn>
+          {actions ? (
+            <FadeIn delay={0.4} duration={0.5}>
+              <div className="mt-8 flex flex-wrap items-center gap-4">
+                {actions}
+              </div>
+            </FadeIn>
+          ) : null}
+        </div>
       </div>
+      {strip ? <HeroStrip cells={strip} footnote={footnote} /> : null}
     </section>
   );
 }

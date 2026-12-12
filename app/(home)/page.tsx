@@ -24,9 +24,9 @@ import {
 import { generateMetadata } from "@/lib/metadata";
 import { RYU_SHORT, RYU_STATUS_KIND, RYU_TAGLINE, RYU_URL } from "@/lib/ryu";
 import {
+  UPDATENIGHT_LINK,
   UPDATENIGHT_SHORT,
   UPDATENIGHT_SITE_URL,
-  UPDATENIGHT_STATUS_KIND,
   UPDATENIGHT_TAGLINE,
 } from "@/lib/updatenight";
 
@@ -118,10 +118,10 @@ export default function RootPage() {
           <HomeProductPanel
             href={UPDATENIGHT_SITE_URL}
             line={UPDATENIGHT_SHORT}
+            link={UPDATENIGHT_LINK}
             logo="updatenight"
             logoClassName="rounded-[22%]"
             name="Update Night"
-            status={UPDATENIGHT_STATUS_KIND}
             tagline={UPDATENIGHT_TAGLINE}
           />
 
@@ -148,7 +148,7 @@ export default function RootPage() {
                 line2="We build the ones that do."
                 size="xl"
               />
-              <p className="mt-3 max-w-xs text-muted-foreground text-sm leading-relaxed">
+              <p className="mt-3 max-w-xs text-balance text-muted-foreground text-sm leading-relaxed">
                 Industry research puts real enterprise value from agents under
                 10%. We build the platform that makes delivering real value
                 repeatable.
@@ -203,7 +203,7 @@ export default function RootPage() {
                 }
                 size="xl"
               />
-              <p className="mt-3 max-w-xs text-muted-foreground text-sm leading-relaxed">
+              <p className="mt-3 max-w-xs text-balance text-muted-foreground text-sm leading-relaxed">
                 Websites, apps, and enterprise systems, with AI agents at the
                 core. We handle the build so you can focus on the business.
               </p>
@@ -243,7 +243,7 @@ export default function RootPage() {
                 line2="Know someone who will?"
                 size="xl"
               />
-              <p className="mt-3 max-w-xs text-muted-foreground text-sm leading-relaxed">
+              <p className="mt-3 max-w-xs text-balance text-muted-foreground text-sm leading-relaxed">
                 Refer a client and earn 5% of the total project cost when it
                 completes. Anyone can refer. We bank transfer the fee directly
                 to you.
@@ -274,7 +274,7 @@ export default function RootPage() {
               <p className="font-semibold text-xl text-muted-foreground tracking-tighter">
                 It&apos;s knowing where to start.
               </p>
-              <p className="mt-3 max-w-xs text-muted-foreground text-sm leading-relaxed">
+              <p className="mt-3 max-w-xs text-balance text-muted-foreground text-sm leading-relaxed">
                 We build AI agents and ship AI-native software for a living. One honest 30-minute audit before you spend a dollar on the wrong thing.
               </p>
             </div>

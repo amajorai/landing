@@ -6,6 +6,7 @@ import type { TocHeading } from "@/components/content/TableOfContents";
 import { TableOfContents } from "@/components/content/TableOfContents";
 import {
   Drawer,
+  DrawerBody,
   DrawerContent,
   DrawerHeader,
   DrawerTitle,
@@ -23,7 +24,9 @@ export function PageToc({ headings }: { headings: TocHeading[] }) {
       window.history.replaceState(null, "", `#${id}`);
       const timer = setTimeout(() => {
         const el = document.getElementById(id);
-        if (!el) return;
+        if (!el) {
+          return;
+        }
         const top = el.getBoundingClientRect().top + window.scrollY - 96;
         window.scrollTo({ top, behavior: "smooth" });
       }, 350);
@@ -31,7 +34,9 @@ export function PageToc({ headings }: { headings: TocHeading[] }) {
     }
   }, [open]);
 
-  if (headings.length === 0) return null;
+  if (headings.length === 0) {
+    return null;
+  }
 
   return (
     <>
@@ -52,20 +57,22 @@ export function PageToc({ headings }: { headings: TocHeading[] }) {
               <span className="sr-only">Page sections</span>
             </button>
           </DrawerTrigger>
-          <DrawerContent className="w-72 overflow-y-auto">
+          {/* Full height on the right edge, above the button and the site's docks; only the list scrolls */}
+          <DrawerContent className="z-[240]" overlayClassName="z-[240]">
             <DrawerHeader>
               <DrawerTitle>Contents</DrawerTitle>
             </DrawerHeader>
-            <div className="px-4 pb-4">
+            <DrawerBody className="px-4 pb-4">
               <TableOfContents
                 alwaysExpanded
+                className="max-h-none overflow-visible"
                 headings={headings}
                 onItemClick={(id) => {
                   pendingId.current = id;
                   setOpen(false);
                 }}
               />
-            </div>
+            </DrawerBody>
           </DrawerContent>
         </Drawer>
       </div>

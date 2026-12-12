@@ -75,16 +75,27 @@ function CommandDialog({
         open={props.open}
       >
         <DrawerContent
-          className={cn("z-[240] p-2 pt-0 outline-none", className)}
+          // No handle above the search box: the box fills the card, flush
+          // with its edges on all four sides.
+          className={cn(
+            "z-[240] p-(--drawer-gap) outline-none data-[vaul-drawer-direction=bottom]:pb-[calc(var(--drawer-gap)+var(--drawer-safe-bottom))]",
+            className
+          )}
           onOpenAutoFocus={focusDrawer}
           overlayClassName="z-[240]"
+          showHandle={false}
         >
           <DrawerTitle className="sr-only">{title}</DrawerTitle>
           <DrawerDescription className="sr-only">
             {description}
           </DrawerDescription>
+          {/* The card is capped at half the screen: the search box stays
+              pinned and the results scroll, whatever wraps them inside. */}
           <Command
-            className={cn("overflow-hidden", commandClassName)}
+            className={cn(
+              "min-h-0 flex-1 overflow-hidden *:data-[slot=command-input-wrapper]:shrink-0 [&_[cmdk-list-sizer]>[data-orientation]]:max-h-none [&_[cmdk-list-sizer]>[data-orientation]]:min-h-0 [&_[cmdk-list-sizer]>[data-orientation]]:flex-1 [&_[cmdk-list-sizer]>[data-orientation]]:overscroll-contain [&_[cmdk-list-sizer]]:flex [&_[cmdk-list-sizer]]:min-h-0 [&_[cmdk-list-sizer]]:flex-1 [&_[cmdk-list-sizer]]:flex-col [&_[data-slot=command-list]]:flex [&_[data-slot=command-list]]:max-h-none [&_[data-slot=command-list]]:min-h-0 [&_[data-slot=command-list]]:flex-1 [&_[data-slot=command-list]]:flex-col",
+              commandClassName
+            )}
             filter={filter}
           >
             {children}
@@ -145,7 +156,7 @@ function CommandList({
   return (
     <CommandPrimitive.List
       className={cn(
-        "no-scrollbar max-h-72 scroll-py-1 overflow-y-auto overflow-x-hidden outline-none",
+        "no-scrollbar max-h-72 scroll-py-1 overflow-y-auto overflow-x-hidden overscroll-contain outline-none",
         className
       )}
       data-slot="command-list"

@@ -1,8 +1,9 @@
+import { ArrowUpRight } from "lucide-react";
 import { type ProductStatus, STATUS_LABEL } from "@/lib/status";
 import { cn } from "@/lib/utils";
 
 // Fill, dot and text tone per status. No border: the tinted fill carries it.
-// A status without a ring has a still dot: nothing is out yet to pulse for.
+// A status without a ring has a still dot.
 const TONE: Record<
   ProductStatus,
   { fill: string; text: string; dot: string; ring?: string }
@@ -18,11 +19,6 @@ const TONE: Record<
     text: "text-emerald-800 dark:text-emerald-200",
     dot: "bg-emerald-500 dark:bg-emerald-400",
     ring: "bg-emerald-500/50 dark:bg-emerald-400/50",
-  },
-  soon: {
-    fill: "bg-zinc-500/12 dark:bg-zinc-400/14",
-    text: "text-zinc-700 dark:text-zinc-300",
-    dot: "bg-zinc-400 dark:bg-zinc-500",
   },
   preview: {
     fill: "bg-amber-500/14 dark:bg-amber-400/14",
@@ -88,5 +84,35 @@ export function StatusPill({
         </>
       ) : null}
     </span>
+  );
+}
+
+export interface PillLink {
+  href: string;
+  label: string;
+}
+
+/**
+ * Same size as the status pill, but a plain link: for a live product that
+ * needs no status, it says where the product is.
+ */
+export function LinkPill({
+  href,
+  label,
+  className,
+}: PillLink & { className?: string }) {
+  return (
+    <a
+      className={cn(
+        "inline-flex h-6 shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-zinc-500/12 px-2.5 font-medium text-xs text-zinc-700 leading-none tracking-normal outline-none transition-colors hover:bg-zinc-500/20 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring dark:bg-zinc-400/14 dark:text-zinc-300 dark:hover:bg-zinc-400/22",
+        className
+      )}
+      href={href}
+      rel="noopener noreferrer"
+      target="_blank"
+    >
+      {label}
+      <ArrowUpRight aria-hidden className="size-3" />
+    </a>
   );
 }

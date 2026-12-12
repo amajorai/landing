@@ -7,6 +7,7 @@ import {
   AgencySection,
   CellLabel,
 } from "@/components/company/agency-kit";
+import { KeyStaff } from "@/components/company/key-staff";
 import { ProductLogo, type ProductLogoName } from "@/components/product-logo";
 import TeamSection from "@/components/team";
 import { Button } from "@/components/ui/button";
@@ -34,11 +35,6 @@ const NAME = [
     label: "A setup",
     title: "A major what?",
     line: "Say it out loud. The name is a sentence that asks you to finish it. A major product, a major shift. Our work fills the blank.",
-  },
-  {
-    label: "A key",
-    title: "The key, not the sound",
-    line: "In music, A major sets the key every instrument plays in. We build the layer everything else resolves to.",
   },
   {
     label: "A domain",
@@ -85,12 +81,22 @@ export default function AboutPage() {
           </>
         }
         lead="A Singapore software company, founded in 2026. We ship our own products and build software for other teams."
-        line1="We are A Major."
+        line1={"We are A\u00a0Major."}
         line2="A software company for the agent era."
+        strip={[
+          {
+            label: "Shipping",
+            value: "4 products",
+            note: "Ryu, Backstage, Alchemy, Update Night",
+            lit: true,
+          },
+          { label: "Founded", value: "2026", note: "A\u00a0Major Pte. Ltd." },
+          { label: "Based in", value: "Singapore", note: "Founder-led" },
+        ]}
       />
 
-      <AgencySection cols={3} id="about" title="Who we are">
-        <AgencyCell className="space-y-4" wide>
+      <AgencySection id="about" title="Who we are">
+        <AgencyCell className="space-y-4">
           <p className="text-muted-foreground">
             We make <ProductLink {...ryu} />, <ProductLink {...backstage} />,{" "}
             <ProductLink {...alchemy} /> and <ProductLink {...updateNight} />.
@@ -101,39 +107,40 @@ export default function AboutPage() {
               className="font-semibold text-accent-foreground underline-offset-2 hover:underline"
               href="/agency"
             >
-              A Major Agency
+              {"A\u00a0Major Agency"}
             </Link>{" "}
             builds websites, apps and AI agents for Singapore businesses and
             funded startups. It pays for the products and tests them in real
             work.
           </p>
         </AgencyCell>
-        {[
-          { label: "Founded", value: "2026" },
-          { label: "Based in", value: "Singapore" },
-          { label: "Founder", value: "Jia Wei Ng" },
-        ].map((fact) => (
-          <AgencyCell key={fact.label}>
-            <CellLabel>{fact.label}</CellLabel>
-            <p className="font-medium text-3xl tracking-tighter">
-              {fact.value}
-            </p>
-          </AgencyCell>
-        ))}
       </AgencySection>
 
-      <AgencySection cols={3} title="Why the name">
-        {NAME.map((item) => (
-          <AgencyCell key={item.label}>
-            <CellLabel>{item.label}</CellLabel>
-            <p className="font-medium text-xl tracking-tighter">
-              {item.title}
-            </p>
-            <p className="mt-3 text-muted-foreground text-sm leading-relaxed">
-              {item.line}
-            </p>
-          </AgencyCell>
-        ))}
+      <AgencySection cols={2} title="Why the name">
+        <AgencyCell>
+          <CellLabel>A key</CellLabel>
+          <p className="font-medium text-xl tracking-tighter">
+            The key, not the sound
+          </p>
+          <p className="mt-3 max-w-sm text-muted-foreground text-sm leading-relaxed">
+            In music, A major sets the key every instrument plays in. We build
+            the layer everything else resolves to.
+          </p>
+          <KeyStaff className="mt-8" compact />
+        </AgencyCell>
+        <div className="grid">
+          {NAME.map((item) => (
+            <AgencyCell key={item.label}>
+              <CellLabel>{item.label}</CellLabel>
+              <p className="font-medium text-xl tracking-tighter">
+                {item.title}
+              </p>
+              <p className="mt-3 text-muted-foreground text-sm leading-relaxed">
+                {item.line}
+              </p>
+            </AgencyCell>
+          ))}
+        </div>
       </AgencySection>
 
       <TeamSection />

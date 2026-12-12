@@ -14,7 +14,6 @@ import { STATUS_LABEL } from "@/lib/status";
 import {
   UPDATENIGHT_PITCH,
   UPDATENIGHT_SITE_URL,
-  UPDATENIGHT_STATUS_KIND,
   UPDATENIGHT_URL,
 } from "@/lib/updatenight";
 
@@ -243,7 +242,6 @@ const updateNightSchema = {
   url: UPDATENIGHT_SITE_URL,
   sameAs: [UPDATENIGHT_URL],
   operatingSystem: "Web",
-  releaseNotes: STATUS_LABEL[UPDATENIGHT_STATUS_KIND],
   author: {
     "@type": "Organization",
     name: "A Major",

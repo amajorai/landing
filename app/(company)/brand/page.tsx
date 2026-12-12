@@ -14,11 +14,7 @@ import {
 import { generateMetadata as genMeta } from "@/lib/metadata";
 import { RYU_SHORT, RYU_STATUS_KIND, RYU_URL } from "@/lib/ryu";
 import type { ProductStatus } from "@/lib/status";
-import {
-  UPDATENIGHT_PAGE,
-  UPDATENIGHT_SHORT,
-  UPDATENIGHT_STATUS_KIND,
-} from "@/lib/updatenight";
+import { UPDATENIGHT_SHORT } from "@/lib/updatenight";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = genMeta({
@@ -122,7 +118,7 @@ const MARKS: Asset[] = [
 const PRODUCTS: {
   name: string;
   line: string;
-  status: ProductStatus;
+  status?: ProductStatus;
   statusNote?: string;
   logo: string;
   surface: string;
@@ -166,7 +162,6 @@ const PRODUCTS: {
   {
     name: "Update Night",
     line: UPDATENIGHT_SHORT,
-    status: UPDATENIGHT_STATUS_KIND,
     logo: "/brand/updatenight-logo.svg",
     surface: "bg-[#e4e8f4]",
     files: [
@@ -177,6 +172,13 @@ const PRODUCTS: {
     kit: "https://app.updatenight.com/brand",
   },
 ];
+
+const TYPE_WEIGHTS = [
+  { name: "Regular", value: 400, className: "font-normal" },
+  { name: "Medium", value: 500, className: "font-medium" },
+  { name: "Semibold", value: 600, className: "font-semibold" },
+  { name: "Bold", value: 700, className: "font-bold" },
+] as const;
 
 const ACCENT_STOPS = [
   "oklch(0.831 0.139 72)",
@@ -301,7 +303,7 @@ export default function BrandPage() {
           </div>
         }
         display
-        lead="Everything you need to show A Major right. Free for press, partners and friends."
+        lead="Everything you need to show A&nbsp;Major right. Free for press, partners and friends."
         title="Brand kit"
       />
       <div className="relative z-10 -mt-6 flex flex-wrap items-center gap-x-4 gap-y-3 px-6 pb-4 sm:px-10">
@@ -364,10 +366,12 @@ export default function BrandPage() {
                 <div className="flex grow flex-col px-3 pt-4 pb-2">
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
                     <p className="font-medium tracking-tight">{product.name}</p>
-                    <StatusPill
-                      note={product.statusNote}
-                      status={product.status}
-                    />
+                    {product.status ? (
+                      <StatusPill
+                        note={product.statusNote}
+                        status={product.status}
+                      />
+                    ) : null}
                   </div>
                   <p className="mt-2 text-muted-foreground text-sm leading-relaxed">
                     {product.line}
@@ -476,7 +480,7 @@ export default function BrandPage() {
               Aa
             </p>
             <div className="mt-8">
-              <p className="font-medium text-xl tracking-tight">Geist</p>
+              <p className="font-medium text-xl tracking-tight">Allo Round</p>
               <p className="mt-1 text-background/70 text-sm">
                 Interface, headings and body text. Medium for headings, regular
                 for reading.
@@ -484,16 +488,31 @@ export default function BrandPage() {
             </div>
           </div>
           <div className="flex flex-col justify-between rounded-3xl bg-foreground/[0.04] p-6 sm:p-8 dark:bg-white/[0.05]">
-            <p className="font-display text-[7rem] leading-none tracking-tight">
-              A<span className="italic">a</span>
-            </p>
+            <ul className="text-3xl leading-[1.2] tracking-tight sm:text-4xl">
+              {TYPE_WEIGHTS.map((weight) => (
+                <li
+                  className="flex items-baseline justify-between gap-4"
+                  key={weight.value}
+                >
+                  <span className={weight.className}>{weight.name}</span>
+                  <span className="text-muted-foreground text-sm tabular-nums tracking-normal">
+                    {weight.value}
+                  </span>
+                </li>
+              ))}
+            </ul>
             <div className="mt-8">
-              <p className="font-display text-3xl tracking-tight">
-                Instrument Serif
-              </p>
+              <p className="font-medium text-xl tracking-tight">Four weights</p>
               <p className="mt-1 text-muted-foreground text-sm">
-                Display only: big story headlines and pull quotes, often in
-                italic.
+                Allo by Josh Puckett, free under the SIL Open Font License:{" "}
+                <a
+                  className="text-foreground underline underline-offset-4"
+                  href="https://allo.joshpuckett.me/"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  allo.joshpuckett.me
+                </a>
               </p>
             </div>
           </div>

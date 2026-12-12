@@ -12,13 +12,8 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import type { TocHeading } from "@/components/content/TableOfContents";
+import { FaqAccordion } from "@/components/faq-accordion";
 import { ServiceLogo } from "@/components/services/service-logo";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
 import { FadeIn } from "@/components/ui/fade-in";
 import { PageHeader } from "@/components/ui/page-header";
 import { PageToc } from "@/components/ui/page-toc";
@@ -396,7 +391,7 @@ export function TechPageLayout({ service }: TechPageLayoutProps) {
             line1={service.name}
             line2={service.tagline}
             tag={
-              <span className="relative -top-px inline-block rounded-full border border-border px-2 py-0.5 align-middle font-normal text-muted-foreground text-xs">
+              <span className="relative -top-px inline-block rounded-full border border-border px-2 py-0.5 align-middle font-normal text-muted-foreground text-xs tracking-normal">
                 {categoryLabel[service.category] ?? service.category}
               </span>
             }
@@ -628,28 +623,12 @@ export function TechPageLayout({ service }: TechPageLayoutProps) {
             </h2>
             <div className="border-border border-y border-dashed">
               <div className="px-6 py-6">
-                <Accordion className="w-full" collapsible type="single">
-                  {service.faq.map((item, i) => (
-                    <div className="group" key={i}>
-                      <AccordionItem
-                        className="border-none px-0 py-1"
-                        value={`faq-${i}`}
-                      >
-                        <AccordionTrigger className="cursor-pointer font-semibold text-base hover:no-underline">
-                          {item.question}
-                        </AccordionTrigger>
-                        <AccordionContent>
-                          <p className="text-muted-foreground text-sm leading-relaxed">
-                            {item.answer}
-                          </p>
-                        </AccordionContent>
-                      </AccordionItem>
-                      {i < service.faq!.length - 1 && (
-                        <hr className="border-dashed" />
-                      )}
-                    </div>
-                  ))}
-                </Accordion>
+                <FaqAccordion
+                  items={service.faq.map((item, i) => ({
+                    id: `faq-${i}`,
+                    ...item,
+                  }))}
+                />
               </div>
             </div>
           </section>

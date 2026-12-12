@@ -108,9 +108,27 @@ export default function ManifestoPage() {
   return (
     <>
       <AgencyHero
-        lead="A Major exists because the status quo is broken. This is what we stand for, and what you can hold us to."
+        lead="A Major exists because the status quo is broken. This is what we stand for, and what you can hold us to."
         line1="AI should work for you."
         line2="Your data belongs to you. Your tools are your choice."
+        strip={[
+          {
+            label: "Your data",
+            value: "Local by default",
+            note: "Deleted means gone",
+            lit: true,
+          },
+          {
+            label: "Your tools",
+            value: "Any AI provider",
+            note: "Local, cloud or your own keys",
+          },
+          {
+            label: "Your work",
+            value: "Export everything",
+            note: "No lock-in",
+          },
+        ]}
       />
 
       <AgencySection

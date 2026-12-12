@@ -57,7 +57,7 @@ export function PageToc({ headings }: { headings: TocHeading[] }) {
               <span className="sr-only">Page sections</span>
             </button>
           </DrawerTrigger>
-          {/* Above the button and the site's docks; the list scrolls inside the card */}
+          {/* Full height on the right edge, above the button and the site's docks; only the list scrolls */}
           <DrawerContent className="z-[240]" overlayClassName="z-[240]">
             <DrawerHeader>
               <DrawerTitle>Contents</DrawerTitle>
@@ -65,6 +65,7 @@ export function PageToc({ headings }: { headings: TocHeading[] }) {
             <DrawerBody className="px-4 pb-4">
               <TableOfContents
                 alwaysExpanded
+                className="max-h-none overflow-visible"
                 headings={headings}
                 onItemClick={(id) => {
                   pendingId.current = id;

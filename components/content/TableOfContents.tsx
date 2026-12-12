@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo } from "react";
 import { useActiveHeading } from "@/hooks/use-active-heading";
+import { cn } from "@/lib/utils";
 
 export interface TocHeading {
   id: string;
@@ -87,10 +88,13 @@ function TOCItemLink({
 export function TableOfContents({
   headings,
   alwaysExpanded = false,
+  className,
   onItemClick,
 }: {
   headings: TocHeading[];
   alwaysExpanded?: boolean;
+  /** Overrides for the list, e.g. to let a drawer body do the scrolling. */
+  className?: string;
   onItemClick?: (id: string) => void;
 }) {
   const headingIds = useMemo(() => headings.map((h) => h.id), [headings]);
@@ -100,7 +104,11 @@ export function TableOfContents({
 
   return (
     <nav
-      className={`group max-h-[75vh] w-full overflow-y-auto pr-10 ${alwaysExpanded ? "always-expanded" : ""}`}
+      className={cn(
+        "group max-h-[75vh] w-full overflow-y-auto pr-10",
+        alwaysExpanded && "always-expanded",
+        className
+      )}
     >
       <div className="flex flex-col gap-1">
         {headings.map((heading) => (

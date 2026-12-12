@@ -65,7 +65,10 @@ function DrawerContent({
           // every screen edge (8px on phones, 12px from md up) plus the
           // home-indicator safe area at the bottom, all four corners rounded.
           // The element itself stays flush, so Vaul's slide and drag are as before.
-          "group/drawer-content fixed z-50 flex h-auto flex-col bg-transparent p-4 text-sm [--drawer-gap:8px] [--drawer-safe-bottom:env(safe-area-inset-bottom)] before:absolute before:inset-x-(--drawer-gap) before:top-(--drawer-gap) before:bottom-[calc(var(--drawer-gap)+var(--drawer-safe-bottom))] before:-z-10 before:rounded-4xl before:border before:border-border before:bg-popover before:shadow-xl data-[vaul-drawer-direction=bottom]:inset-x-0 data-[vaul-drawer-direction=top]:inset-x-0 data-[vaul-drawer-direction=left]:inset-y-0 data-[vaul-drawer-direction=right]:inset-y-0 data-[vaul-drawer-direction=top]:top-0 data-[vaul-drawer-direction=right]:right-0 data-[vaul-drawer-direction=bottom]:bottom-0 data-[vaul-drawer-direction=left]:left-0 data-[vaul-drawer-direction=bottom]:mt-24 data-[vaul-drawer-direction=top]:mb-24 data-[vaul-drawer-direction=bottom]:max-h-[80vh] data-[vaul-drawer-direction=top]:max-h-[80vh] data-[vaul-drawer-direction=left]:w-3/4 data-[vaul-drawer-direction=right]:w-3/4 data-[vaul-drawer-direction=bottom]:pb-[calc(1rem+var(--drawer-safe-bottom))] data-[vaul-drawer-direction=left]:pb-[calc(1rem+var(--drawer-safe-bottom))] data-[vaul-drawer-direction=right]:pb-[calc(1rem+var(--drawer-safe-bottom))] data-[vaul-drawer-direction=left]:sm:max-w-sm data-[vaul-drawer-direction=right]:sm:max-w-sm data-[vaul-drawer-direction=top]:[--drawer-safe-bottom:0px] md:[--drawer-gap:12px]",
+          // Never taller than half the screen (12 Dec rule): side drawers sit at
+          // the bottom of their edge, and the body scrolls inside the card
+          // (DrawerBody) while the handle, header and footer stay pinned.
+          "group/drawer-content fixed z-50 flex h-auto max-h-[50dvh] flex-col bg-transparent p-4 text-sm [--drawer-gap:8px] [--drawer-safe-bottom:env(safe-area-inset-bottom)] before:absolute before:inset-x-(--drawer-gap) before:top-(--drawer-gap) before:bottom-[calc(var(--drawer-gap)+var(--drawer-safe-bottom))] before:-z-10 before:rounded-4xl before:border before:border-border before:bg-popover before:shadow-xl data-[vaul-drawer-direction=bottom]:inset-x-0 data-[vaul-drawer-direction=top]:inset-x-0 data-[vaul-drawer-direction=top]:top-0 data-[vaul-drawer-direction=right]:right-0 data-[vaul-drawer-direction=bottom]:bottom-0 data-[vaul-drawer-direction=left]:bottom-0 data-[vaul-drawer-direction=right]:bottom-0 data-[vaul-drawer-direction=left]:left-0 data-[vaul-drawer-direction=bottom]:mt-24 data-[vaul-drawer-direction=top]:mb-24 data-[vaul-drawer-direction=left]:w-3/4 data-[vaul-drawer-direction=right]:w-3/4 data-[vaul-drawer-direction=bottom]:pb-[calc(1rem+var(--drawer-safe-bottom))] data-[vaul-drawer-direction=left]:pb-[calc(1rem+var(--drawer-safe-bottom))] data-[vaul-drawer-direction=right]:pb-[calc(1rem+var(--drawer-safe-bottom))] data-[vaul-drawer-direction=left]:sm:max-w-sm data-[vaul-drawer-direction=right]:sm:max-w-sm data-[vaul-drawer-direction=top]:[--drawer-safe-bottom:0px] md:[--drawer-gap:12px]",
           className
         )}
         data-slot="drawer-content"
@@ -84,7 +87,7 @@ function DrawerHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       className={cn(
-        "flex flex-col gap-0.5 p-4 group-data-[vaul-drawer-direction=bottom]/drawer-content:text-center group-data-[vaul-drawer-direction=top]/drawer-content:text-center md:gap-1.5 md:text-left",
+        "flex shrink-0 flex-col gap-0.5 p-4 group-data-[vaul-drawer-direction=bottom]/drawer-content:text-center group-data-[vaul-drawer-direction=top]/drawer-content:text-center md:gap-1.5 md:text-left",
         className
       )}
       data-slot="drawer-header"
@@ -93,10 +96,24 @@ function DrawerHeader({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
+/** The part of a drawer that scrolls; the handle, header and footer stay put. */
+function DrawerBody({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      className={cn(
+        "min-h-0 flex-1 overflow-y-auto overscroll-contain",
+        className
+      )}
+      data-slot="drawer-body"
+      {...props}
+    />
+  );
+}
+
 function DrawerFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
-      className={cn("mt-auto flex flex-col gap-2 p-4", className)}
+      className={cn("mt-auto flex shrink-0 flex-col gap-2 p-4", className)}
       data-slot="drawer-footer"
       {...props}
     />
@@ -140,6 +157,7 @@ export {
   DrawerClose,
   DrawerContent,
   DrawerHeader,
+  DrawerBody,
   DrawerFooter,
   DrawerTitle,
   DrawerDescription,

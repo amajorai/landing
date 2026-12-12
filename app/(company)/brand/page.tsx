@@ -1,10 +1,18 @@
-import { ArrowDown, ArrowUpRight, Check, Download, X } from "lucide-react";
+import { ArrowUpRight, Check, Download, X } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
+import type { ReactNode } from "react";
 import { Swatch } from "@/components/brand/swatch";
-import { Chapter, CompanyHero, CompanyPage } from "@/components/company/kit";
+import {
+  AgencyCell,
+  AgencyCta,
+  AgencyHero,
+  AgencySection,
+  CellLabel,
+} from "@/components/company/agency-kit";
 import { StatusPill } from "@/components/status-pill";
-import { FadeIn } from "@/components/ui/fade-in";
+import { Button } from "@/components/ui/button";
 import { ALCHEMY_SHORT, ALCHEMY_STATUS_KIND, ALCHEMY_URL } from "@/lib/alchemy";
 import {
   BACKSTAGE_SHORT,
@@ -237,329 +245,320 @@ function DownloadPill({
   );
 }
 
-function AssetGrid({ assets }: { assets: Asset[] }) {
+/** The preview plate inside a cell: the file on the surface it is made for. */
+function Preview({
+  surface,
+  children,
+}: {
+  surface: string;
+  children: ReactNode;
+}) {
   return (
-    <div className="grid gap-3 sm:grid-cols-2">
-      {assets.map((asset, i) => (
-        <FadeIn delay={(i % 2) * 0.06} key={asset.file}>
-          <div className="flex h-full flex-col rounded-3xl bg-foreground/[0.04] p-3 dark:bg-white/[0.05]">
-            <div
-              className={cn(
-                "flex aspect-[16/10] items-center justify-center rounded-[1.25rem]",
-                asset.surface
-              )}
-            >
-              <Image
-                alt={asset.name}
-                className={asset.preview}
-                height={asset.height}
-                src={`/brand/${asset.file}.svg`}
-                unoptimized
-                width={asset.width}
-              />
-            </div>
-            <div className="flex flex-wrap items-center justify-between gap-3 px-3 pt-4 pb-2">
-              <div>
-                <p className="font-medium text-sm">{asset.name}</p>
-                <p className="text-muted-foreground text-xs">{asset.use}</p>
-              </div>
-              <div className="flex gap-1.5">
-                <DownloadPill href={`/brand/${asset.file}.svg`} label="SVG" />
-                <DownloadPill href={`/brand/${asset.file}.png`} label="PNG" />
-              </div>
-            </div>
-          </div>
-        </FadeIn>
-      ))}
+    <div
+      className={cn(
+        "flex aspect-[16/10] items-center justify-center rounded-2xl",
+        surface
+      )}
+    >
+      {children}
     </div>
   );
 }
 
+function AssetCells({ assets }: { assets: Asset[] }) {
+  return assets.map((asset) => (
+    <AgencyCell className="flex flex-col" key={asset.file}>
+      <Preview surface={asset.surface}>
+        <Image
+          alt={asset.name}
+          className={asset.preview}
+          height={asset.height}
+          src={`/brand/${asset.file}.svg`}
+          unoptimized
+          width={asset.width}
+        />
+      </Preview>
+      <div className="mt-5 flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <CellLabel>{asset.use}</CellLabel>
+          <p className="-mt-1 font-medium text-lg tracking-tighter">
+            {asset.name}
+          </p>
+        </div>
+        <div className="flex gap-1.5">
+          <DownloadPill href={`/brand/${asset.file}.svg`} label="SVG" />
+          <DownloadPill href={`/brand/${asset.file}.png`} label="PNG" />
+        </div>
+      </div>
+    </AgencyCell>
+  ));
+}
+
+function external(href: string) {
+  return href.startsWith("http")
+    ? { rel: "noopener noreferrer", target: "_blank" }
+    : {};
+}
+
 export default function BrandPage() {
   return (
-    <CompanyPage>
-      <CompanyHero
-        accent="Logos, colour and type."
-        art={
-          <div className="grid grid-cols-2 gap-3">
-            <Image
-              alt=""
-              className="size-28 rounded-[1.75rem]"
-              height={112}
-              src="/brand/amajor-tile-black.svg"
-              unoptimized
-              width={112}
-            />
-            <div className="am-accent size-28 rounded-[1.75rem]" />
-            <div className="size-28 rounded-[1.75rem] bg-[#B497CF]" />
-            <Image
-              alt=""
-              className="size-28 rounded-[1.75rem] bg-white"
-              height={112}
-              src="/brand/amajor-tile-white.svg"
-              unoptimized
-              width={112}
-            />
-          </div>
+    <>
+      <AgencyHero
+        actions={
+          <>
+            <Button asChild className="!py-0 !h-9 rounded-full px-4" size="lg">
+              <a download href={KIT_ZIP}>
+                <Download className="size-4" />
+                Download everything
+              </a>
+            </Button>
+            <Link
+              className="text-muted-foreground text-sm transition-colors hover:text-foreground"
+              href="/story"
+            >
+              Read the brand story
+            </Link>
+          </>
         }
-        display
-        lead="Everything you need to show A&nbsp;Major right. Free for press, partners and friends."
-        title="Brand kit"
+        lead={
+          "Everything you need to show A Major right. Free for press, partners and friends."
+        }
+        line1="Brand kit"
+        line2="Logos, colour and type."
+        strip={[
+          {
+            label: "One zip",
+            value: "Every file",
+            note: "SVG and PNG, plus the rules",
+            lit: true,
+          },
+          {
+            label: "Typeface",
+            value: "Allo Round",
+            note: "Free under the SIL OFL",
+          },
+          {
+            label: "Colour",
+            value: "Ink and paper",
+            note: "Dither lavender, 2026 accent",
+          },
+        ]}
       />
-      <div className="relative z-10 -mt-6 flex flex-wrap items-center gap-x-4 gap-y-3 px-6 pb-4 sm:px-10">
-        <a
-          className="inline-flex h-10 items-center gap-2 rounded-full bg-foreground px-5 font-medium text-background text-sm transition-opacity hover:opacity-85"
-          download
-          href={KIT_ZIP}
-        >
-          <Download className="size-4" />
-          Download everything
-        </a>
-        <p className="text-muted-foreground text-sm">
-          One zip: every logo as SVG and PNG, plus the rules.
-        </p>
-      </div>
 
-      <Chapter
-        display
-        index={1}
+      <AgencySection
+        cols={2}
         intro="The mark and the name together. Reach for this one first."
         title="The logo"
       >
-        <AssetGrid assets={LOGOS} />
-      </Chapter>
+        <AssetCells assets={LOGOS} />
+      </AgencySection>
 
-      <Chapter
-        display
-        index={2}
+      <AgencySection
+        cols={2}
         intro="A star for the A, an open fold for the M. Use it alone where space is tight."
         title="The mark"
       >
-        <AssetGrid assets={MARKS} />
-      </Chapter>
+        <AssetCells assets={MARKS} />
+      </AgencySection>
 
-      <Chapter
-        display
-        index={3}
+      <AgencySection
+        cols={2}
         intro="Each product keeps its full kit on its own site, at /brand."
         title="Products"
       >
-        <div className="grid gap-3 md:grid-cols-2">
-          {PRODUCTS.map((product, i) => (
-            <FadeIn delay={i * 0.06} key={product.name}>
-              <div className="flex h-full flex-col rounded-3xl bg-foreground/[0.04] p-3 dark:bg-white/[0.05]">
-                <div
-                  className={cn(
-                    "flex aspect-[16/10] items-center justify-center rounded-[1.25rem]",
-                    product.surface
-                  )}
-                >
-                  <Image
-                    alt={`${product.name} logo`}
-                    className="size-20 rounded-[1.25rem] object-contain"
-                    height={80}
-                    src={product.logo}
-                    unoptimized
-                    width={80}
-                  />
-                </div>
-                <div className="flex grow flex-col px-3 pt-4 pb-2">
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-                    <p className="font-medium tracking-tight">{product.name}</p>
-                    {product.status ? (
-                      <StatusPill
-                        note={product.statusNote}
-                        status={product.status}
-                      />
-                    ) : null}
-                  </div>
-                  <p className="mt-2 text-muted-foreground text-sm leading-relaxed">
-                    {product.line}
-                  </p>
-                  {product.kit && (
-                    <a
-                      className="mt-3 inline-flex w-fit items-center gap-1 font-medium text-foreground text-xs underline-offset-4 hover:underline"
-                      href={product.kit}
-                      {...(product.kit.startsWith("http")
-                        ? { rel: "noopener noreferrer", target: "_blank" }
-                        : {})}
-                    >
-                      {product.kit.startsWith("http")
-                        ? `Full kit on ${new URL(product.kit).host}/brand`
-                        : "See the full kit"}
-                      {product.kit.startsWith("http") ? (
-                        <ArrowUpRight className="size-3.5" />
-                      ) : (
-                        <ArrowDown className="size-3.5" />
-                      )}
-                    </a>
-                  )}
-                  <div className="mt-auto flex flex-wrap items-center gap-1.5 pt-4">
-                    {product.files.map((file) => (
-                      <DownloadPill
-                        href={file.href}
-                        key={file.href}
-                        label={file.label}
-                      />
-                    ))}
-                    <a
-                      className="ml-auto inline-flex h-8 items-center gap-1 font-medium text-muted-foreground text-xs transition-colors hover:text-foreground"
-                      href={product.site.href}
-                      {...(product.site.href.startsWith("http")
-                        ? { rel: "noopener noreferrer", target: "_blank" }
-                        : {})}
-                    >
-                      {product.site.label}
-                      <ArrowUpRight className="size-3.5" />
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </FadeIn>
-          ))}
-        </div>
-      </Chapter>
+        {PRODUCTS.map((product) => (
+          <AgencyCell className="flex flex-col" key={product.name}>
+            <Preview surface={product.surface}>
+              <Image
+                alt={`${product.name} logo`}
+                className="size-20 rounded-[1.25rem] object-contain"
+                height={80}
+                src={product.logo}
+                unoptimized
+                width={80}
+              />
+            </Preview>
+            <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2">
+              <p className="font-medium text-lg tracking-tighter">
+                {product.name}
+              </p>
+              {product.status ? (
+                <StatusPill note={product.statusNote} status={product.status} />
+              ) : null}
+            </div>
+            <p className="mt-2 text-muted-foreground text-sm leading-relaxed">
+              {product.line}
+            </p>
+            {product.kit ? (
+              <a
+                className="mt-3 inline-flex w-fit items-center gap-1 font-medium text-foreground text-xs underline-offset-4 hover:underline"
+                href={product.kit}
+                {...external(product.kit)}
+              >
+                {`Full kit on ${new URL(product.kit).host}/brand`}
+                <ArrowUpRight className="size-3.5" />
+              </a>
+            ) : null}
+            <div className="mt-auto flex flex-wrap items-center gap-1.5 pt-5">
+              {product.files.map((file) => (
+                <DownloadPill
+                  href={file.href}
+                  key={file.href}
+                  label={file.label}
+                />
+              ))}
+              <a
+                className="ml-auto inline-flex h-8 items-center gap-1 font-medium text-muted-foreground text-xs transition-colors hover:text-foreground"
+                href={product.site.href}
+                {...external(product.site.href)}
+              >
+                {product.site.label}
+                <ArrowUpRight className="size-3.5" />
+              </a>
+            </div>
+          </AgencyCell>
+        ))}
+      </AgencySection>
 
-      <Chapter
-        display
-        index={4}
+      <AgencySection
+        cols={3}
         intro="Ink and paper carry the brand. The dither lavender sets the mood. The accent is for moments, never for body text."
         title="Colour"
       >
-        <div className="grid gap-3 rounded-[2rem] bg-foreground/[0.04] p-3 sm:grid-cols-3 dark:bg-white/[0.05]">
+        <AgencyCell>
           <Swatch
+            className="w-full"
             dark
             name="Ink"
             note="Text, marks, buttons"
             style={{ background: "#09090B" }}
             value="#09090B"
           />
+        </AgencyCell>
+        <AgencyCell>
           <Swatch
+            className="w-full ring-1 ring-black/5 ring-inset"
             name="Paper"
             note="Backgrounds"
             style={{ background: "#FFFFFF" }}
             value="#FFFFFF"
           />
+        </AgencyCell>
+        <AgencyCell>
           <Swatch
+            className="w-full"
             name="Dither"
             note="The pixel field behind the home page"
             style={{ background: "#B497CF" }}
             value="#B497CF"
           />
-        </div>
-        <FadeIn>
-          <div className="mt-3 rounded-3xl bg-foreground/[0.04] p-3 dark:bg-white/[0.05]">
-            <div className="am-accent am-accent-cta h-36 rounded-[1.25rem]" />
-            <div className="flex flex-wrap items-center justify-between gap-3 px-3 pt-4 pb-2">
-              <div>
-                <p className="font-medium text-sm">2026 accent</p>
-                <p className="text-muted-foreground text-xs">
-                  On small elements, show it large and let it drift so only two
-                  or three colours are in view.
-                </p>
-              </div>
-              <div className="flex gap-1">
-                {ACCENT_STOPS.map((stop) => (
-                  <span
-                    className="size-5 rounded-full"
-                    key={stop}
-                    style={{ background: stop }}
-                    title={stop}
-                  />
-                ))}
-              </div>
-            </div>
-          </div>
-        </FadeIn>
-      </Chapter>
-
-      <Chapter display index={5} title="Type">
-        <div className="grid gap-3 md:grid-cols-2">
-          <div className="flex flex-col justify-between rounded-3xl bg-foreground p-6 text-background sm:p-8">
-            <p className="font-medium text-[7rem] leading-none tracking-tighter">
-              Aa
-            </p>
-            <div className="mt-8">
-              <p className="font-medium text-xl tracking-tight">Allo Round</p>
-              <p className="mt-1 text-background/70 text-sm">
-                Interface, headings and body text. Medium for headings, regular
-                for reading.
+        </AgencyCell>
+        <AgencyCell wide>
+          <div className="am-accent am-accent-cta h-36 rounded-2xl" />
+          <div className="mt-5 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <CellLabel>2026 accent</CellLabel>
+              <p className="-mt-1 max-w-md text-muted-foreground text-sm leading-relaxed">
+                On small elements, show it large and let it drift so only two or
+                three colours are in view.
               </p>
             </div>
-          </div>
-          <div className="flex flex-col justify-between rounded-3xl bg-foreground/[0.04] p-6 sm:p-8 dark:bg-white/[0.05]">
-            <ul className="text-3xl leading-[1.2] tracking-tight sm:text-4xl">
-              {TYPE_WEIGHTS.map((weight) => (
-                <li
-                  className="flex items-baseline justify-between gap-4"
-                  key={weight.value}
-                >
-                  <span className={weight.className}>{weight.name}</span>
-                  <span className="text-muted-foreground text-sm tabular-nums tracking-normal">
-                    {weight.value}
-                  </span>
-                </li>
+            <div className="flex gap-1">
+              {ACCENT_STOPS.map((stop) => (
+                <span
+                  className="size-5 rounded-full"
+                  key={stop}
+                  style={{ background: stop }}
+                  title={stop}
+                />
               ))}
-            </ul>
-            <div className="mt-8">
-              <p className="font-medium text-xl tracking-tight">Four weights</p>
-              <p className="mt-1 text-muted-foreground text-sm">
-                Allo by Josh Puckett, free under the SIL Open Font License:{" "}
-                <a
-                  className="text-foreground underline underline-offset-4"
-                  href="https://allo.joshpuckett.me/"
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  allo.joshpuckett.me
-                </a>
-              </p>
             </div>
           </div>
-        </div>
-      </Chapter>
+        </AgencyCell>
+      </AgencySection>
 
-      <Chapter display index={6} title="Use it well">
-        <div className="grid gap-3 sm:grid-cols-2">
-          {RULES.map((rule) => (
-            <div
-              className="flex gap-4 rounded-3xl bg-foreground/[0.04] p-5 dark:bg-white/[0.05]"
-              key={rule.title}
-            >
-              <span
-                className={cn(
-                  "flex size-8 shrink-0 items-center justify-center rounded-full",
-                  rule.ok
-                    ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
-                    : "bg-rose-500/15 text-rose-700 dark:text-rose-300"
-                )}
+      <AgencySection cols={2} title="Type">
+        <AgencyCell className="flex flex-col justify-between">
+          <p className="font-medium text-[7rem] leading-none tracking-tighter">
+            Aa
+          </p>
+          <div className="mt-8">
+            <CellLabel>Typeface</CellLabel>
+            <p className="-mt-1 font-medium text-lg tracking-tighter">
+              Allo Round
+            </p>
+            <p className="mt-2 text-muted-foreground text-sm leading-relaxed">
+              Interface, headings and body text. Medium for headings, regular
+              for reading.
+            </p>
+          </div>
+        </AgencyCell>
+        <AgencyCell className="flex flex-col justify-between">
+          <ul className="text-3xl leading-[1.2] tracking-tight sm:text-4xl">
+            {TYPE_WEIGHTS.map((weight) => (
+              <li
+                className="flex items-baseline justify-between gap-4"
+                key={weight.value}
               >
-                {rule.ok ? (
-                  <Check className="size-4" />
-                ) : (
-                  <X className="size-4" />
-                )}
-              </span>
-              <div>
-                <p className="font-medium text-sm">{rule.title}</p>
-                <p className="mt-1 text-muted-foreground text-sm leading-relaxed">
-                  {rule.line}
-                </p>
-              </div>
+                <span className={weight.className}>{weight.name}</span>
+                <span className="text-muted-foreground text-sm tabular-nums tracking-normal">
+                  {weight.value}
+                </span>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-8">
+            <CellLabel>Four weights</CellLabel>
+            <p className="-mt-1 text-muted-foreground text-sm leading-relaxed">
+              Allo by Josh Puckett, free under the SIL Open Font License:{" "}
+              <a
+                className="text-foreground underline underline-offset-4"
+                href="https://allo.joshpuckett.me/"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                allo.joshpuckett.me
+              </a>
+            </p>
+          </div>
+        </AgencyCell>
+      </AgencySection>
+
+      <AgencySection cols={2} title="Use it well">
+        {RULES.map((rule) => (
+          <AgencyCell className="flex gap-4" key={rule.title}>
+            <span
+              className={cn(
+                "flex size-6 shrink-0 items-center justify-center rounded-full",
+                rule.ok
+                  ? "bg-green-500/15 text-green-600 dark:text-green-400"
+                  : "bg-rose-500/15 text-rose-600 dark:text-rose-400"
+              )}
+            >
+              {rule.ok ? (
+                <Check className="size-3.5" strokeWidth={3} />
+              ) : (
+                <X className="size-3.5" strokeWidth={3} />
+              )}
+            </span>
+            <div>
+              <p className="font-medium tracking-tight">{rule.title}</p>
+              <p className="mt-1 text-muted-foreground text-sm leading-relaxed">
+                {rule.line}
+              </p>
             </div>
-          ))}
-        </div>
-        <p className="mt-8 text-muted-foreground text-sm">
-          Need the source file, or not sure about a use? Email{" "}
-          <a
-            className="font-medium text-foreground underline underline-offset-4"
-            href="mailto:contact@amajor.ai"
-          >
-            contact@amajor.ai
-          </a>
-          .
-        </p>
-      </Chapter>
-    </CompanyPage>
+          </AgencyCell>
+        ))}
+      </AgencySection>
+
+      <AgencyCta
+        body="Need the source file, or not sure about a use? Email us."
+        title="Questions about the brand?"
+      >
+        <Button asChild className="!py-0 !h-9 rounded-full px-4" size="lg">
+          <a href="mailto:contact@amajor.ai">contact@amajor.ai</a>
+        </Button>
+      </AgencyCta>
+    </>
   );
 }

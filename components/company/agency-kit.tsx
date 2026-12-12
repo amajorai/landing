@@ -94,7 +94,7 @@ function HeroStrip({
                   />
                 ) : null}
               </div>
-              <p className="text-balance font-medium text-base leading-tight tracking-tight sm:text-lg">
+              <p className="text-balance font-medium text-base leading-tight tracking-tight [overflow-wrap:anywhere] sm:text-lg">
                 {cell.value}
               </p>
               {cell.note ? (
@@ -186,6 +186,7 @@ const COLS = {
   1: "",
   2: "sm:grid-cols-2",
   3: "sm:grid-cols-2 lg:grid-cols-3",
+  4: "sm:grid-cols-2 lg:grid-cols-4",
 } as const;
 
 /** A heading over a dashed grid. Cells draw their own right and bottom lines. */

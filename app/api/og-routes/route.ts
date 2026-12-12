@@ -11,11 +11,6 @@ export function GET() {
   const routes = [
     "/",
     "/blog",
-    "/products",
-    "/products/ryu",
-    "/products/backstage",
-    "/products/alchemy",
-    "/products/update-night",
     "/services",
     "/consultancy",
     "/compare",

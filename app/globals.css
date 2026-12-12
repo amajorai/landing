@@ -130,7 +130,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: "Allo Ext", var(--font-allo), ui-sans-serif, system-ui, sans-serif;
+  --font-sans:
+    "Allo Ext", var(--font-allo), ui-sans-serif, system-ui, sans-serif;
   /* Monospace is for code samples only. font-mono (labels, counters, keyboard
      hints) stays Allo; code blocks and inline code use font-code. */
   --font-mono: var(--font-sans);

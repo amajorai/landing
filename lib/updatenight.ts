@@ -14,8 +14,8 @@ export const UPDATENIGHT_LINK = {
 export const UPDATENIGHT_SHORT =
   "Show what you're building, see what others ship, find tools and stay up to date on AI.";
 
-// The page about Update Night on amajor.ai.
-export const UPDATENIGHT_PAGE = "/products/update-night";
+// Update Night's own landing page. Product cards open it in a new tab.
+export const UPDATENIGHT_SITE_URL = "https://updatenight.com";
 
 // Longer pitch for the product page. Every claim follows the live app's own
 // pages and navigation (directory, news, projects, people, challenges).

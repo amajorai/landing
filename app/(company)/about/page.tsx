@@ -1,292 +1,158 @@
-import { ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
-import { KeyStaff } from "@/components/company/key-staff";
 import {
-  Chapter,
-  CompanyCta,
-  CompanyHero,
-  CompanyPage,
-  Plate,
-  PlateWord,
-  StatRow,
-} from "@/components/company/kit";
-import { PRODUCT_PLATES } from "@/components/company/products";
-import { StatusPill } from "@/components/status-pill";
-import { FadeIn } from "@/components/ui/fade-in";
+  AgencyCell,
+  AgencyCta,
+  AgencyHero,
+  AgencySection,
+  CellLabel,
+} from "@/components/company/agency-kit";
+import { KeyStaff } from "@/components/company/key-staff";
+import { ProductLogo, type ProductLogoName } from "@/components/product-logo";
+import TeamSection from "@/components/team";
+import { Button } from "@/components/ui/button";
+import { ALCHEMY_URL } from "@/lib/alchemy";
+import { BACKSTAGE_URL } from "@/lib/backstage";
 import { getPage } from "@/lib/content";
 import { generatePageMetadata } from "@/lib/metadata";
-import { cn } from "@/lib/utils";
+import { RYU_URL } from "@/lib/ryu";
+import { UPDATENIGHT_SITE_URL } from "@/lib/updatenight";
 
 export function generateMetadata(): Metadata {
   const result = getPage("about");
   return result ? generatePageMetadata(result.page) : { title: "About" };
 }
 
-const CAREER = [
+const PRODUCTS: { name: string; logo: ProductLogoName; href: string }[] = [
+  { name: "Ryu", logo: "ryu", href: RYU_URL },
+  { name: "Backstage", logo: "backstage", href: BACKSTAGE_URL },
+  { name: "Alchemy", logo: "alchemy", href: ALCHEMY_URL },
+  { name: "Update Night", logo: "updatenight", href: UPDATENIGHT_SITE_URL },
+];
+
+const NAME = [
   {
-    org: "Base 7",
-    role: "Business Director, apps for clients across industries",
+    label: "A setup",
+    title: "A major what?",
+    line: "Say it out loud. The name is a sentence that asks you to finish it. A major product, a major shift. Our work fills the blank.",
   },
   {
-    org: "Better Age Solutions",
-    role: "Medicine delivery routing for Singapore's public hospitals",
-  },
-  {
-    org: "1Citadel",
-    role: "Blockchain document provenance and commodity tokenisation",
+    label: "A domain",
+    title: "amajor.ai",
+    line: "Read it as “a major AI”. The URL says what we do.",
   },
 ];
 
-export default function AboutPage() {
+function ProductLink({ name, logo, href }: (typeof PRODUCTS)[number]) {
   return (
-    <CompanyPage>
-      <CompanyHero
-        accent="A software company for the agent era."
-        art={
-          <div className="grid grid-cols-2 gap-3">
-            <Image
-              alt=""
-              className="size-28 rounded-[1.75rem]"
-              height={112}
-              src="/brand/amajor-tile-black.svg"
-              unoptimized
-              width={112}
-            />
-            <div className="flex size-28 items-center justify-center rounded-[1.75rem] bg-[#B497CF] font-medium text-5xl text-zinc-950 tracking-tighter">
-              A
-            </div>
-            <div className="am-accent size-28 rounded-[1.75rem]" />
-            <div className="flex size-28 items-center justify-center rounded-[1.75rem] bg-zinc-100 font-medium text-4xl text-zinc-950 tracking-tighter dark:bg-zinc-800 dark:text-white">
-              .ai
-            </div>
-          </div>
-        }
-        lead="A Singapore software company building the foundation for AI agents. We ship our own products and build for other teams."
-        meta={["Founded 2026", "Singapore", "Founder-led"]}
-        title="We are A&nbsp;Major."
+    <a
+      className="inline-flex items-center gap-1 font-semibold text-accent-foreground underline-offset-2 hover:underline"
+      href={href}
+      rel="noopener noreferrer"
+      target="_blank"
+    >
+      <ProductLogo
+        alt=""
+        className="inline-block size-3.5 rounded-[22%]"
+        product={logo}
+        size={14}
       />
+      {name}
+    </a>
+  );
+}
 
-      <Chapter
-        index={1}
-        intro="Say it out loud. A major what? The name is a sentence that invites you to finish it."
-        title="Why the name"
-      >
-        <div className="grid gap-3 md:grid-cols-3">
-          <Plate
-            art={
-              <PlateWord className="font-medium text-6xl tracking-tighter sm:text-7xl">
-                a major…
-              </PlateWord>
-            }
-            aspect="aspect-[4/3]"
-            note="A major product. A major shift. We leave the blank. Our work fills it."
-            surface="ink"
-            title="A setup, no punchline"
-          />
-          <Plate
-            art={<KeyStaff className="items-center" compact tone="ink" />}
-            artClassName="px-4"
-            aspect="aspect-[4/3]"
-            delay={0.06}
-            note="In music, A major sets the key every instrument plays in. We build the layer everything else resolves to."
-            surface="dither"
-            title="A key, not a sound"
-          />
-          <Plate
-            art={<PlateWord>amajor.ai</PlateWord>}
-            aspect="aspect-[4/3]"
-            delay={0.12}
-            note="amajor.ai reads as “a major AI”. The URL says what we do."
-            surface="paper"
-            title="Say the domain"
-          />
-        </div>
-      </Chapter>
-
-      <Chapter
-        index={2}
-        intro="Products we ship under our own name, built to the same standard."
-        title="What we make"
-      >
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {PRODUCT_PLATES.map((product, i) => (
+export default function AboutPage() {
+  const [ryu, backstage, alchemy, updateNight] = PRODUCTS;
+  return (
+    <>
+      <AgencyHero
+        actions={
+          <>
+            <Button asChild className="!py-0 !h-9 rounded-full px-4" size="lg">
+              <a href="mailto:contact@amajor.ai">Contact us</a>
+            </Button>
             <Link
-              className="group block h-full"
-              href={product.href as never}
-              key={product.name}
-              {...(product.href.startsWith("http")
-                ? { rel: "noopener noreferrer", target: "_blank" }
-                : {})}
+              className="text-muted-foreground text-sm transition-colors hover:text-foreground"
+              href="/manifesto"
             >
-              <Plate
-                art={
-                  <Image
-                    alt={`${product.name} logo`}
-                    className="size-20 rounded-[1.25rem] object-contain transition-transform duration-500 ease-out group-hover:scale-110"
-                    height={80}
-                    src={product.logo}
-                    unoptimized
-                    width={80}
-                  />
-                }
-                aside={
-                  <ArrowUpRight className="ml-auto size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                }
-                aspect="aspect-[16/10] sm:aspect-square"
-                className="transition-colors group-hover:bg-foreground/[0.07] dark:group-hover:bg-white/[0.08]"
-                delay={i * 0.06}
-                footer={
-                  product.status ? (
-                    <StatusPill status={product.status} />
-                  ) : undefined
-                }
-                note={product.line}
-                surface={product.surface}
-                title={product.name}
-              />
+              Read the manifesto
             </Link>
-          ))}
-        </div>
-        <div className="mt-3 grid gap-3 md:grid-cols-2">
-          <Plate
-            art={<PlateWord className="text-white">The reason.</PlateWord>}
-            note="Agent-native software under the A&nbsp;Major name, starting with Ryu."
-            surface="ink"
-            title="Products are the reason"
-          />
-          <Plate
-            art={<PlateWord>The runway.</PlateWord>}
-            delay={0.06}
-            note={
-              <>
-                Custom software for Singapore SMBs and funded startups. It funds
-                the company and tests our products in real businesses.{" "}
-                <Link
-                  className="font-medium text-foreground underline underline-offset-4"
-                  href="/agency"
-                >
-                  A&nbsp;Major Agency
-                </Link>
-              </>
-            }
-            surface="accent"
-            title="The agency is the runway"
-          />
-        </div>
-      </Chapter>
-
-      <Chapter index={3} title="How we work">
-        <div className="grid gap-3 md:grid-cols-3">
-          {[
-            {
-              kicker: "Vision",
-              title: <>AI like electricity</>,
-              line: "Invisible, always on, there before you ask. You only notice it when it stops.",
-              surface: "paper" as const,
-            },
-            {
-              kicker: "Mission",
-              title: <>Stay until it works</>,
-              line: "No handoffs, no subcontracting, no scope creep. Founder-led from first call to launch.",
-              surface: "dither" as const,
-            },
-            {
-              kicker: "Craft",
-              title: <>Ship right, not just fast</>,
-              line: "AI in our process, never in place of engineering judgment. Every line reviewed, every system tested.",
-              surface: "ink" as const,
-            },
-          ].map((item, i) => (
-            <Plate
-              art={
-                <PlateWord className="text-4xl sm:text-[2.75rem]">
-                  {item.title}
-                </PlateWord>
-              }
-              aspect="aspect-[4/3]"
-              delay={i * 0.06}
-              key={item.kicker}
-              note={item.line}
-              surface={item.surface}
-              title={item.kicker}
-            />
-          ))}
-        </div>
-        <div className="mt-3">
-          <StatRow
-            footnote="AI made shipping faster, not more dependable. Reliability is the real moat."
-            stats={[
-              {
-                value: "41%",
-                label: "of all code written in 2025 was AI-generated",
-              },
-              {
-                value: "1.7×",
-                label: "more issues in AI-assisted pull requests",
-              },
-              { value: "+30%", label: "higher change failure rates" },
-            ]}
-          />
-        </div>
-      </Chapter>
-
-      <Chapter index={4} title="Who builds it">
-        <div className="grid gap-3 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
-          <Plate
-            art={
-              <Image
-                alt="Jia Wei Ng"
-                className="size-40 rounded-[2.25rem] object-cover sm:size-48"
-                height={192}
-                src="/authors/jiaweing.png"
-                unoptimized
-                width={192}
-              />
-            }
-            aspect="aspect-square"
-            note="BSc Computer Science, University of Glasgow. 7+ years across web, mobile and enterprise."
-            surface="dither"
-            title="Founder"
-          />
-          <FadeIn className="h-full" delay={0.08}>
-            <div className="flex h-full flex-col rounded-3xl bg-zinc-950 p-6 text-white sm:p-8 dark:bg-zinc-900">
-              <p className="font-medium text-5xl leading-none tracking-tighter sm:text-6xl">
-                Jia Wei Ng
-              </p>
-              <ul className="mt-8 grid gap-2">
-                {CAREER.map((item) => (
-                  <li
-                    className="flex flex-col gap-0.5 rounded-2xl bg-white/[0.08] px-4 py-3"
-                    key={item.org}
-                  >
-                    <span className="font-medium text-sm">{item.org}</span>
-                    <span className="text-sm text-white/65">{item.role}</span>
-                  </li>
-                ))}
-              </ul>
-              <p
-                className={cn(
-                  "mt-auto pt-6 font-medium text-white/80 text-xl tracking-tighter"
-                )}
-              >
-                Still hands-on in every product and every client project.
-              </p>
-            </div>
-          </FadeIn>
-        </div>
-      </Chapter>
-
-      <CompanyCta
-        body="Building something with agents, or need software that just works? Talk to the founder."
-        links={[
-          { label: "Read the manifesto", href: "/manifesto" },
-          { label: "Brand story", href: "/story" },
+          </>
+        }
+        lead="A Singapore software company, founded in 2026. We ship our own products and build software for other teams."
+        line1={"We are A\u00a0Major."}
+        line2="A software company for the agent era."
+        strip={[
+          {
+            label: "Shipping",
+            value: "4 products",
+            note: "Ryu, Backstage, Alchemy, Update Night",
+            lit: true,
+          },
+          { label: "Founded", value: "2026", note: "A\u00a0Major Pte. Ltd." },
+          { label: "Based in", value: "Singapore", note: "Founder-led" },
         ]}
-        primary={{ label: "Contact us", href: "mailto:contact@amajor.ai" }}
-        title="Let's build the foundation."
       />
-    </CompanyPage>
+
+      <AgencySection id="about" title="Who we are">
+        <AgencyCell className="space-y-4">
+          <p className="text-muted-foreground">
+            We make <ProductLink {...ryu} />, <ProductLink {...backstage} />,{" "}
+            <ProductLink {...alchemy} /> and <ProductLink {...updateNight} />.
+            Each one lives on its own site.
+          </p>
+          <p className="text-muted-foreground">
+            <Link
+              className="font-semibold text-accent-foreground underline-offset-2 hover:underline"
+              href="/agency"
+            >
+              {"A\u00a0Major Agency"}
+            </Link>{" "}
+            builds websites, apps and AI agents for Singapore businesses and
+            funded startups. It pays for the products and tests them in real
+            work.
+          </p>
+        </AgencyCell>
+      </AgencySection>
+
+      <AgencySection cols={2} title="Why the name">
+        <AgencyCell>
+          <CellLabel>A key</CellLabel>
+          <p className="font-medium text-xl tracking-tighter">
+            The key, not the sound
+          </p>
+          <p className="mt-3 max-w-sm text-muted-foreground text-sm leading-relaxed">
+            In music, A major sets the key every instrument plays in. We build
+            the layer everything else resolves to.
+          </p>
+          <KeyStaff className="mt-8" compact />
+        </AgencyCell>
+        <div className="grid">
+          {NAME.map((item) => (
+            <AgencyCell key={item.label}>
+              <CellLabel>{item.label}</CellLabel>
+              <p className="font-medium text-xl tracking-tighter">
+                {item.title}
+              </p>
+              <p className="mt-3 text-muted-foreground text-sm leading-relaxed">
+                {item.line}
+              </p>
+            </AgencyCell>
+          ))}
+        </div>
+      </AgencySection>
+
+      <TeamSection />
+
+      <AgencyCta
+        body="Building something with agents, or need software that just works? Talk to the founder."
+        title="Let's build the foundation."
+      >
+        <Button asChild className="!py-0 !h-9 rounded-full px-4" size="lg">
+          <a href="mailto:contact@amajor.ai">Contact us</a>
+        </Button>
+      </AgencyCta>
+    </>
   );
 }

@@ -50,6 +50,11 @@ const agencyExtraItems = [
   { name: "Compare", href: "/compare" },
 ];
 
+// Page links are switched off for now: they all live in the footer, which
+// keeps the header to the logo, search and theme. Set to true to bring back
+// the desktop link row and the phone tab bar.
+const SHOW_NAV_LINKS = false;
+
 // Desktop nav items rendered after the Products dropdown
 const afterProductsItems: { name: string; href: string }[] = [];
 
@@ -277,29 +282,16 @@ export default function Header({ products = [] }: HeaderProps) {
                 </FadeIn>
               </div>
 
-              {/* Desktop: nav links - centered */}
-              <div className="absolute left-1/2 hidden -translate-x-1/2 lg:flex">
-                <FadeIn duration={0.4} viewOptions={{ margin: "0px" }}>
-                  <NavigationMenu
-                    onValueChange={(value) => setIsMenuOpen(value !== "")}
-                    viewport={false}
-                  >
-                    <NavigationMenuList className="gap-3 text-sm">
-                      {isConsultancyRealm
-                        ? [
-                            ...generalNavItems.slice(0, 2),
-                            ...agencyExtraItems,
-                          ].map((item) => (
-                            <NavigationMenuItem key={item.name}>
-                              <Link
-                                className="inline-flex h-auto items-center px-2 py-1 text-muted-foreground text-sm duration-150 hover:text-accent-foreground"
-                                href={item.href as any}
-                              >
-                                {item.name}
-                              </Link>
-                            </NavigationMenuItem>
-                          ))
-                        : isAgencyRealm
+              {/* Desktop: nav links - centered (off for now, see SHOW_NAV_LINKS) */}
+              {SHOW_NAV_LINKS && (
+                <div className="absolute left-1/2 hidden -translate-x-1/2 lg:flex">
+                  <FadeIn duration={0.4} viewOptions={{ margin: "0px" }}>
+                    <NavigationMenu
+                      onValueChange={(value) => setIsMenuOpen(value !== "")}
+                      viewport={false}
+                    >
+                      <NavigationMenuList className="gap-3 text-sm">
+                        {isConsultancyRealm
                           ? [
                               ...generalNavItems.slice(0, 2),
                               ...agencyExtraItems,
@@ -313,70 +305,85 @@ export default function Header({ products = [] }: HeaderProps) {
                                 </Link>
                               </NavigationMenuItem>
                             ))
-                          : generalNavItems.map((item) => (
-                              <NavigationMenuItem key={item.name}>
-                                {item.href.startsWith("http") ? (
-                                  <a
-                                    className="inline-flex h-auto items-center px-2 py-1 text-muted-foreground text-sm duration-150 hover:text-accent-foreground"
-                                    href={item.href}
-                                    rel="noopener noreferrer"
-                                    target="_blank"
-                                  >
-                                    {item.name}
-                                  </a>
-                                ) : (
+                          : isAgencyRealm
+                            ? [
+                                ...generalNavItems.slice(0, 2),
+                                ...agencyExtraItems,
+                              ].map((item) => (
+                                <NavigationMenuItem key={item.name}>
                                   <Link
                                     className="inline-flex h-auto items-center px-2 py-1 text-muted-foreground text-sm duration-150 hover:text-accent-foreground"
                                     href={item.href as any}
                                   >
                                     {item.name}
                                   </Link>
-                                )}
-                              </NavigationMenuItem>
-                            ))}
+                                </NavigationMenuItem>
+                              ))
+                            : generalNavItems.map((item) => (
+                                <NavigationMenuItem key={item.name}>
+                                  {item.href.startsWith("http") ? (
+                                    <a
+                                      className="inline-flex h-auto items-center px-2 py-1 text-muted-foreground text-sm duration-150 hover:text-accent-foreground"
+                                      href={item.href}
+                                      rel="noopener noreferrer"
+                                      target="_blank"
+                                    >
+                                      {item.name}
+                                    </a>
+                                  ) : (
+                                    <Link
+                                      className="inline-flex h-auto items-center px-2 py-1 text-muted-foreground text-sm duration-150 hover:text-accent-foreground"
+                                      href={item.href as any}
+                                    >
+                                      {item.name}
+                                    </Link>
+                                  )}
+                                </NavigationMenuItem>
+                              ))}
 
-                      {hasProducts && (
-                        <NavigationMenuItem>
-                          <NavigationMenuTrigger
-                            className="h-auto cursor-pointer bg-transparent px-2 py-1 text-muted-foreground text-sm hover:bg-transparent hover:text-accent-foreground data-[state=open]:bg-transparent data-[state=open]:text-accent-foreground"
-                            onClick={(e) => {
-                              e.preventDefault();
-                              router.push("/products");
-                            }}
-                          >
-                            Products
-                          </NavigationMenuTrigger>
-                          <NavigationMenuContent>
-                            <ProductsNavContent products={products} />
-                          </NavigationMenuContent>
-                        </NavigationMenuItem>
-                      )}
+                        {hasProducts && (
+                          <NavigationMenuItem>
+                            <NavigationMenuTrigger
+                              className="h-auto cursor-pointer bg-transparent px-2 py-1 text-muted-foreground text-sm hover:bg-transparent hover:text-accent-foreground data-[state=open]:bg-transparent data-[state=open]:text-accent-foreground"
+                              onClick={(e) => {
+                                e.preventDefault();
+                                router.push("/products");
+                              }}
+                            >
+                              Products
+                            </NavigationMenuTrigger>
+                            <NavigationMenuContent>
+                              <ProductsNavContent products={products} />
+                            </NavigationMenuContent>
+                          </NavigationMenuItem>
+                        )}
 
-                      {afterProductsItems.map((item) => (
-                        <NavigationMenuItem key={item.name}>
-                          {item.href.startsWith("/") ? (
-                            <Link
-                              className="inline-flex h-auto items-center px-2 py-1 text-muted-foreground text-sm duration-150 hover:text-accent-foreground"
-                              href={item.href as any}
-                            >
-                              {item.name}
-                            </Link>
-                          ) : (
-                            <a
-                              className="inline-flex h-auto items-center px-2 py-1 text-muted-foreground text-sm duration-150 hover:text-accent-foreground"
-                              href={item.href}
-                              rel="noopener noreferrer"
-                              target="_blank"
-                            >
-                              {item.name}
-                            </a>
-                          )}
-                        </NavigationMenuItem>
-                      ))}
-                    </NavigationMenuList>
-                  </NavigationMenu>
-                </FadeIn>
-              </div>
+                        {afterProductsItems.map((item) => (
+                          <NavigationMenuItem key={item.name}>
+                            {item.href.startsWith("/") ? (
+                              <Link
+                                className="inline-flex h-auto items-center px-2 py-1 text-muted-foreground text-sm duration-150 hover:text-accent-foreground"
+                                href={item.href as any}
+                              >
+                                {item.name}
+                              </Link>
+                            ) : (
+                              <a
+                                className="inline-flex h-auto items-center px-2 py-1 text-muted-foreground text-sm duration-150 hover:text-accent-foreground"
+                                href={item.href}
+                                rel="noopener noreferrer"
+                                target="_blank"
+                              >
+                                {item.name}
+                              </a>
+                            )}
+                          </NavigationMenuItem>
+                        ))}
+                      </NavigationMenuList>
+                    </NavigationMenu>
+                  </FadeIn>
+                </div>
+              )}
 
               {/* Desktop: realm selector - left */}
 
@@ -439,109 +446,119 @@ export default function Header({ products = [] }: HeaderProps) {
         </nav>
       </header>
 
-      {/* Mobile bottom app bar */}
-      <div className="lg:hidden">
-        <ProgressiveBlur
-          height="100px"
-          position="bottom"
-          useThemeBackground={true}
-        />
-        <nav className="fixed bottom-0 z-60 w-full">
-          <div
-            className={"relative grid items-center px-6 pt-3 pb-6"}
-            style={{
-              gridTemplateColumns: `repeat(${mobileNavItems.length + 1}, minmax(0, 1fr))`,
-            }}
-          >
-            {/* Left items */}
-            {mobileNavItems
-              .slice(0, Math.ceil(mobileNavItems.length / 2))
-              .map((item) => {
-                const Icon = item.icon;
-                const isActive =
-                  !item.href.startsWith("http") &&
-                  pathname.startsWith(item.href);
-                const cls = `flex flex-col items-center gap-1 duration-150 hover:text-accent-foreground ${isActive ? "text-foreground" : "text-muted-foreground"}`;
-                return item.href.startsWith("http") ? (
-                  <a
-                    className={cls}
-                    href={item.href}
-                    key={item.name}
-                    rel="noopener noreferrer"
-                    target="_blank"
-                  >
-                    <Icon className="h-5 w-5" />
-                    <span className="text-[10px]">{item.name}</span>
-                  </a>
-                ) : (
-                  <Link className={cls} href={item.href as any} key={item.name}>
-                    <Icon className="h-5 w-5" />
-                    <span className="text-[10px]">{item.name}</span>
-                  </Link>
-                );
-              })}
+      {/* Mobile bottom app bar (off for now, see SHOW_NAV_LINKS) */}
+      {SHOW_NAV_LINKS && (
+        <div className="lg:hidden">
+          <ProgressiveBlur
+            height="100px"
+            position="bottom"
+            useThemeBackground={true}
+          />
+          <nav className="fixed bottom-0 z-60 w-full">
+            <div
+              className={"relative grid items-center px-6 pt-3 pb-6"}
+              style={{
+                gridTemplateColumns: `repeat(${mobileNavItems.length + 1}, minmax(0, 1fr))`,
+              }}
+            >
+              {/* Left items */}
+              {mobileNavItems
+                .slice(0, Math.ceil(mobileNavItems.length / 2))
+                .map((item) => {
+                  const Icon = item.icon;
+                  const isActive =
+                    !item.href.startsWith("http") &&
+                    pathname.startsWith(item.href);
+                  const cls = `flex flex-col items-center gap-1 duration-150 hover:text-accent-foreground ${isActive ? "text-foreground" : "text-muted-foreground"}`;
+                  return item.href.startsWith("http") ? (
+                    <a
+                      className={cls}
+                      href={item.href}
+                      key={item.name}
+                      rel="noopener noreferrer"
+                      target="_blank"
+                    >
+                      <Icon className="h-5 w-5" />
+                      <span className="text-[10px]">{item.name}</span>
+                    </a>
+                  ) : (
+                    <Link
+                      className={cls}
+                      href={item.href as any}
+                      key={item.name}
+                    >
+                      <Icon className="h-5 w-5" />
+                      <span className="text-[10px]">{item.name}</span>
+                    </Link>
+                  );
+                })}
 
-            {/* Center placeholder for floating Plus button */}
-            <div aria-hidden="true" />
+              {/* Center placeholder for floating Plus button */}
+              <div aria-hidden="true" />
 
-            {/* Right items */}
-            {mobileNavItems
-              .slice(Math.ceil(mobileNavItems.length / 2))
-              .map((item) => {
-                const Icon = item.icon;
-                const isActive =
-                  !item.href.startsWith("http") &&
-                  pathname.startsWith(item.href);
-                const cls = `flex flex-col items-center gap-1 duration-150 hover:text-accent-foreground ${isActive ? "text-foreground" : "text-muted-foreground"}`;
-                return item.href.startsWith("http") ? (
-                  <a
-                    className={cls}
-                    href={item.href}
-                    key={item.name}
-                    rel="noopener noreferrer"
-                    target="_blank"
-                  >
-                    <Icon className="h-5 w-5" />
-                    <span className="text-[10px]">{item.name}</span>
-                  </a>
-                ) : (
-                  <Link className={cls} href={item.href as any} key={item.name}>
-                    <Icon className="h-5 w-5" />
-                    <span className="text-[10px]">{item.name}</span>
-                  </Link>
-                );
-              })}
+              {/* Right items */}
+              {mobileNavItems
+                .slice(Math.ceil(mobileNavItems.length / 2))
+                .map((item) => {
+                  const Icon = item.icon;
+                  const isActive =
+                    !item.href.startsWith("http") &&
+                    pathname.startsWith(item.href);
+                  const cls = `flex flex-col items-center gap-1 duration-150 hover:text-accent-foreground ${isActive ? "text-foreground" : "text-muted-foreground"}`;
+                  return item.href.startsWith("http") ? (
+                    <a
+                      className={cls}
+                      href={item.href}
+                      key={item.name}
+                      rel="noopener noreferrer"
+                      target="_blank"
+                    >
+                      <Icon className="h-5 w-5" />
+                      <span className="text-[10px]">{item.name}</span>
+                    </a>
+                  ) : (
+                    <Link
+                      className={cls}
+                      href={item.href as any}
+                      key={item.name}
+                    >
+                      <Icon className="h-5 w-5" />
+                      <span className="text-[10px]">{item.name}</span>
+                    </Link>
+                  );
+                })}
 
-            {/* Floating center button - plus (booking) on home, home icon elsewhere */}
-            {pathname === "/" ? (
-              <button
-                className="absolute top-0 left-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-foreground text-background shadow-lg duration-150 active:scale-95"
-                onClick={async () => {
-                  const calTheme =
-                    (themeRef.current as "dark" | "light") ?? "light";
-                  const cal = await getCalApi({
-                    namespace: `amajor-${calTheme}`,
-                  });
-                  cal("modal", {
-                    calLink: "jiaweing/amajor",
-                    config: { layout: "month_view", theme: calTheme },
-                  });
-                }}
-                type="button"
-              >
-                <Plus className="h-6 w-6" />
-              </button>
-            ) : (
-              <Link
-                className="absolute top-0 left-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-foreground text-background shadow-lg duration-150 active:scale-95"
-                href="/"
-              >
-                <Home className="h-6 w-6" />
-              </Link>
-            )}
-          </div>
-        </nav>
-      </div>
+              {/* Floating center button - plus (booking) on home, home icon elsewhere */}
+              {pathname === "/" ? (
+                <button
+                  className="absolute top-0 left-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-foreground text-background shadow-lg duration-150 active:scale-95"
+                  onClick={async () => {
+                    const calTheme =
+                      (themeRef.current as "dark" | "light") ?? "light";
+                    const cal = await getCalApi({
+                      namespace: `amajor-${calTheme}`,
+                    });
+                    cal("modal", {
+                      calLink: "jiaweing/amajor",
+                      config: { layout: "month_view", theme: calTheme },
+                    });
+                  }}
+                  type="button"
+                >
+                  <Plus className="h-6 w-6" />
+                </button>
+              ) : (
+                <Link
+                  className="absolute top-0 left-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-foreground text-background shadow-lg duration-150 active:scale-95"
+                  href="/"
+                >
+                  <Home className="h-6 w-6" />
+                </Link>
+              )}
+            </div>
+          </nav>
+        </div>
+      )}
     </>
   );
 }

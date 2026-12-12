@@ -8,7 +8,6 @@ A Major is a company building the foundation for AI agents, a software company f
 
 Ryu gives you AI agents that do real work. Message them from Telegram, Slack, Discord, WhatsApp or iMessage, use any model, and run them on your computer, your server or Ryu Cloud. Sending, posting and merging wait for your approval.
 
-- [Ryu](https://amajor.ai/products/ryu): Product overview
 - [ryuhq.com](https://ryuhq.com): Ryu homepage
 - [Download](https://ryuhq.com/download): Download Ryu
 
@@ -18,7 +17,6 @@ Ryu gives you AI agents that do real work. Message them from Telegram, Slack, Di
 
 Backstage is an open-source desktop app for agentic video and image editing. Record your screen and take screenshots, then edit the video and design the image. Do it yourself or hand it to an AI agent, on Mac, Windows and Linux, and it all stays on your own computer.
 
-- [Backstage](https://amajor.ai/products/backstage): Product overview
 - [backstage.amajor.ai](https://backstage.amajor.ai): Backstage homepage (New major release)
 - [Download](https://backstage.amajor.ai/download): Download Backstage
 - [Source](https://github.com/amajorai/backstage): Open-source repository
@@ -29,7 +27,6 @@ Backstage is an open-source desktop app for agentic video and image editing. Rec
 
 Alchemy is open-source game server hosting for 12 games, including Counter-Strike 2, Minecraft, Team Fortress 2, Rust and Valheim. Build a server with one click, the API or your AI agent. Each one gets its own machine and sleeps when nobody plays, so you only pay for the hours people play.
 
-- [Alchemy](https://amajor.ai/products/alchemy): Product overview
 - [Source](https://github.com/amajorai/alchemy): Open-source repository (AGPL-3.0)
 - App: https://alchemy.titan.tf
 - Docs: https://alchemy-docs.titan.tf
@@ -41,14 +38,8 @@ Alchemy is open-source game server hosting for 12 games, including Counter-Strik
 
 Update Night is the social network for builders. Post what you're building, see what others ship, find AI tools, agent skills and MCP servers in one directory, keep up with the day's AI news and join the next challenge.
 
-- [Update Night](https://amajor.ai/products/update-night): Product overview
+- [updatenight.com](https://updatenight.com): Update Night homepage
 - App: https://app.updatenight.com
-## Products
-
-> Most AI agents didn't deliver. We build the ones that do.
-
-- [Products](https://amajor.ai/products): All A Major products, including Ryu, Backstage, Alchemy and Update Night
-
 ---
 
 ## Company

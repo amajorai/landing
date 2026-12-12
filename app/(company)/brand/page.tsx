@@ -5,7 +5,7 @@ import { Swatch } from "@/components/brand/swatch";
 import { Chapter, CompanyHero, CompanyPage } from "@/components/company/kit";
 import { StatusPill } from "@/components/status-pill";
 import { FadeIn } from "@/components/ui/fade-in";
-import { ALCHEMY_SHORT, ALCHEMY_STATUS_KIND } from "@/lib/alchemy";
+import { ALCHEMY_SHORT, ALCHEMY_STATUS_KIND, ALCHEMY_URL } from "@/lib/alchemy";
 import {
   BACKSTAGE_SHORT,
   BACKSTAGE_STATUS_KIND,
@@ -14,7 +14,7 @@ import {
 import { generateMetadata as genMeta } from "@/lib/metadata";
 import { RYU_SHORT, RYU_STATUS_KIND, RYU_URL } from "@/lib/ryu";
 import type { ProductStatus } from "@/lib/status";
-import { UPDATENIGHT_PAGE, UPDATENIGHT_SHORT } from "@/lib/updatenight";
+import { UPDATENIGHT_SHORT, UPDATENIGHT_SITE_URL } from "@/lib/updatenight";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = genMeta({
@@ -156,7 +156,7 @@ const PRODUCTS: {
     logo: "/brand/alchemy-logo.png",
     surface: "bg-[#d9f2e3]",
     files: [{ label: "PNG", href: "/brand/alchemy-logo.png" }],
-    site: { label: "About Alchemy", href: "/products/alchemy" },
+    site: { label: "alchemy.titan.tf", href: ALCHEMY_URL },
     kit: "https://alchemy.titan.tf/brand",
   },
   {
@@ -168,7 +168,7 @@ const PRODUCTS: {
       { label: "SVG", href: "/brand/updatenight-logo.svg" },
       { label: "PNG", href: "/brand/updatenight-logo.png" },
     ],
-    site: { label: "About Update Night", href: UPDATENIGHT_PAGE },
+    site: { label: "updatenight.com", href: UPDATENIGHT_SITE_URL },
     kit: "https://app.updatenight.com/brand",
   },
 ];

@@ -146,10 +146,7 @@ export const mdxComponents: MDXComponents = {
   ),
   input: (props) => <input className="h-4 w-4" readOnly {...props} />,
   blockquote: (props) => (
-    <blockquote
-      className="my-4 border-primary border-l-4 pl-4"
-      {...props}
-    />
+    <blockquote className="my-4 border-primary border-l-4 pl-4" {...props} />
   ),
   hr: () => <hr className="my-8 border-border border-dashed" />,
   code: InlineCode,

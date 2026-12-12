@@ -988,7 +988,7 @@ export function ConsultancyContent() {
                 product: "ryu" as const,
                 logoAlt: "Ryu",
                 rounded: false,
-                href: "/products/ryu",
+                href: "https://ryuhq.com",
               },
               {
                 stat: "Update Night",

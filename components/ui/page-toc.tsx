@@ -6,6 +6,7 @@ import type { TocHeading } from "@/components/content/TableOfContents";
 import { TableOfContents } from "@/components/content/TableOfContents";
 import {
   Drawer,
+  DrawerBody,
   DrawerContent,
   DrawerHeader,
   DrawerTitle,
@@ -61,7 +62,7 @@ export function PageToc({ headings }: { headings: TocHeading[] }) {
             <DrawerHeader>
               <DrawerTitle>Contents</DrawerTitle>
             </DrawerHeader>
-            <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-4">
+            <DrawerBody className="px-4 pb-4">
               <TableOfContents
                 alwaysExpanded
                 headings={headings}
@@ -70,7 +71,7 @@ export function PageToc({ headings }: { headings: TocHeading[] }) {
                   setOpen(false);
                 }}
               />
-            </div>
+            </DrawerBody>
           </DrawerContent>
         </Drawer>
       </div>

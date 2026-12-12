@@ -13,17 +13,19 @@ import {
   ALCHEMY_SHORT,
   ALCHEMY_STATUS_KIND,
   ALCHEMY_TAGLINE,
+  ALCHEMY_URL,
 } from "@/lib/alchemy";
 import {
   BACKSTAGE_SHORT,
   BACKSTAGE_STATUS_KIND,
   BACKSTAGE_TAGLINE,
+  BACKSTAGE_URL,
 } from "@/lib/backstage";
 import { generateMetadata } from "@/lib/metadata";
-import { RYU_SHORT, RYU_STATUS_KIND, RYU_TAGLINE } from "@/lib/ryu";
+import { RYU_SHORT, RYU_STATUS_KIND, RYU_TAGLINE, RYU_URL } from "@/lib/ryu";
 import {
-  UPDATENIGHT_PAGE,
   UPDATENIGHT_SHORT,
+  UPDATENIGHT_SITE_URL,
   UPDATENIGHT_STATUS_KIND,
   UPDATENIGHT_TAGLINE,
 } from "@/lib/updatenight";
@@ -85,7 +87,7 @@ export default function RootPage() {
           />
 
           <HomeProductPanel
-            href="/products/ryu"
+            href={RYU_URL}
             line={RYU_SHORT}
             logo="ryu"
             name="Ryu"
@@ -94,7 +96,7 @@ export default function RootPage() {
           />
 
           <HomeProductPanel
-            href="/products/backstage"
+            href={BACKSTAGE_URL}
             line={BACKSTAGE_SHORT}
             logo="backstage"
             logoClassName="rounded-[22%]"
@@ -104,7 +106,7 @@ export default function RootPage() {
           />
 
           <HomeProductPanel
-            href="/products/alchemy"
+            href={ALCHEMY_URL}
             line={ALCHEMY_SHORT}
             logo="alchemy"
             logoClassName="rounded-[22%]"
@@ -114,7 +116,7 @@ export default function RootPage() {
           />
 
           <HomeProductPanel
-            href={UPDATENIGHT_PAGE}
+            href={UPDATENIGHT_SITE_URL}
             line={UPDATENIGHT_SHORT}
             logo="updatenight"
             logoClassName="rounded-[22%]"

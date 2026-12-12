@@ -26,7 +26,6 @@ Ryu gives you AI agents that do real work. Message them from Telegram, Slack, Di
 - Scheduled runs keep going while your devices sleep
 
 - **Status:** Research preview
-- **Product page:** https://amajor.ai/products/ryu
 - **Homepage:** https://ryuhq.com
 - **Download:** https://ryuhq.com/download
 
@@ -48,7 +47,6 @@ Backstage is an open-source desktop app for agentic video and image editing. Rec
 
 - **Status:** New major release
 - **Platforms:** macOS, Windows, Linux
-- **Product page:** https://amajor.ai/products/backstage
 - **Homepage:** https://backstage.amajor.ai
 - **Download:** https://backstage.amajor.ai/download
 - **Source:** https://github.com/amajorai/backstage
@@ -69,7 +67,6 @@ Alchemy is open-source game server hosting for 12 games, including Counter-Strik
 - Open source under AGPL-3.0, with an API and an MCP server, so your AI agent can run it too
 
 - **Status:** New
-- **Product page:** https://amajor.ai/products/alchemy
 - **Source:** https://github.com/amajorai/alchemy
 - **App:** https://alchemy.titan.tf
 - **Docs:** https://alchemy-docs.titan.tf
@@ -91,7 +88,6 @@ Update Night is the social network for builders. Post what you're building, see 
 - Save tools, skills and MCP servers when signed in
 
 - **Status:** Coming soon
-- **Product page:** https://amajor.ai/products/update-night
 - **App:** https://app.updatenight.com
 
 ---
@@ -101,11 +97,10 @@ Update Night is the social network for builders. Post what you're building, see 
 
 Industry research puts real enterprise value from AI agents under 10%. A Major builds the platform that makes delivering real value repeatable, starting with Ryu.
 
-- **Ryu:** https://amajor.ai/products/ryu
-- **Backstage:** https://amajor.ai/products/backstage
-- **Alchemy:** https://amajor.ai/products/alchemy
-- **Update Night:** https://amajor.ai/products/update-night
-- **All products:** https://amajor.ai/products
+- **Ryu:** https://ryuhq.com
+- **Backstage:** https://backstage.amajor.ai
+- **Alchemy:** https://alchemy.titan.tf
+- **Update Night:** https://updatenight.com
 
 ---
 

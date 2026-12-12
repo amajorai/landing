@@ -51,22 +51,35 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      // Short and old spellings of the Update Night product page.
+      // Products have no pages here any more. Old links go to each
+      // product's own site, and the products index goes to the home grid.
+      { source: "/products", destination: "/", permanent: false },
       {
-        source: "/update-night",
-        destination: "/products/update-night",
-        permanent: true,
+        source: "/products/ryu/:path*",
+        destination: "https://ryuhq.com",
+        permanent: false,
       },
       {
-        source: "/updatenight",
-        destination: "/products/update-night",
-        permanent: true,
+        source: "/products/backstage/:path*",
+        destination: "https://backstage.amajor.ai",
+        permanent: false,
       },
       {
-        source: "/products/updatenight",
-        destination: "/products/update-night",
-        permanent: true,
+        source: "/products/alchemy/:path*",
+        destination: "https://alchemy.titan.tf",
+        permanent: false,
       },
+      ...[
+        "/products/update-night/:path*",
+        "/products/updatenight/:path*",
+        "/update-night",
+        "/updatenight",
+      ].map((source) => ({
+        source,
+        destination: "https://updatenight.com",
+        permanent: false,
+      })),
+      { source: "/products/:path*", destination: "/", permanent: false },
       // Backstage's brand kit now lives on its own site.
       {
         source: "/brand/backstage/:file*",

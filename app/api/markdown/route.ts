@@ -13,14 +13,12 @@ A Major is a software company for the agent era, based in Singapore.
 
 ${RYU_PITCH}
 
-- Product page: https://amajor.ai/products/ryu
 - Homepage: https://ryuhq.com
 
 ## Backstage
 
 ${BACKSTAGE_PITCH}
 
-- Product page: https://amajor.ai/products/backstage
 - Homepage: https://backstage.amajor.ai
 - Source: https://github.com/amajorai/backstage
 
@@ -28,7 +26,6 @@ ${BACKSTAGE_PITCH}
 
 ${ALCHEMY_PITCH}
 
-- Product page: https://amajor.ai/products/alchemy
 - Source: https://github.com/amajorai/alchemy
 - App: https://alchemy.titan.tf
 - Docs: https://alchemy-docs.titan.tf
@@ -38,7 +35,7 @@ ${ALCHEMY_PITCH}
 
 ${UPDATENIGHT_PITCH}
 
-- Product page: https://amajor.ai/products/update-night
+- Homepage: https://updatenight.com
 - App: https://app.updatenight.com
 
 ## Contact
@@ -68,17 +65,6 @@ Learn more: https://amajor.ai/services
 Articles and insights from the A Major team.
 
 Visit: https://amajor.ai/blog
-`,
-  "/products": `# A Major — Products
-
-Most AI agents didn't deliver. We build the ones that do.
-
-- Ryu: AI agents you message from your chat apps. https://amajor.ai/products/ryu
-- Backstage: the open-source Canva alternative, with video built in. https://amajor.ai/products/backstage
-- Alchemy: open-source game server hosting. https://amajor.ai/products/alchemy
-- Update Night: the social network for builders. https://amajor.ai/products/update-night
-
-Visit: https://amajor.ai/products
 `,
 };
 

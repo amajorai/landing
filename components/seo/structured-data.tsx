@@ -2,6 +2,7 @@ import {
   ALCHEMY_PITCH,
   ALCHEMY_REPO_URL,
   ALCHEMY_STATUS_KIND,
+  ALCHEMY_URL,
 } from "@/lib/alchemy";
 import {
   BACKSTAGE_PITCH,
@@ -12,6 +13,7 @@ import { RYU_PITCH, RYU_URL } from "@/lib/ryu";
 import { STATUS_LABEL } from "@/lib/status";
 import {
   UPDATENIGHT_PITCH,
+  UPDATENIGHT_SITE_URL,
   UPDATENIGHT_STATUS_KIND,
   UPDATENIGHT_URL,
 } from "@/lib/updatenight";
@@ -44,7 +46,7 @@ const organizationSchema = {
     {
       "@type": "Organization",
       name: "A Major Products",
-      url: "https://amajor.ai/products",
+      url: "https://amajor.ai",
       description:
         "Products from A Major: Ryu, AI agents you message from your chat apps, Backstage, the open-source Canva alternative with video built in, Alchemy, open-source game server hosting, and Update Night, the social network for builders.",
     },
@@ -206,8 +208,7 @@ const ryuSchema = {
   name: "Ryu",
   applicationCategory: "DeveloperApplication",
   description: RYU_PITCH,
-  url: "https://amajor.ai/products/ryu",
-  sameAs: [RYU_URL],
+  url: RYU_URL,
   operatingSystem: "Web",
   author: {
     "@type": "Organization",
@@ -222,8 +223,8 @@ const backstageSchema = {
   name: "Backstage",
   applicationCategory: "MultimediaApplication",
   description: BACKSTAGE_PITCH,
-  url: "https://amajor.ai/products/backstage",
-  sameAs: [BACKSTAGE_URL, BACKSTAGE_REPO_URL],
+  url: BACKSTAGE_URL,
+  sameAs: [BACKSTAGE_REPO_URL],
   operatingSystem: "Windows, macOS, Linux",
   isAccessibleForFree: true,
   author: {
@@ -239,7 +240,7 @@ const updateNightSchema = {
   name: "Update Night",
   applicationCategory: "DeveloperApplication",
   description: UPDATENIGHT_PITCH,
-  url: "https://amajor.ai/products/update-night",
+  url: UPDATENIGHT_SITE_URL,
   sameAs: [UPDATENIGHT_URL],
   operatingSystem: "Web",
   releaseNotes: STATUS_LABEL[UPDATENIGHT_STATUS_KIND],
@@ -257,7 +258,7 @@ const alchemySchema = {
   applicationCategory: "GameApplication",
   applicationSubCategory: "Game server hosting",
   description: ALCHEMY_PITCH,
-  url: "https://amajor.ai/products/alchemy",
+  url: ALCHEMY_URL,
   sameAs: [ALCHEMY_REPO_URL],
   operatingSystem: "Web",
   releaseNotes: STATUS_LABEL[ALCHEMY_STATUS_KIND],

@@ -160,7 +160,7 @@ const PRODUCTS: {
     logo: "/brand/alchemy-logo.png",
     surface: "bg-[#d9f2e3]",
     files: [{ label: "PNG", href: "/brand/alchemy-logo.png" }],
-    site: { label: "About Alchemy", href: "/products/alchemy" },
+    site: { label: "alchemy.titan.tf", href: ALCHEMY_URL },
     kit: "https://alchemy.titan.tf/brand",
   },
   {
@@ -173,7 +173,7 @@ const PRODUCTS: {
       { label: "SVG", href: "/brand/updatenight-logo.svg" },
       { label: "PNG", href: "/brand/updatenight-logo.png" },
     ],
-    site: { label: "About Update Night", href: UPDATENIGHT_PAGE },
+    site: { label: "updatenight.com", href: UPDATENIGHT_SITE_URL },
     kit: "https://app.updatenight.com/brand",
   },
 ];

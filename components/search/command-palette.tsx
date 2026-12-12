@@ -14,7 +14,6 @@ import {
   Mail,
   Monitor,
   Moon,
-  Package,
   // Plus,
   Sun,
 } from "lucide-react";
@@ -61,12 +60,6 @@ const PAGES = [
   //   icon: Layers,
   //   description: "Everything we build",
   // },
-  {
-    name: "Products",
-    href: "/products",
-    icon: Package,
-    description: "Our products",
-  },
   { name: "About", href: "/about", icon: Info, description: "Who we are" },
   {
     name: "Consultancy",

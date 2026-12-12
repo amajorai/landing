@@ -23,7 +23,7 @@ const PALETTES = {
   },
 } as const;
 
-const FONT = "var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif";
+const FONT = "var(--font-allo), ui-sans-serif, system-ui, sans-serif";
 
 let counter = 0;
 

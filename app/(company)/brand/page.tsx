@@ -476,24 +476,31 @@ export default function BrandPage() {
               Aa
             </p>
             <div className="mt-8">
-              <p className="font-medium text-xl tracking-tight">Geist</p>
+              <p className="font-medium text-xl tracking-tight">Allo Round</p>
               <p className="mt-1 text-background/70 text-sm">
                 Interface, headings and body text. Medium for headings, regular
-                for reading.
+                for reading. By Josh Puckett, free under the SIL Open Font
+                License:{" "}
+                <a
+                  className="underline underline-offset-4"
+                  href="https://allo.joshpuckett.me/"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  allo.joshpuckett.me
+                </a>
+                .
               </p>
             </div>
           </div>
           <div className="flex flex-col justify-between rounded-3xl bg-foreground/[0.04] p-6 sm:p-8 dark:bg-white/[0.05]">
-            <p className="font-display text-[7rem] leading-none tracking-tight">
-              A<span className="italic">a</span>
+            <p className="font-code text-[7rem] leading-none tracking-tight">
+              Aa
             </p>
             <div className="mt-8">
-              <p className="font-display text-3xl tracking-tight">
-                Instrument Serif
-              </p>
+              <p className="font-code text-xl tracking-tight">Geist Mono</p>
               <p className="mt-1 text-muted-foreground text-sm">
-                Display only: big story headlines and pull quotes, often in
-                italic.
+                Code only: code blocks and inline code.
               </p>
             </div>
           </div>

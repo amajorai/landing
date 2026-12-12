@@ -14,10 +14,7 @@ import {
 import { generateMetadata as genMeta } from "@/lib/metadata";
 import { RYU_SHORT, RYU_STATUS_KIND, RYU_URL } from "@/lib/ryu";
 import type { ProductStatus } from "@/lib/status";
-import {
-  UPDATENIGHT_PAGE,
-  UPDATENIGHT_SHORT,
-} from "@/lib/updatenight";
+import { UPDATENIGHT_PAGE, UPDATENIGHT_SHORT } from "@/lib/updatenight";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = genMeta({

@@ -75,9 +75,15 @@ function CommandDialog({
         open={props.open}
       >
         <DrawerContent
-          className={cn("z-[240] p-2 pt-0 outline-none", className)}
+          // No handle above the search box: the box fills the card, flush
+          // with its edges on all four sides.
+          className={cn(
+            "z-[240] p-(--drawer-gap) outline-none data-[vaul-drawer-direction=bottom]:pb-[calc(var(--drawer-gap)+var(--drawer-safe-bottom))]",
+            className
+          )}
           onOpenAutoFocus={focusDrawer}
           overlayClassName="z-[240]"
+          showHandle={false}
         >
           <DrawerTitle className="sr-only">{title}</DrawerTitle>
           <DrawerDescription className="sr-only">

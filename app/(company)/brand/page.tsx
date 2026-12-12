@@ -427,7 +427,7 @@ export default function BrandPage() {
       >
         <AgencyCell>
           <Swatch
-            className="w-full"
+            className="w-full dark:ring-1 dark:ring-white/15 dark:ring-inset"
             dark
             name="Ink"
             note="Text, marks, buttons"

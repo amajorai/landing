@@ -101,7 +101,7 @@ export async function LegalPage({ slug }: { slug: string }) {
             value: "A\u00a0Major Pte. Ltd.",
             note: "UEN 202616096G, Singapore",
           },
-          { label: "Questions", value: "hey@amajor.ai", note: "Email us" },
+          { label: "Questions", value: "Email us", note: "hey@amajor.ai" },
         ]}
       />
       <section className="px-6 pt-8 pb-16 md:px-10 md:pb-20">

@@ -9,7 +9,6 @@ import type { ProductStatus } from "@/lib/status";
 import {
   UPDATENIGHT_PAGE,
   UPDATENIGHT_SHORT,
-  UPDATENIGHT_STATUS_KIND,
   UPDATENIGHT_URL,
 } from "@/lib/updatenight";
 
@@ -17,7 +16,8 @@ import {
 export interface ProductPlate {
   name: string;
   line: string;
-  status: ProductStatus;
+  /** Left out for a product that is live and needs no status. */
+  status?: ProductStatus;
   logo: string;
   /** The product's own background colour. */
   surface: string;
@@ -59,7 +59,6 @@ export const PRODUCT_PLATES: ProductPlate[] = [
   {
     name: "Update Night",
     line: UPDATENIGHT_SHORT,
-    status: UPDATENIGHT_STATUS_KIND,
     logo: "/brand/updatenight-logo.svg",
     surface: "bg-[#e4e8f4]",
     href: UPDATENIGHT_PAGE,

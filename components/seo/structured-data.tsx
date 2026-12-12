@@ -10,11 +10,7 @@ import {
 } from "@/lib/backstage";
 import { RYU_PITCH, RYU_URL } from "@/lib/ryu";
 import { STATUS_LABEL } from "@/lib/status";
-import {
-  UPDATENIGHT_PITCH,
-  UPDATENIGHT_STATUS_KIND,
-  UPDATENIGHT_URL,
-} from "@/lib/updatenight";
+import { UPDATENIGHT_PITCH, UPDATENIGHT_URL } from "@/lib/updatenight";
 
 const organizationSchema = {
   "@context": "https://schema.org",
@@ -242,7 +238,6 @@ const updateNightSchema = {
   url: "https://amajor.ai/products/update-night",
   sameAs: [UPDATENIGHT_URL],
   operatingSystem: "Web",
-  releaseNotes: STATUS_LABEL[UPDATENIGHT_STATUS_KIND],
   author: {
     "@type": "Organization",
     name: "A Major",

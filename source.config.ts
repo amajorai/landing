@@ -36,6 +36,34 @@ export const pages = defineCollections({
   },
 });
 
+// Keeps the company name on one line in MDX body text, the same as the
+// hand-set &nbsp; in page heroes. Code stays as written.
+interface HastNode {
+  type: string;
+  tagName?: string;
+  value?: string;
+  children?: HastNode[];
+}
+
+const COMPANY_NAME = /\bA Major\b/g;
+
+function keepNameTogether(node: HastNode, inCode: boolean) {
+  if (node.type === "text" && !inCode && node.value) {
+    node.value = node.value.replace(COMPANY_NAME, "A\u00a0Major");
+  }
+  const code =
+    inCode ||
+    (node.type === "element" &&
+      (node.tagName === "code" || node.tagName === "pre"));
+  for (const child of node.children ?? []) {
+    keepNameTogether(child, code);
+  }
+}
+
+function rehypeKeepCompanyName() {
+  return (tree: HastNode) => keepNameTogether(tree, false);
+}
+
 export default defineConfig({
   mdxOptions: {
     rehypeCodeOptions: {
@@ -44,5 +72,6 @@ export default defineConfig({
       // and gives code block headers their language label.
       addLanguageClass: true,
     },
+    rehypePlugins: (plugins) => [...plugins, rehypeKeepCompanyName],
   },
 });

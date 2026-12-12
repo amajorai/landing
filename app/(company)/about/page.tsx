@@ -137,7 +137,11 @@ export default function AboutPage() {
                 aspect="aspect-[16/10] sm:aspect-square"
                 className="transition-colors group-hover:bg-foreground/[0.07] dark:group-hover:bg-white/[0.08]"
                 delay={i * 0.06}
-                footer={<StatusPill status={product.status} />}
+                footer={
+                  product.status ? (
+                    <StatusPill status={product.status} />
+                  ) : undefined
+                }
                 note={product.line}
                 surface={product.surface}
                 title={product.name}
@@ -148,7 +152,7 @@ export default function AboutPage() {
         <div className="mt-3 grid gap-3 md:grid-cols-2">
           <Plate
             art={<PlateWord className="text-white">The reason.</PlateWord>}
-            note="Agent-native software under the A Major name, starting with Ryu."
+            note="Agent-native software under the A&nbsp;Major name, starting with Ryu."
             surface="ink"
             title="Products are the reason"
           />

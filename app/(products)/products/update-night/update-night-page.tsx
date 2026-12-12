@@ -12,7 +12,6 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { ProductLogo } from "@/components/product-logo";
-import { StatusPill } from "@/components/status-pill";
 import { DotGridBackground } from "@/components/ui/dot-grid-background";
 import { FadeIn } from "@/components/ui/fade-in";
 import { StarMark } from "@/components/ui/star-mark";
@@ -21,7 +20,6 @@ import {
   UPDATENIGHT_DIRECTORY_URL,
   UPDATENIGHT_NEWS_URL,
   UPDATENIGHT_PITCH,
-  UPDATENIGHT_STATUS_KIND,
   UPDATENIGHT_TAGLINE,
   UPDATENIGHT_URL,
 } from "@/lib/updatenight";
@@ -66,10 +64,6 @@ const FEATURES: { title: string; description: string; icon: LucideIcon }[] = [
     icon: Bookmark,
   },
 ];
-
-function StatusBadge() {
-  return <StatusPill status={UPDATENIGHT_STATUS_KIND} />;
-}
 
 const LINK_BUTTON =
   "inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 font-medium text-sm transition-colors hover:bg-muted";
@@ -159,12 +153,9 @@ export default function UpdateNightPage() {
                   size={40}
                 />
                 <div>
-                  <div className="flex flex-wrap items-center gap-2">
-                    <h1 className="font-semibold text-3xl tracking-tighter">
-                      Update Night
-                    </h1>
-                    <StatusBadge />
-                  </div>
+                  <h1 className="font-semibold text-3xl tracking-tighter">
+                    Update Night
+                  </h1>
                   <p className="text-muted-foreground text-sm">
                     {UPDATENIGHT_TAGLINE}
                   </p>

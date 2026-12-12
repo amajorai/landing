@@ -117,11 +117,11 @@ export default function ServicesPage() {
         <FadeIn>
           <div className="mb-16 max-w-3xl space-y-4 text-muted-foreground leading-relaxed">
             <p>
-              A Major is a Singapore-based software agency that designs, builds,
-              and deploys production-grade software for businesses worldwide. We
-              work across the full stack, from pixel-perfect UI design to
-              scalable backend architecture, from mobile apps on iOS and Android
-              to complex enterprise systems that handle millions of
+              A&nbsp;Major is a Singapore-based software agency that designs,
+              builds, and deploys production-grade software for businesses
+              worldwide. We work across the full stack, from pixel-perfect UI
+              design to scalable backend architecture, from mobile apps on iOS
+              and Android to complex enterprise systems that handle millions of
               transactions.
             </p>
             <p>
@@ -272,14 +272,14 @@ export default function ServicesPage() {
         <FadeIn>
           <section className="mb-16 max-w-3xl space-y-4 text-muted-foreground text-sm leading-relaxed">
             <h2 className="font-semibold text-foreground text-xl">
-              Why businesses choose A Major
+              Why businesses choose A&nbsp;Major
             </h2>
             <p>
-              We&apos;re not a body shop or a freelance marketplace. A Major is
-              a focused software agency where the founder personally oversees
-              every project. That means direct communication with the person
-              making technical decisions, not a project manager relaying
-              messages between you and an anonymous team.
+              We&apos;re not a body shop or a freelance marketplace.
+              A&nbsp;Major is a focused software agency where the founder
+              personally oversees every project. That means direct communication
+              with the person making technical decisions, not a project manager
+              relaying messages between you and an anonymous team.
             </p>
             <p>
               Our clients range from pre-seed startups shipping their first MVP

@@ -14,11 +14,7 @@ import {
 import { generateMetadata as genMeta } from "@/lib/metadata";
 import { RYU_SHORT, RYU_STATUS_KIND, RYU_URL } from "@/lib/ryu";
 import type { ProductStatus } from "@/lib/status";
-import {
-  UPDATENIGHT_PAGE,
-  UPDATENIGHT_SHORT,
-  UPDATENIGHT_STATUS_KIND,
-} from "@/lib/updatenight";
+import { UPDATENIGHT_PAGE, UPDATENIGHT_SHORT } from "@/lib/updatenight";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = genMeta({
@@ -122,7 +118,7 @@ const MARKS: Asset[] = [
 const PRODUCTS: {
   name: string;
   line: string;
-  status: ProductStatus;
+  status?: ProductStatus;
   statusNote?: string;
   logo: string;
   surface: string;
@@ -166,7 +162,6 @@ const PRODUCTS: {
   {
     name: "Update Night",
     line: UPDATENIGHT_SHORT,
-    status: UPDATENIGHT_STATUS_KIND,
     logo: "/brand/updatenight-logo.svg",
     surface: "bg-[#e4e8f4]",
     files: [
@@ -371,10 +366,12 @@ export default function BrandPage() {
                 <div className="flex grow flex-col px-3 pt-4 pb-2">
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
                     <p className="font-medium tracking-tight">{product.name}</p>
-                    <StatusPill
-                      note={product.statusNote}
-                      status={product.status}
-                    />
+                    {product.status ? (
+                      <StatusPill
+                        note={product.statusNote}
+                        status={product.status}
+                      />
+                    ) : null}
                   </div>
                   <p className="mt-2 text-muted-foreground text-sm leading-relaxed">
                     {product.line}

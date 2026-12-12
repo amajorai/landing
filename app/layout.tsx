@@ -18,12 +18,14 @@ import { getNavProducts } from "@/lib/nav-products";
 import "./globals.css";
 
 // Allo by Josh Puckett (SIL Open Font License 1.1, app/fonts/OFL.txt), self-hosted.
-// The variable font pinned to the Round style (ROND 100), keeping the weight
-// and optical-size axes, cut to Latin. Interface, headings and body text.
+// The variable font pinned to the Round style (ROND 100), weights 400 to 700,
+// optical size kept. This is the Latin file, preloaded; the rest of the
+// character set is the "Allo Ext" face in globals.css, fetched only when a
+// page uses one of its characters. Interface, headings and body text.
 const allo = localFont({
-  src: "./fonts/AlloRound-Variable.woff2",
+  src: "./fonts/AlloRound-Latin.woff2",
   variable: "--font-allo",
-  weight: "100 900",
+  weight: "400 700",
   display: "swap",
   adjustFontFallback: "Arial",
 });

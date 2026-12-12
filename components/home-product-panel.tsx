@@ -45,7 +45,7 @@ function PanelBody({
       <p className="mt-4 font-medium text-muted-foreground text-xl tracking-tighter">
         {tagline}
       </p>
-      <p className="mt-2 max-w-sm text-muted-foreground text-sm leading-relaxed">
+      <p className="mt-2 max-w-sm text-balance text-muted-foreground text-sm leading-relaxed">
         {line}
       </p>
       {actions ? (

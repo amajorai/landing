@@ -175,7 +175,7 @@ export default async function ComparePage({
               line1={`${comparison.nameA} vs ${comparison.nameB}`}
               line2={comparison.tagline}
               tag={
-                <span className="relative -top-px inline-block rounded-full border border-border px-2 py-0.5 align-middle font-normal text-muted-foreground text-xs">
+                <span className="relative -top-px inline-block rounded-full border border-border px-2 py-0.5 align-middle font-normal text-muted-foreground text-xs tracking-normal">
                   Comparison
                 </span>
               }

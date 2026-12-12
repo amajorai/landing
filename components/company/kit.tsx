@@ -5,10 +5,8 @@ import { cn } from "@/lib/utils";
 
 // Shared building blocks for the company pages (About, Manifesto, Story)
 // and /brand. Hierarchy comes from fills, type size and colour, never from
-// rules or borders between blocks. Headings use the site's sans; only /brand
-// sets its titles in the display serif, through `display`.
-
-const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
+// rules or borders between blocks. Headings use the site's sans; /brand sets
+// its titles one size larger, through `display`.
 
 /** Big headline with a short lead and optional art on the right. */
 export function CompanyHero({
@@ -44,7 +42,7 @@ export function CompanyHero({
             {accent ? (
               <span
                 className={cn(
-                  "mt-2 block text-muted-foreground",
+                  "mt-2 block text-muted-foreground tracking-tight",
                   display
                     ? "text-[0.62em] leading-[1.02]"
                     : "text-[0.55em] leading-[1.1]"
@@ -92,7 +90,7 @@ export function Chapter({
 }: {
   index: number;
   title: string;
-  /** Display serif title with a roman numeral, only for /brand. */
+  /** One size larger, only for /brand. */
   display?: boolean;
   intro?: ReactNode;
   id?: string;
@@ -107,8 +105,8 @@ export function Chapter({
       <FadeIn>
         {display ? (
           <div className="flex items-baseline gap-3">
-            <span className="font-medium text-4xl text-muted-foreground/50 tracking-tighter sm:text-5xl">
-              {ROMAN[index - 1] ?? index}.
+            <span className="font-medium text-4xl text-muted-foreground/50 tabular-nums tracking-tighter sm:text-5xl">
+              {String(index).padStart(2, "0")}
             </span>
             <h2 className="font-medium text-4xl tracking-tighter sm:text-5xl">
               {title}

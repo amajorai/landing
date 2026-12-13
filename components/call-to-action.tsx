@@ -1,7 +1,6 @@
 "use client";
 import { getCalApi } from "@calcom/embed-react";
 import { Button } from "@/components/ui/button";
-import { StarMark } from "@/components/ui/star-mark";
 
 export default function CallToAction() {
   const handleBookCall = async () => {
@@ -17,18 +16,6 @@ export default function CallToAction() {
       className="relative scroll-mt-24 overflow-hidden py-20"
       id="contact"
     >
-      <StarMark
-        style={{ top: 0, left: 0, transform: "translate(-50%, -50%)" }}
-      />
-      <StarMark
-        style={{ top: 0, right: 0, transform: "translate(50%, -50%)" }}
-      />
-      <StarMark
-        style={{ bottom: 0, left: 0, transform: "translate(-50%, 50%)" }}
-      />
-      <StarMark
-        style={{ bottom: 0, right: 0, transform: "translate(50%, 50%)" }}
-      />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0 opacity-30 [background:radial-gradient(125%_125%_at_50%_0%,transparent_40%,var(--color-blue-600),var(--color-white)_100%)] dark:opacity-100"

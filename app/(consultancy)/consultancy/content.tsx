@@ -15,11 +15,10 @@ import { hyperspeedPresets } from "@/components/HyperSpeedPresets";
 import Hyperspeed from "@/components/hyperspeed-dynamic";
 import { ProductLogo } from "@/components/product-logo";
 import { Button } from "@/components/ui/button";
-import { CornerMark } from "@/components/ui/corner-mark";
 import { DotGridBackground } from "@/components/ui/dot-grid-background";
 import { FadeIn } from "@/components/ui/fade-in";
+import { FrameMarks } from "@/components/ui/frame-marks";
 import { PageHeader } from "@/components/ui/page-header";
-import { StarMark } from "@/components/ui/star-mark";
 
 // ── Animated visuals ─────────────────────────────────────────────────────────
 
@@ -687,17 +686,11 @@ export function ConsultancyContent() {
         <section className="relative bg-background">
           <FadeIn delay={0.5} duration={0.5}>
             <div className="relative border-border border-t border-dashed">
-              <CornerMark corner="tl" size={10} />
-              <CornerMark corner="tr" size={10} />
-              {/* Perforation notches */}
-              <div className="absolute -top-[7px] left-[calc(50%-7px)] z-10 size-3.5 rounded-full border border-border border-dashed bg-background" />
-              <div className="absolute -bottom-[7px] left-[calc(50%-7px)] z-10 size-3.5 rounded-full border border-border border-dashed bg-background" />
-              <CornerMark corner="bl" size={10} />
-              <CornerMark corner="br" size={10} />
-              <div className="relative grid grid-cols-2 border-border border-t border-dashed">
+              <FrameMarks edges={["top"]} />
+              <div className="relative grid grid-cols-2">
                 {/* Free ticket */}
                 <div
-                  className="group cursor-pointer border-border border-r border-b border-dashed p-5 transition-colors duration-200 hover:bg-accent/50"
+                  className="group cursor-pointer border-border border-r border-dashed p-5 transition-colors duration-200 hover:bg-accent/50"
                   onClick={() => openCal("jiaweing/amajor")}
                   onKeyDown={(e) => {
                     if (e.key === "Enter" || e.key === " ")
@@ -738,7 +731,7 @@ export function ConsultancyContent() {
 
                 {/* $100 ticket */}
                 <div
-                  className="group cursor-pointer border-border border-b border-dashed p-5 transition-colors duration-200 hover:bg-accent/50"
+                  className="group cursor-pointer p-5 transition-colors duration-200 hover:bg-accent/50"
                   onClick={() => openCal("jiaweing/amajor-paid")}
                   onKeyDown={(e) => {
                     if (e.key === "Enter" || e.key === " ")
@@ -788,30 +781,18 @@ export function ConsultancyContent() {
           className="relative overflow-hidden pt-10 md:pt-14"
           id="deliverables"
         >
-          <StarMark
-            style={{ top: 0, left: 0, transform: "translate(-50%, -50%)" }}
-          />
-          <StarMark
-            style={{ top: 0, right: 0, transform: "translate(50%, -50%)" }}
-          />
-          <StarMark
-            style={{ bottom: 0, left: 0, transform: "translate(-50%, 50%)" }}
-          />
-          <StarMark
-            style={{ bottom: 0, right: 0, transform: "translate(50%, 50%)" }}
-          />
           <div className="mb-6 px-6">
             <h2 className="font-medium text-2xl tracking-tighter">
               One session. Four things you leave with.
             </h2>
           </div>
-          <div className="relative grid grid-cols-1 border-border border-y border-dashed md:grid-cols-2">
+          <div className="relative grid grid-cols-1 overflow-hidden border-border border-t border-dashed md:grid-cols-2">
             {deliverables.map((d, i) => {
               const Icon = d.icon;
               return (
                 <div
                   className={[
-                    "flex flex-col border-border border-r border-b border-dashed p-6",
+                    "-mr-px -mb-px flex flex-col border-border border-r border-b border-dashed p-6",
                     i % 2 === 1 ? "md:border-r-0" : "",
                   ].join(" ")}
                   key={d.title}
@@ -838,25 +819,13 @@ export function ConsultancyContent() {
           className="relative overflow-hidden pt-10 md:pt-14"
           id="pricing"
         >
-          <StarMark
-            style={{ top: 0, left: 0, transform: "translate(-50%, -50%)" }}
-          />
-          <StarMark
-            style={{ top: 0, right: 0, transform: "translate(50%, -50%)" }}
-          />
-          <StarMark
-            style={{ bottom: 0, left: 0, transform: "translate(-50%, 50%)" }}
-          />
-          <StarMark
-            style={{ bottom: 0, right: 0, transform: "translate(50%, 50%)" }}
-          />
           <div className="mb-6 px-6">
             <h2 className="font-medium text-2xl tracking-tighter">
               Two ways to book. Same session.
             </h2>
           </div>
-          <div className="relative grid grid-cols-1 border-border border-y border-dashed md:grid-cols-2">
-            <div className="flex flex-col gap-4 border-border border-r border-b border-dashed p-6 md:p-10">
+          <div className="relative grid grid-cols-1 overflow-hidden border-border border-t border-dashed md:grid-cols-2">
+            <div className="-mr-px -mb-px flex flex-col gap-4 border-border border-r border-b border-dashed p-6 md:p-10">
               <div>
                 <p className="font-medium text-[10px] text-muted-foreground/50 uppercase tracking-widest">
                   Free
@@ -878,7 +847,7 @@ export function ConsultancyContent() {
               </Button>
             </div>
 
-            <div className="relative flex flex-col gap-4 border-border border-r border-b border-dashed p-6 md:p-10">
+            <div className="relative -mr-px -mb-px flex flex-col gap-4 border-border border-r border-b border-dashed p-6 md:p-10">
               <DotGridBackground
                 className="text-zinc-950 opacity-[0.04] dark:text-white dark:opacity-[0.07]"
                 dotRadius={1}
@@ -918,18 +887,6 @@ export function ConsultancyContent() {
           className="relative overflow-hidden pt-10 md:pt-14"
           id="credibility"
         >
-          <StarMark
-            style={{ top: 0, left: 0, transform: "translate(-50%, -50%)" }}
-          />
-          <StarMark
-            style={{ top: 0, right: 0, transform: "translate(50%, -50%)" }}
-          />
-          <StarMark
-            style={{ bottom: 0, left: 0, transform: "translate(-50%, 50%)" }}
-          />
-          <StarMark
-            style={{ bottom: 0, right: 0, transform: "translate(50%, 50%)" }}
-          />
           <div className="mx-auto mb-6 max-w-5xl px-6">
             <div className="relative z-10 max-w-xl space-y-3">
               <h2 className="font-medium text-2xl tracking-tighter">
@@ -942,7 +899,7 @@ export function ConsultancyContent() {
               </p>
             </div>
           </div>
-          <div className="relative grid grid-cols-1 border-border border-y border-dashed md:grid-cols-3">
+          <div className="relative grid grid-cols-1 overflow-hidden border-border border-t border-dashed md:grid-cols-3">
             {[
               {
                 stat: "Decosmic",
@@ -976,7 +933,7 @@ export function ConsultancyContent() {
             ].map((c, i) => (
               <a
                 className={[
-                  "flex flex-col gap-2 border-border border-r border-b border-dashed p-6 transition-colors duration-150 hover:bg-muted/10",
+                  "-mr-px -mb-px flex flex-col gap-2 border-border border-r border-b border-dashed p-6 transition-colors duration-150 hover:bg-muted/10",
                   i === 2 ? "md:border-r-0" : "",
                 ].join(" ")}
                 href={c.href}
@@ -1018,28 +975,16 @@ export function ConsultancyContent() {
           className="relative overflow-hidden pt-10 md:pt-14"
           id="process"
         >
-          <StarMark
-            style={{ top: 0, left: 0, transform: "translate(-50%, -50%)" }}
-          />
-          <StarMark
-            style={{ top: 0, right: 0, transform: "translate(50%, -50%)" }}
-          />
-          <StarMark
-            style={{ bottom: 0, left: 0, transform: "translate(-50%, 50%)" }}
-          />
-          <StarMark
-            style={{ bottom: 0, right: 0, transform: "translate(50%, 50%)" }}
-          />
           <div className="mb-6 px-6">
             <h2 className="font-medium text-2xl tracking-tighter">
               Simple. Three steps.
             </h2>
           </div>
-          <div className="relative grid grid-cols-1 border-border border-y border-dashed md:grid-cols-3">
+          <div className="relative grid grid-cols-1 overflow-hidden border-border border-t border-dashed md:grid-cols-3">
             {steps.map((step, index) => (
               <div
                 className={[
-                  "flex flex-col space-y-3 border-border border-r border-b border-dashed p-6",
+                  "-mr-px -mb-px flex flex-col space-y-3 border-border border-r border-b border-dashed p-6",
                   index === steps.length - 1 ? "md:border-r-0" : "",
                 ].join(" ")}
                 key={index}
@@ -1064,18 +1009,6 @@ export function ConsultancyContent() {
       {/* ── FAQ ──────────────────────────────────────────────── */}
       <FadeIn>
         <section className="relative pt-10 md:pt-14" id="faq">
-          <StarMark
-            style={{ top: 0, left: 0, transform: "translate(-50%, -50%)" }}
-          />
-          <StarMark
-            style={{ top: 0, right: 0, transform: "translate(50%, -50%)" }}
-          />
-          <StarMark
-            style={{ bottom: 0, left: 0, transform: "translate(-50%, 50%)" }}
-          />
-          <StarMark
-            style={{ bottom: 0, right: 0, transform: "translate(50%, 50%)" }}
-          />
           <div className="mx-auto mb-2 max-w-5xl px-6">
             <h2 className="font-medium text-2xl tracking-tighter">
               Things people usually ask
@@ -1087,7 +1020,7 @@ export function ConsultancyContent() {
               these questions.
             </p>
           </div>
-          <div className="relative border-border border-y border-dashed">
+          <div className="relative border-border border-t border-dashed">
             <div className="mx-auto max-w-5xl px-6 py-8">
               <FaqAccordion items={faqItems} />
             </div>
@@ -1098,18 +1031,6 @@ export function ConsultancyContent() {
       {/* ── CTA ──────────────────────────────────────────────── */}
       <FadeIn>
         <section className="relative overflow-hidden py-20" id="book">
-          <StarMark
-            style={{ top: 0, left: 0, transform: "translate(-50%, -50%)" }}
-          />
-          <StarMark
-            style={{ top: 0, right: 0, transform: "translate(50%, -50%)" }}
-          />
-          <StarMark
-            style={{ bottom: 0, left: 0, transform: "translate(-50%, 50%)" }}
-          />
-          <StarMark
-            style={{ bottom: 0, right: 0, transform: "translate(50%, 50%)" }}
-          />
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 z-0 opacity-30 [background:radial-gradient(125%_125%_at_50%_0%,transparent_40%,var(--color-pink-600),var(--color-white)_100%)] dark:opacity-100"

@@ -71,7 +71,7 @@ export default function FAQsFour() {
         </p>
       </div>
 
-      <div className="relative border-border border-y border-dashed">
+      <div className="relative border-border border-t border-dashed">
         <div className="mx-auto max-w-5xl px-6 py-8">
           <FaqAccordion items={faqItems} />
         </div>

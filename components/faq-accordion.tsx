@@ -15,7 +15,7 @@ export function FaqAccordion({ items }: { items: FaqEntry[] }) {
     <BouncyAccordion
       classNames={{
         item: "bg-foreground/[0.04] dark:bg-white/[0.05]",
-        trigger: "cursor-pointer gap-6 rounded-2xl py-3.5",
+        trigger: "cursor-pointer gap-6 rounded-lg py-3.5",
         title: "whitespace-normal! font-semibold leading-snug",
         description: "leading-relaxed",
       }}
@@ -24,7 +24,7 @@ export function FaqAccordion({ items }: { items: FaqEntry[] }) {
         title: item.question,
         description: item.answer,
       }))}
-      radius={18}
+      radius={10}
     />
   );
 }

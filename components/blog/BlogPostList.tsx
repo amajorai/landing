@@ -194,7 +194,7 @@ export function BlogPostList({ posts }: BlogPostListProps) {
                       <div className="flex min-w-0 items-center gap-2">
                         {post.date && (
                           <time
-                            className="flex h-6 w-6 shrink-0 items-center justify-center rounded border font-medium text-xs tabular-nums"
+                            className="flex h-6 w-6 shrink-0 items-center justify-center rounded-sm border font-medium text-xs tabular-nums"
                             dateTime={post.date}
                           >
                             {format(new Date(post.date), "d")}

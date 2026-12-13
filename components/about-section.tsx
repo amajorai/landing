@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ProductLogo } from "@/components/product-logo";
 import { FadeIn } from "@/components/ui/fade-in";
-import { StarMark } from "@/components/ui/star-mark";
 
 // ── 1. Live activity feed ─────────────────────────────────────────────────────
 
@@ -216,12 +215,6 @@ function ArchDiagram() {
 export default function ContentSection() {
   return (
     <section className="relative scroll-mt-24 pt-10 md:pt-14" id="about">
-      <StarMark
-        style={{ bottom: 0, left: 0, transform: "translate(-50%, 50%)" }}
-      />
-      <StarMark
-        style={{ bottom: 0, right: 0, transform: "translate(50%, 50%)" }}
-      />
       <div className="mx-auto max-w-5xl px-6">
         <FadeIn duration={0.4}>
           <h2 className="relative z-10 font-medium text-2xl tracking-tighter">
@@ -231,9 +224,9 @@ export default function ContentSection() {
       </div>
 
       <FadeIn delay={0.2} duration={0.5}>
-        <div className="relative mt-6 grid grid-cols-1 border-border border-t border-l border-dashed md:grid-cols-2">
+        <div className="relative mt-6 grid grid-cols-1 overflow-hidden border-border border-t border-dashed md:grid-cols-2">
           {/* Description */}
-          <div className="col-span-1 space-y-4 border-border border-r border-b border-dashed p-6 md:col-span-2 md:p-10">
+          <div className="col-span-1 -mr-px -mb-px space-y-4 border-border border-r border-b border-dashed p-6 md:col-span-2 md:p-10">
             <p className="text-muted-foreground">
               A Major is a Singapore-based software agency. We build websites,
               mobile and desktop apps, browser extensions, and enterprise
@@ -263,7 +256,7 @@ export default function ContentSection() {
           </div>
 
           {/* Activity feed */}
-          <div className="col-span-1 border-border border-r border-b border-dashed p-6 md:p-10">
+          <div className="col-span-1 -mr-px -mb-px border-border border-r border-b border-dashed p-6 md:p-10">
             <p className="mb-3 text-[9px] text-muted-foreground/50 uppercase tracking-widest">
               Example activity
             </p>
@@ -271,7 +264,7 @@ export default function ContentSection() {
           </div>
 
           {/* Architecture diagram */}
-          <div className="col-span-1 border-border border-r border-b border-dashed p-6 md:p-10">
+          <div className="col-span-1 -mr-px -mb-px border-border border-r border-b border-dashed p-6 md:p-10">
             <p className="mb-3 text-[9px] text-muted-foreground/50 uppercase tracking-widest">
               How we ship
             </p>

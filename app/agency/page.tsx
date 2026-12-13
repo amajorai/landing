@@ -13,6 +13,7 @@ import ProcessSection from "@/components/process-section";
 import FeaturesSection from "@/components/services-section";
 import TeamSection from "@/components/team";
 import { FadeIn } from "@/components/ui/fade-in";
+import { FrameMarks } from "@/components/ui/frame-marks";
 import WhoIsThisFor from "@/components/who-is-this-for";
 import StatsSection from "@/components/why-us-section";
 import { getCachedContributions } from "@/lib/get-cached-contributions";
@@ -92,7 +93,7 @@ export const revalidate = 3600;
 function ReferralBanner() {
   return (
     <Link
-      className="group flex items-center justify-between border-border border-t border-dashed px-6 py-4 transition-colors duration-200 hover:bg-muted/10"
+      className="group flex items-center justify-between px-6 py-4 transition-colors duration-200 hover:bg-muted/10"
       href="/referral"
     >
       <div>
@@ -113,7 +114,14 @@ export default function AgencyPage() {
 
   return (
     <>
-      <div>
+      <script
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(agencyFaqSchema) }}
+        type="application/ld+json"
+      />
+
+      <div className="relative">
+        {/* The first frame line under the hero. */}
+        <FrameMarks edges={["bottom"]} />
         <FadeIn>
           <HeroSection />
         </FadeIn>
@@ -179,11 +187,6 @@ export default function AgencyPage() {
       <FadeIn>
         <ReferralBanner />
       </FadeIn>
-
-      <script
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(agencyFaqSchema) }}
-        type="application/ld+json"
-      />
     </>
   );
 }

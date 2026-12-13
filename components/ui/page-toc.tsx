@@ -12,9 +12,13 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from "@/components/ui/drawer";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 export function PageToc({ headings }: { headings: TocHeading[] }) {
   const [open, setOpen] = useState(false);
+  // Phones get the same bottom drawer as search: as tall as its list, at most
+  // half the screen. Wider screens keep the panel on the right edge.
+  const isMobile = useIsMobile();
   const pendingId = useRef<string | null>(null);
 
   useEffect(() => {
@@ -47,7 +51,11 @@ export function PageToc({ headings }: { headings: TocHeading[] }) {
 
       {/* Mobile — button bottom-right above nav bar */}
       <div className="fixed right-4 bottom-20 z-[200] xl:hidden">
-        <Drawer direction="right" onOpenChange={setOpen} open={open}>
+        <Drawer
+          direction={isMobile ? "bottom" : "right"}
+          onOpenChange={setOpen}
+          open={open}
+        >
           <DrawerTrigger asChild>
             <button
               className="rounded-full bg-transparent p-4 shadow-xs backdrop-blur-sm"
@@ -57,7 +65,7 @@ export function PageToc({ headings }: { headings: TocHeading[] }) {
               <span className="sr-only">Page sections</span>
             </button>
           </DrawerTrigger>
-          {/* Full height on the right edge, above the button and the site's docks; only the list scrolls */}
+          {/* Above the button and the site's docks; only the list scrolls */}
           <DrawerContent className="z-[240]" overlayClassName="z-[240]">
             <DrawerHeader>
               <DrawerTitle>Contents</DrawerTitle>

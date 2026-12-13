@@ -30,7 +30,6 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
 import { FadeIn } from "@/components/ui/fade-in";
-import { StarMark } from "@/components/ui/star-mark";
 import { cn } from "@/lib/utils";
 
 const featureSlugMap: Record<string, string> = {
@@ -1602,26 +1601,13 @@ export default function FeaturesSection() {
       </div>
 
       <FadeIn duration={0.4}>
-        <div className="relative grid grid-cols-1 border-border border-t border-l border-dashed md:grid-cols-2">
-          {/* Side border stars */}
-          <StarMark
-            style={{ top: 0, left: 0, transform: "translate(-50%, -50%)" }}
-          />
-          <StarMark
-            style={{ top: 0, right: 0, transform: "translate(50%, -50%)" }}
-          />
-          <StarMark
-            style={{ bottom: 0, left: 0, transform: "translate(-50%, 50%)" }}
-          />
-          <StarMark
-            style={{ bottom: 0, right: 0, transform: "translate(50%, 50%)" }}
-          />
+        <div className="relative grid grid-cols-1 overflow-hidden border-border border-t border-dashed md:grid-cols-2">
           {features.map((feature, index) => {
             const Icon = feature.icon;
             const isFullWidth = feature.className.includes("col-span-2");
             const slug = featureSlugMap[feature.title];
             const cardClass = [
-              "group relative space-y-6 overflow-hidden border-border border-r border-b border-dashed p-10 transition-colors hover:bg-muted/20",
+              "group relative -mr-px -mb-px space-y-6 overflow-hidden border-border border-r border-b border-dashed p-10 transition-colors hover:bg-muted/20",
               feature.className,
             ].join(" ");
             const cardStyle = { minHeight: "300px" };

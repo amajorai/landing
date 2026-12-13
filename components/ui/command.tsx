@@ -90,10 +90,12 @@ function CommandDialog({
             {description}
           </DrawerDescription>
           {/* The card is capped at half the screen: the search box stays
-              pinned and the results scroll, whatever wraps them inside. */}
+              pinned and the results scroll, whatever wraps them inside.
+              The results meet the search box on a straight line, so the
+              card is the only rounded box. */}
           <Command
             className={cn(
-              "min-h-0 flex-1 overflow-hidden *:data-[slot=command-input-wrapper]:shrink-0 [&_[cmdk-list-sizer]>[data-orientation]]:max-h-none [&_[cmdk-list-sizer]>[data-orientation]]:min-h-0 [&_[cmdk-list-sizer]>[data-orientation]]:flex-1 [&_[cmdk-list-sizer]>[data-orientation]]:overscroll-contain [&_[cmdk-list-sizer]]:flex [&_[cmdk-list-sizer]]:min-h-0 [&_[cmdk-list-sizer]]:flex-1 [&_[cmdk-list-sizer]]:flex-col [&_[data-slot=command-list]]:flex [&_[data-slot=command-list]]:max-h-none [&_[data-slot=command-list]]:min-h-0 [&_[data-slot=command-list]]:flex-1 [&_[data-slot=command-list]]:flex-col",
+              "min-h-0 flex-1 overflow-hidden *:data-[slot=command-input-wrapper]:shrink-0 [&_[cmdk-list-sizer]>[data-orientation]]:max-h-none [&_[cmdk-list-sizer]>[data-orientation]]:min-h-0 [&_[cmdk-list-sizer]>[data-orientation]]:flex-1 [&_[cmdk-list-sizer]>[data-orientation]]:overscroll-contain [&_[cmdk-list-sizer]]:flex [&_[cmdk-list-sizer]]:min-h-0 [&_[cmdk-list-sizer]]:flex-1 [&_[cmdk-list-sizer]]:flex-col [&_[data-slot=command-list]]:mt-0 [&_[data-slot=command-list]]:flex [&_[data-slot=command-list]]:max-h-none [&_[data-slot=command-list]]:min-h-0 [&_[data-slot=command-list]]:flex-1 [&_[data-slot=command-list]]:flex-col [&_[data-slot=command-list]]:rounded-none [&_[data-slot=command-list]]:border-b-0 [&_[data-slot=input-group]]:h-12 [&_[data-slot=input-group]]:pb-0",
               commandClassName
             )}
             filter={filter}
@@ -215,7 +217,7 @@ function CommandItem({
   return (
     <CommandPrimitive.Item
       className={cn(
-        "group/command-item relative flex w-full cursor-default select-none items-center gap-2 in-data-[slot=dialog-content]:rounded-3xl rounded-2xl px-3 py-2 font-medium text-sm outline-hidden data-[disabled=true]:pointer-events-none data-selected:bg-muted data-selected:text-foreground data-[disabled=true]:opacity-50 [&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0 data-selected:*:[svg]:text-foreground",
+        "group/command-item relative flex w-full cursor-default select-none items-center gap-2 rounded-md px-3 py-2 font-medium text-sm outline-hidden data-[disabled=true]:pointer-events-none data-selected:bg-muted data-selected:text-foreground data-[disabled=true]:opacity-50 [&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0 data-selected:*:[svg]:text-foreground",
         className
       )}
       data-slot="command-item"

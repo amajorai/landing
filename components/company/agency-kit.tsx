@@ -1,31 +1,17 @@
 import { Check } from "lucide-react";
 import type { ReactNode } from "react";
 import Prism from "@/components/reactbits/prism";
-import { CornerMark } from "@/components/ui/corner-mark";
 import { DotGridBackground } from "@/components/ui/dot-grid-background";
 import { FadeIn } from "@/components/ui/fade-in";
+import { FrameMarks } from "@/components/ui/frame-marks";
 import { PageHeader } from "@/components/ui/page-header";
-import { StarMark } from "@/components/ui/star-mark";
 import { cn } from "@/lib/utils";
 
 /*
  * The /agency page's build, shared by /about and /manifesto: a dashed frame,
- * a two-line title, plain sections with a heading over a dashed grid of cells,
- * and star marks on the corners.
+ * a two-line title and plain sections with a heading over a dashed grid of
+ * cells.
  */
-
-function BottomStars() {
-  return (
-    <>
-      <StarMark
-        style={{ bottom: 0, left: 0, transform: "translate(-50%, 50%)" }}
-      />
-      <StarMark
-        style={{ bottom: 0, right: 0, transform: "translate(50%, 50%)" }}
-      />
-    </>
-  );
-}
 
 export interface StripCell {
   label: string;
@@ -36,8 +22,9 @@ export interface StripCell {
 }
 
 /**
- * The agency page's ticket strip under the hero: three dashed cells with
- * corner ticks and perforation notches on the dividers.
+ * The agency page's ticket strip under the hero: three dashed cells. Its top
+ * line is the first frame line under the hero, so it carries the frame's top
+ * pair of marks.
  */
 function HeroStrip({
   cells,
@@ -49,23 +36,8 @@ function HeroStrip({
   return (
     <FadeIn delay={0.5} duration={0.5}>
       <div className="relative border-border border-t border-dashed">
-        <CornerMark corner="tl" size={10} />
-        <CornerMark corner="tr" size={10} />
+        <FrameMarks edges={["top"]} />
         <div className="relative grid grid-cols-3">
-          <CornerMark corner="bl" size={10} />
-          <CornerMark corner="br" size={10} />
-          {[33.333, 66.667].map((at) => (
-            <span aria-hidden className="contents" key={at}>
-              <span
-                className="absolute -top-[7px] z-10 size-3.5 rounded-full border border-border border-dashed bg-background"
-                style={{ left: `calc(${at}% - 7px)` }}
-              />
-              <span
-                className="absolute -bottom-[7px] z-10 size-3.5 rounded-full border border-border border-dashed bg-background"
-                style={{ left: `calc(${at}% - 7px)` }}
-              />
-            </span>
-          ))}
           {cells.map((cell, i) => (
             <div
               className={cn(
@@ -136,7 +108,6 @@ export function AgencyHero({
 }) {
   return (
     <section className="relative border-border border-b border-dashed pt-6 lg:pt-20">
-      <BottomStars />
       <div className="relative overflow-hidden">
         <div
           aria-hidden
@@ -177,7 +148,11 @@ export function AgencyHero({
           ) : null}
         </div>
       </div>
-      {strip ? <HeroStrip cells={strip} footnote={footnote} /> : null}
+      {strip ? (
+        <HeroStrip cells={strip} footnote={footnote} />
+      ) : (
+        <FrameMarks edges={["bottom"]} />
+      )}
     </section>
   );
 }
@@ -205,7 +180,6 @@ export function AgencySection({
 }) {
   return (
     <section className="relative scroll-mt-24 pt-10 md:pt-14" id={id}>
-      <BottomStars />
       <div className="px-6">
         <FadeIn duration={0.4}>
           <h2 className="font-medium text-2xl tracking-tighter">{title}</h2>

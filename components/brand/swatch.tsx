@@ -31,7 +31,7 @@ export function Swatch({
     <button
       aria-label={`Copy ${name} ${value}`}
       className={cn(
-        "group flex min-h-44 flex-col justify-between rounded-3xl p-5 text-left transition-transform active:scale-[0.98]",
+        "group flex min-h-44 flex-col justify-between rounded-lg p-5 text-left transition-transform active:scale-[0.98]",
         dark ? "text-white" : "text-zinc-950",
         className
       )}

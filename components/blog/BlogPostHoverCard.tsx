@@ -88,15 +88,15 @@ export function BlogPostHoverCard({ slug, children }: BlogPostHoverCardProps) {
           >
             {loading ? (
               <div className="space-y-2">
-                <div className="h-4 w-3/4 animate-pulse rounded bg-muted" />
-                <div className="h-4 w-1/2 animate-pulse rounded bg-muted" />
+                <div className="h-4 w-3/4 animate-pulse rounded-sm bg-muted" />
+                <div className="h-4 w-1/2 animate-pulse rounded-sm bg-muted" />
               </div>
             ) : preview ? (
               <div className="space-y-3">
                 {preview.cover && (
                   <img
                     alt=""
-                    className="h-32 w-full rounded object-cover"
+                    className="h-32 w-full rounded-sm object-cover"
                     src={preview.cover}
                   />
                 )}

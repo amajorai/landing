@@ -179,13 +179,13 @@ export function Plate({
     <FadeIn className="h-full" delay={delay}>
       <div
         className={cn(
-          "flex h-full flex-col rounded-3xl bg-foreground/[0.04] p-3 dark:bg-white/[0.05]",
+          "flex h-full flex-col rounded-lg bg-foreground/[0.04] p-3 dark:bg-white/[0.05]",
           className
         )}
       >
         <div
           className={cn(
-            "relative flex items-center justify-center overflow-hidden rounded-[1.25rem] p-6",
+            "relative flex items-center justify-center overflow-hidden rounded-md p-6",
             aspect,
             fill,
             artClassName
@@ -239,7 +239,7 @@ export function StatRow({
   footnote?: ReactNode;
 }) {
   return (
-    <div className="rounded-3xl bg-foreground p-6 text-background sm:p-8">
+    <div className="rounded-lg bg-foreground p-6 text-background sm:p-8">
       <div className="grid gap-8 sm:grid-cols-3">
         {stats.map((stat) => (
           <div key={stat.label}>
@@ -276,7 +276,7 @@ export function CompanyCta({
   return (
     <section className="px-6 pt-6 pb-16 sm:px-10">
       <FadeIn>
-        <div className="am-accent am-accent-cta relative overflow-hidden rounded-[2rem] px-6 py-14 text-center text-zinc-950 sm:px-12">
+        <div className="am-accent am-accent-cta relative overflow-hidden rounded-lg px-6 py-14 text-center text-zinc-950 sm:px-12">
           <h2 className="mx-auto max-w-xl text-balance font-medium text-4xl leading-[1.05] tracking-tighter sm:text-5xl">
             {title}
           </h2>

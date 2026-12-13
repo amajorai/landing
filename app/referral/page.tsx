@@ -14,6 +14,9 @@ export const metadata = generateMetadata({
     "Singapore agency referral",
     "5% commission",
   ],
+  // Only the hidden /agency page links here and it is not in the sitemap, so
+  // keep it out of search results too.
+  noIndex: true,
 });
 
 export default function ReferralPage() {

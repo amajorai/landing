@@ -11,7 +11,6 @@ const linkRows = [
   {
     id: "agency",
     links: [
-      { title: "Agency", href: "/agency" },
       { title: "Services", href: "/services" },
       { title: "Comparisons", href: "/compare" },
     ],

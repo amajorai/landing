@@ -48,11 +48,14 @@ export function BlogPostHoverCard({ slug, children }: BlogPostHoverCardProps) {
     }
   }, [isVisible, preview, loading, slug]);
 
-  const handleMouseMove = (e: React.MouseEvent) => {
+  // A preview for mouse hover only: on touch screens a tap just opens the post.
+  const handleMouseMove = (e: React.PointerEvent) => {
+    if (e.pointerType !== "mouse") return;
     setPosition({ x: e.clientX, y: e.clientY + 16 });
   };
 
-  const handleMouseEnter = (e: React.MouseEvent) => {
+  const handleMouseEnter = (e: React.PointerEvent) => {
+    if (e.pointerType !== "mouse") return;
     setPosition({ x: e.clientX, y: e.clientY + 16 });
 
     hoverTimeoutRef.current = setTimeout(() => {
@@ -70,9 +73,9 @@ export function BlogPostHoverCard({ slug, children }: BlogPostHoverCardProps) {
   return (
     <div
       className="inline-block"
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
-      onMouseMove={handleMouseMove}
+      onPointerEnter={handleMouseEnter}
+      onPointerLeave={handleMouseLeave}
+      onPointerMove={handleMouseMove}
       ref={triggerRef}
     >
       {children}

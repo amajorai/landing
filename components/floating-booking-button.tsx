@@ -1,21 +1,17 @@
 "use client";
-import { getCalApi } from "@calcom/embed-react";
 import { Calendar } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
 import { Button } from "@/components/ui/button";
+import { openBooking } from "@/lib/booking";
 
 export function FloatingBookingButton() {
   const pathname = usePathname();
   const { resolvedTheme } = useTheme();
   if (pathname === "/") return null;
-  const handleBookCall = async () => {
+  const handleBookCall = () => {
     const calTheme = (resolvedTheme as "dark" | "light") ?? "light";
-    const cal = await getCalApi({ namespace: `amajor-${calTheme}` });
-    cal("modal", {
-      calLink: "jiaweing/amajor",
-      config: { layout: "month_view", theme: calTheme },
-    });
+    openBooking({ namespace: `amajor-${calTheme}`, theme: calTheme });
   };
 
   return (

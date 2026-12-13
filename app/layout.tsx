@@ -4,6 +4,7 @@ import { Geist_Mono } from "next/font/google";
 import localFont from "next/font/local";
 import { Toaster } from "sileo";
 import { PlausibleWrapper } from "@/components/analytics/plausible-provider";
+import { BookingDrawer } from "@/components/booking-drawer";
 import { FloatingBookingButton } from "@/components/floating-booking-button";
 import FooterSection from "@/components/footer";
 import Header from "@/components/header";
@@ -104,6 +105,7 @@ export default function RootLayout({
             <TooltipProvider>
               <Header products={products} />
               <FloatingBookingButton />
+              <BookingDrawer />
               <SeasonalEffects />
               {children}
               <FooterSection />

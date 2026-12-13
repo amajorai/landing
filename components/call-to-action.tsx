@@ -1,15 +1,9 @@
 "use client";
-import { getCalApi } from "@calcom/embed-react";
 import { Button } from "@/components/ui/button";
+import { openBooking } from "@/lib/booking";
 
 export default function CallToAction() {
-  const handleBookCall = async () => {
-    const cal = await getCalApi({ namespace: "amajor" });
-    cal("modal", {
-      calLink: "jiaweing/amajor",
-      config: { layout: "month_view" },
-    });
-  };
+  const handleBookCall = () => openBooking();
 
   return (
     <section

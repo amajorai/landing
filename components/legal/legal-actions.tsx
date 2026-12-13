@@ -3,11 +3,11 @@
 import { Check, ChevronDown, Copy, ExternalLink } from "lucide-react";
 import { useState } from "react";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+  DropDrawer,
+  DropDrawerContent,
+  DropDrawerItem,
+  DropDrawerTrigger,
+} from "@/components/ui/dropdrawer";
 
 const pill =
   "inline-flex h-8 items-center gap-1.5 rounded-full bg-foreground/[0.06] px-3 font-medium text-sm transition-colors hover:bg-foreground/[0.1] dark:bg-white/[0.08] dark:hover:bg-white/[0.12]";
@@ -55,28 +55,28 @@ export function LegalActions({
         )}
         {copied ? "Copied" : "Copy Markdown"}
       </button>
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
+      <DropDrawer>
+        <DropDrawerTrigger asChild>
           <button className={pill} type="button">
             Open
             <ChevronDown className="size-3.5 opacity-60" />
           </button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="start" className="w-52">
-          <DropdownMenuItem onClick={openMarkdown}>
-            <ExternalLink className="mr-2 size-4" />
+        </DropDrawerTrigger>
+        <DropDrawerContent align="start" className="w-52" title="Open">
+          <DropDrawerItem onClick={openMarkdown}>
+            <ExternalLink className="size-4" />
             Open Markdown
-          </DropdownMenuItem>
-          <DropdownMenuItem onClick={() => openIn("https://chatgpt.com/?q=")}>
-            <ExternalLink className="mr-2 size-4" />
+          </DropDrawerItem>
+          <DropDrawerItem onClick={() => openIn("https://chatgpt.com/?q=")}>
+            <ExternalLink className="size-4" />
             Open in ChatGPT
-          </DropdownMenuItem>
-          <DropdownMenuItem onClick={() => openIn("https://claude.ai/new?q=")}>
-            <ExternalLink className="mr-2 size-4" />
+          </DropDrawerItem>
+          <DropDrawerItem onClick={() => openIn("https://claude.ai/new?q=")}>
+            <ExternalLink className="size-4" />
             Open in Claude
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
+          </DropDrawerItem>
+        </DropDrawerContent>
+      </DropDrawer>
     </div>
   );
 }

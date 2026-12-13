@@ -1,20 +1,14 @@
 "use client";
-import { getCalApi } from "@calcom/embed-react";
 import { Check } from "lucide-react";
 import Prism from "@/components/reactbits/prism";
 import { Button } from "@/components/ui/button";
 import { DotGridBackground } from "@/components/ui/dot-grid-background";
 import { FadeIn } from "@/components/ui/fade-in";
 import { PageHeader } from "@/components/ui/page-header";
+import { openBooking } from "@/lib/booking";
 
 export default function HeroSection() {
-  const handleBookCall = async () => {
-    const cal = await getCalApi({ namespace: "amajor" });
-    cal("modal", {
-      calLink: "jiaweing/amajor",
-      config: { layout: "month_view" },
-    });
-  };
+  const handleBookCall = () => openBooking();
 
   return (
     <>

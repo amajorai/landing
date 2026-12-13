@@ -19,6 +19,7 @@ import {
   designServices,
   desktopServices,
   frontendServices,
+  fullStackServices,
   mobileServices,
   paymentsServices,
   toolingServices,
@@ -64,6 +65,7 @@ const specialistOfferings = [
 
 const categoryGroups = [
   { label: "Frontend", services: frontendServices },
+  { label: "Full-stack Frameworks", services: fullStackServices },
   { label: "CMS & E-commerce Platforms", services: cmsServices },
   { label: "Backend & API", services: backendServices },
   { label: "Database & Storage", services: databaseServices },

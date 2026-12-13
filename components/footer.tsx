@@ -6,18 +6,32 @@ import { Logo } from "@/components/logo";
 import { FadeIn } from "@/components/ui/fade-in";
 
 // The header carries no page links for now, so every page link lives here.
-const links = [
-  { title: "About", href: "/about" },
-  { title: "Manifesto", href: "/manifesto" },
-  { title: "Blog", href: "/blog" },
+// Two rows: the agency pages first, then the company pages.
+const linkRows = [
   {
-    title: "Careers",
-    href: "https://www.notion.so/42d020b872164c31aaae5aa30b2c30fc?pvs=106",
+    id: "agency",
+    links: [
+      { title: "Agency", href: "/agency" },
+      { title: "Services", href: "/services" },
+      { title: "Comparisons", href: "/compare" },
+    ],
   },
-  { title: "Brand Story", href: "/story" },
-  { title: "Brand Kit", href: "/brand" },
-  { title: "Privacy", href: "/privacy" },
-  { title: "Terms", href: "/terms" },
+  {
+    id: "company",
+    links: [
+      { title: "About", href: "/about" },
+      { title: "Manifesto", href: "/manifesto" },
+      { title: "Blog", href: "/blog" },
+      {
+        title: "Careers",
+        href: "https://www.notion.so/42d020b872164c31aaae5aa30b2c30fc?pvs=106",
+      },
+      { title: "Brand Story", href: "/story" },
+      { title: "Brand Kit", href: "/brand" },
+      { title: "Privacy", href: "/privacy" },
+      { title: "Terms", href: "/terms" },
+    ],
+  },
 ];
 
 export default function FooterSection() {
@@ -57,27 +71,34 @@ export default function FooterSection() {
 
         {/* Horizontal links */}
         <FadeIn delay={0.15} duration={0.4}>
-          <div className="mx-auto my-8 flex max-w-xs flex-row flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm sm:max-w-none md:gap-6">
-            {links.map((link) => (
-              <Fragment key={link.title}>
-                {link.href.startsWith("/") ? (
-                  <Link
-                    className="block px-2 py-1 text-center text-muted-foreground duration-150 hover:text-primary"
-                    href={link.href as any}
-                  >
-                    <span>{link.title}</span>
-                  </Link>
-                ) : (
-                  <a
-                    className="block px-2 py-1 text-center text-muted-foreground duration-150 hover:text-primary"
-                    href={link.href}
-                    rel="noopener noreferrer"
-                    target="_blank"
-                  >
-                    <span>{link.title}</span>
-                  </a>
-                )}
-              </Fragment>
+          <div className="my-8 flex flex-col gap-y-2">
+            {linkRows.map((row) => (
+              <div
+                className="mx-auto flex max-w-xs flex-row flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm sm:max-w-none md:gap-6"
+                key={row.id}
+              >
+                {row.links.map((link) => (
+                  <Fragment key={link.title}>
+                    {link.href.startsWith("/") ? (
+                      <Link
+                        className="block px-2 py-1 text-center text-muted-foreground duration-150 hover:text-primary"
+                        href={link.href as any}
+                      >
+                        <span>{link.title}</span>
+                      </Link>
+                    ) : (
+                      <a
+                        className="block px-2 py-1 text-center text-muted-foreground duration-150 hover:text-primary"
+                        href={link.href}
+                        rel="noopener noreferrer"
+                        target="_blank"
+                      >
+                        <span>{link.title}</span>
+                      </a>
+                    )}
+                  </Fragment>
+                ))}
+              </div>
             ))}
           </div>
         </FadeIn>

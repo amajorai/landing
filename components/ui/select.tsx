@@ -17,7 +17,7 @@ function SelectGroup({
 }: React.ComponentProps<typeof SelectPrimitive.Group>) {
   return (
     <SelectPrimitive.Group
-      className={cn("scroll-my-1.5 p-1.5", className)}
+      className={cn("scroll-my-1.5", className)}
       data-slot="select-group"
       {...props}
     />
@@ -68,7 +68,7 @@ function SelectContent({
       <SelectPrimitive.Content
         align={align}
         className={cn(
-          "data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 open:fade-in-0 open:zoom-in-95 closed:fade-out-0 closed:zoom-out-95 relative z-50 max-h-(--radix-select-content-available-height) min-w-36 origin-(--radix-select-content-transform-origin) closed:animate-out overflow-y-auto overflow-x-hidden rounded-lg bg-popover text-popover-foreground shadow-lg ring-1 ring-foreground/5 duration-100 open:animate-in data-[align-trigger=true]:animate-none dark:ring-foreground/10",
+          "data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 open:fade-in-0 open:zoom-in-95 closed:fade-out-0 closed:zoom-out-95 relative z-50 max-h-(--radix-select-content-available-height) min-w-36 max-w-[calc(100vw-1.25rem)] origin-(--radix-select-content-transform-origin) closed:animate-out overflow-y-auto overflow-x-hidden rounded-lg bg-popover text-popover-foreground shadow-lg ring-1 ring-foreground/5 duration-100 open:animate-in data-[align-trigger=true]:animate-none dark:ring-foreground/10",
           position === "popper" &&
             "data-[side=left]:-translate-x-1 data-[side=right]:translate-x-1 data-[side=bottom]:translate-y-1 data-[side=top]:-translate-y-1",
           className
@@ -80,10 +80,9 @@ function SelectContent({
       >
         <SelectScrollUpButton />
         <SelectPrimitive.Viewport
-          className={cn(
-            "data-[position=popper]:h-(--radix-select-trigger-height) data-[position=popper]:w-full data-[position=popper]:min-w-(--radix-select-trigger-width)",
-            position === "popper" && ""
-          )}
+          // The popup is the only rounded box: rows are square and run from
+          // edge to edge of it, like the rows of the dropdown menu.
+          className="py-1.5 data-[position=popper]:h-(--radix-select-trigger-height) data-[position=popper]:w-full data-[position=popper]:min-w-(--radix-select-trigger-width)"
           data-position={position}
         >
           {children}
@@ -100,7 +99,7 @@ function SelectLabel({
 }: React.ComponentProps<typeof SelectPrimitive.Label>) {
   return (
     <SelectPrimitive.Label
-      className={cn("px-3 py-2.5 text-muted-foreground text-xs", className)}
+      className={cn("px-4.5 py-2.5 text-muted-foreground text-xs", className)}
       data-slot="select-label"
       {...props}
     />
@@ -115,13 +114,13 @@ function SelectItem({
   return (
     <SelectPrimitive.Item
       className={cn(
-        "relative flex w-full cursor-default select-none items-center gap-2.5 rounded-md py-2 pr-8 pl-3 font-medium text-sm outline-hidden focus:bg-accent focus:text-accent-foreground not-data-[variant=destructive]:focus:**:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",
+        "relative flex w-full cursor-default select-none items-center gap-2.5 py-2 pr-9.5 pl-4.5 font-medium text-sm outline-hidden focus:bg-accent focus:text-accent-foreground not-data-[variant=destructive]:focus:**:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",
         className
       )}
       data-slot="select-item"
       {...props}
     >
-      <span className="pointer-events-none absolute right-2 flex size-4 items-center justify-center">
+      <span className="pointer-events-none absolute right-3.5 flex size-4 items-center justify-center">
         <SelectPrimitive.ItemIndicator>
           <CheckIcon className="pointer-events-none" />
         </SelectPrimitive.ItemIndicator>
@@ -137,10 +136,7 @@ function SelectSeparator({
 }: React.ComponentProps<typeof SelectPrimitive.Separator>) {
   return (
     <SelectPrimitive.Separator
-      className={cn(
-        "pointer-events-none -mx-1.5 my-1.5 h-px bg-border",
-        className
-      )}
+      className={cn("pointer-events-none my-1.5 h-px bg-border", className)}
       data-slot="select-separator"
       {...props}
     />

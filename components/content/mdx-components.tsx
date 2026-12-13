@@ -152,8 +152,10 @@ export const mdxComponents: MDXComponents = {
   code: InlineCode,
   pre: CodeBlock,
   img: ImageComponent,
+  // The frame is the one rounded box. It has no padding, so the dashed row
+  // lines run from edge to edge of it.
   table: ({ children }) => (
-    <Frame className="my-4 w-full overflow-hidden py-0">
+    <Frame className="my-4 w-full overflow-hidden p-0">
       <Table className="!mt-1.5 mb-1">{children}</Table>
     </Frame>
   ),
@@ -161,10 +163,16 @@ export const mdxComponents: MDXComponents = {
   tbody: (props) => <TableBody {...props} />,
   tr: (props) => <TableRow {...props} />,
   th: ({ style: _style, ...props }) => (
-    <TableHead className="whitespace-normal break-words" {...props} />
+    <TableHead
+      className="whitespace-normal break-words py-2 leading-snug"
+      {...props}
+    />
   ),
   td: ({ style: _style, ...props }) => (
-    <TableCell className="whitespace-normal break-words" {...props} />
+    <TableCell
+      className="whitespace-normal break-words leading-snug"
+      {...props}
+    />
   ),
   Callout,
 };

@@ -1,8 +1,9 @@
-import { ArrowUpRight, Check, Download, X } from "lucide-react";
+import { ArrowUpRight, Check, X } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { FileDownload } from "@/components/brand/file-download";
 import { Swatch } from "@/components/brand/swatch";
 import {
   AgencyCell,
@@ -221,30 +222,6 @@ const RULES: { ok: boolean; title: string; line: string }[] = [
   },
 ];
 
-function DownloadPill({
-  href,
-  label,
-  className,
-}: {
-  href: string;
-  label: string;
-  className?: string;
-}) {
-  return (
-    <a
-      className={cn(
-        "inline-flex h-8 items-center gap-1.5 rounded-full bg-foreground/[0.06] px-3 font-medium text-xs transition-colors hover:bg-foreground/[0.12] dark:bg-white/[0.08] dark:hover:bg-white/[0.14]",
-        className
-      )}
-      download
-      href={href}
-    >
-      <Download className="size-3.5" />
-      {label}
-    </a>
-  );
-}
-
 /** The preview plate inside a cell: the file on the surface it is made for. */
 function Preview({
   surface,
@@ -286,8 +263,16 @@ function AssetCells({ assets }: { assets: Asset[] }) {
           </p>
         </div>
         <div className="flex gap-1.5">
-          <DownloadPill href={`/brand/${asset.file}.svg`} label="SVG" />
-          <DownloadPill href={`/brand/${asset.file}.png`} label="PNG" />
+          <FileDownload
+            busyLabel="SVG"
+            href={`/brand/${asset.file}.svg`}
+            label="SVG"
+          />
+          <FileDownload
+            busyLabel="PNG"
+            href={`/brand/${asset.file}.png`}
+            label="PNG"
+          />
         </div>
       </div>
     </AgencyCell>
@@ -306,12 +291,11 @@ export default function BrandPage() {
       <AgencyHero
         actions={
           <>
-            <Button asChild className="!py-0 !h-9 rounded-full px-4" size="lg">
-              <a download href={KIT_ZIP}>
-                <Download className="size-4" />
-                Download everything
-              </a>
-            </Button>
+            <FileDownload
+              href={KIT_ZIP}
+              label="Download everything"
+              width={216}
+            />
             <Link
               className="text-muted-foreground text-sm transition-colors hover:text-foreground"
               href="/story"
@@ -401,7 +385,8 @@ export default function BrandPage() {
             ) : null}
             <div className="mt-auto flex flex-wrap items-center gap-1.5 pt-5">
               {product.files.map((file) => (
-                <DownloadPill
+                <FileDownload
+                  busyLabel={file.label}
                   href={file.href}
                   key={file.href}
                   label={file.label}

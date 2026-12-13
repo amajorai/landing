@@ -154,25 +154,40 @@ export const mdxComponents: MDXComponents = {
   img: ImageComponent,
   // The frame is the one rounded box. It has no padding, so the dashed row
   // lines run from edge to edge of it.
+  // On a phone a wide table scrolls sideways inside the frame, never the page.
+  // Every column keeps at least 8rem, so text wraps a little instead of being
+  // squeezed into a tall, thin column, and the edge fades while more columns
+  // sit off to the side.
   table: ({ children }) => (
-    <Frame className="my-4 w-full overflow-hidden p-0">
-      <Table className="!mt-1.5 mb-1">{children}</Table>
+    <Frame className="my-4 w-full min-w-0 overflow-hidden p-0">
+      <Table
+        className="!mt-1.5 mb-1"
+        containerClassName="scroll-fade-effect-x overscroll-x-contain [--mask-width:40px]"
+      >
+        {children}
+      </Table>
     </Frame>
   ),
   thead: (props) => <TableHeader {...props} />,
   tbody: (props) => <TableBody {...props} />,
   tr: (props) => <TableRow {...props} />,
-  th: ({ style: _style, ...props }) => (
+  // The min width sits on an inner block, which every browser honours inside
+  // a table cell (min-width on the cell itself is not reliable).
+  th: ({ style: _style, children, ...props }) => (
     <TableHead
       className="whitespace-normal break-words py-2 leading-snug"
       {...props}
-    />
+    >
+      <div className="min-w-32">{children}</div>
+    </TableHead>
   ),
-  td: ({ style: _style, ...props }) => (
+  td: ({ style: _style, children, ...props }) => (
     <TableCell
       className="whitespace-normal break-words leading-snug"
       {...props}
-    />
+    >
+      <div className="min-w-32">{children}</div>
+    </TableCell>
   ),
   Callout,
 };

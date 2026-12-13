@@ -7,6 +7,7 @@ import { useMemo, useRef, useState } from "react";
 import { BlogPostHoverCard } from "@/components/blog/BlogPostHoverCard";
 import { PostTags } from "@/components/blog/PostTags";
 import { FadeIn } from "@/components/ui/fade-in";
+import { Frame } from "@/components/ui/frame";
 import { Input } from "@/components/ui/input";
 import { Toggle } from "@/components/ui/toggle";
 import type { BlogPost } from "@/lib/content";
@@ -22,12 +23,6 @@ export function BlogPostList({ posts }: BlogPostListProps) {
   const searchParams = useSearchParams();
   const [searchQuery, setSearchQuery] = useState(searchParams.get("q") || "");
 
-  // Get selected tags from URL
-  const selectedTags = useMemo(() => {
-    const tags = searchParams.get("tags");
-    return tags ? tags.split(",") : [];
-  }, [searchParams]);
-
   // All unique tags sorted alphabetically
   const allTags = useMemo(() => {
     const tags = new Set<string>();
@@ -38,6 +33,13 @@ export function BlogPostList({ posts }: BlogPostListProps) {
     }
     return [...tags].sort((a, b) => a.localeCompare(b));
   }, [posts]);
+
+  // Selected tags come from the URL. A tag that no post carries is ignored, so
+  // an old link cannot leave the list empty with no filter shown as on.
+  const selectedTags = useMemo(() => {
+    const tags = searchParams.get("tags");
+    return tags ? tags.split(",").filter((tag) => allTags.includes(tag)) : [];
+  }, [searchParams, allTags]);
 
   // Tag name -> notion color
   const tagColors = useMemo(() => {
@@ -52,16 +54,9 @@ export function BlogPostList({ posts }: BlogPostListProps) {
     return colorMap;
   }, [posts]);
 
-  // Filter posts based on search and tags
-  const filteredPosts = useMemo(() => {
+  // Posts that match the search box
+  const searchedPosts = useMemo(() => {
     return posts.filter((post) => {
-      // Tag filter
-      if (selectedTags.length > 0) {
-        const hasAnyTag = selectedTags.some((tag) => post.tags.includes(tag));
-        if (!hasAnyTag) return false;
-      }
-
-      // Search filter
       if (searchQuery.trim()) {
         const query = searchQuery.toLowerCase();
         const matchesTitle = post.title.toLowerCase().includes(query);
@@ -81,7 +76,27 @@ export function BlogPostList({ posts }: BlogPostListProps) {
 
       return true;
     });
-  }, [posts, selectedTags, searchQuery]);
+  }, [posts, searchQuery]);
+
+  // Posts that match the search box and the selected tags
+  const filteredPosts = useMemo(() => {
+    if (selectedTags.length === 0) {
+      return searchedPosts;
+    }
+    return searchedPosts.filter((post) =>
+      selectedTags.some((tag) => post.tags.includes(tag))
+    );
+  }, [searchedPosts, selectedTags]);
+
+  // A filter is shown only while it leads to at least one post. One that is
+  // on stays, so it can be switched off.
+  const visibleTags = useMemo(() => {
+    return allTags.filter(
+      (tag) =>
+        selectedTags.includes(tag) ||
+        searchedPosts.some((post) => post.tags.includes(tag))
+    );
+  }, [allTags, selectedTags, searchedPosts]);
 
   // Group filtered posts by month
   const groupedPosts = useMemo(() => {
@@ -134,41 +149,39 @@ export function BlogPostList({ posts }: BlogPostListProps) {
 
   return (
     <div className="space-y-6">
-      {/* Tag Filters - rendered first so search overlaps via z-index */}
-      {allTags.length > 0 && (
-        <FadeIn delay={0}>
-          <div className="relative z-0 mx-2 -mb-6 flex flex-wrap justify-center rounded-xl rounded-b-none bg-muted/50 px-1 py-2">
-            {allTags.map((tag) => (
-              <Toggle
-                aria-label={`Filter by ${tag}`}
-                className="h-7 gap-1.5 border-0 px-2 text-foreground text-xs shadow-none hover:text-current"
-                key={tag}
-                onPressedChange={() => toggleTag(tag)}
-                pressed={selectedTags.includes(tag)}
-                size="sm"
-                variant="default"
-              >
-                <span
-                  className={cn(
-                    "h-1.5 w-1.5 rounded-full",
-                    getTagColorClass(tag, tagColors[tag])
-                  )}
-                />
-                <span className="capitalize">{tag}</span>
-              </Toggle>
-            ))}
-          </div>
-        </FadeIn>
-      )}
-
-      {/* Search Input - sits on top of tags card */}
-      <FadeIn delay={0.05}>
-        <Input
-          className="!bg-muted relative z-10 h-12 border-0 shadow-none"
-          onChange={(e) => handleSearchChange(e.target.value)}
-          placeholder="Search"
-          value={searchQuery}
-        />
+      {/* Search and tag filters share one frame: one row, two on phones. */}
+      <FadeIn delay={0}>
+        <Frame className="p-0 transition-shadow has-[input:focus-visible]:ring-3 has-[input:focus-visible]:ring-ring/30 sm:flex-row sm:items-center">
+          <Input
+            className="h-12 shrink-0 rounded-none border-0 bg-transparent px-4 shadow-none focus-visible:ring-0 sm:flex-1"
+            onChange={(e) => handleSearchChange(e.target.value)}
+            placeholder="Search"
+            value={searchQuery}
+          />
+          {visibleTags.length > 0 && (
+            <div className="flex h-12 shrink-0 items-center gap-1 overflow-x-auto border-border border-t border-dashed px-2 [scrollbar-width:none] sm:max-w-[60%] sm:border-t-0 [&::-webkit-scrollbar]:hidden">
+              {visibleTags.map((tag) => (
+                <Toggle
+                  aria-label={`Filter by ${tag}`}
+                  className="h-8 shrink-0 gap-1.5 px-3 text-xs"
+                  key={tag}
+                  onPressedChange={() => toggleTag(tag)}
+                  pressed={selectedTags.includes(tag)}
+                  size="sm"
+                  variant="default"
+                >
+                  <span
+                    className={cn(
+                      "h-1.5 w-1.5 rounded-full",
+                      getTagColorClass(tag, tagColors[tag])
+                    )}
+                  />
+                  <span className="capitalize">{tag}</span>
+                </Toggle>
+              ))}
+            </div>
+          )}
+        </Frame>
       </FadeIn>
 
       {/* Posts List */}

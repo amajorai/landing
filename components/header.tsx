@@ -1,5 +1,4 @@
 "use client";
-import { getCalApi } from "@calcom/embed-react";
 import {
   BookOpen,
   Home,
@@ -32,6 +31,7 @@ import {
   NavigationMenuTrigger,
 } from "@/components/ui/navigation-menu";
 import type { NavProduct } from "@/lib/nav-products";
+import { openBooking } from "@/lib/booking";
 
 // Nav items for non-agency pages (home, products, blog, generic)
 const generalNavItems = [
@@ -70,6 +70,11 @@ export default function Header({ products = [] }: HeaderProps) {
   useEffect(() => {
     themeRef.current = resolvedTheme;
   }, [resolvedTheme]);
+  // Booking calendar: a bottom drawer on phones, the Cal.com modal elsewhere
+  const bookCall = () => {
+    const calTheme = (themeRef.current as "dark" | "light") ?? "light";
+    openBooking({ namespace: `amajor-${calTheme}`, theme: calTheme });
+  };
 
   const isAgencyRealm =
     pathname.startsWith("/agency") ||
@@ -156,11 +161,7 @@ export default function Header({ products = [] }: HeaderProps) {
       } else if (ctrl && !e.shiftKey && e.key === "b") {
         e.preventDefault();
         const calTheme = (themeRef.current as "dark" | "light") ?? "light";
-        const cal = await getCalApi({ namespace: `amajor-${calTheme}` });
-        cal("modal", {
-          calLink: "jiaweing/amajor",
-          config: { layout: "month_view", theme: calTheme },
-        });
+        openBooking({ namespace: `amajor-${calTheme}`, theme: calTheme });
         // Agency new-project intake — temporarily disabled.
         // } else if (ctrl && !e.shiftKey && e.key === ".") {
         //   e.preventDefault();
@@ -414,17 +415,7 @@ export default function Header({ products = [] }: HeaderProps) {
                     <Button
                       aria-label="Book Session"
                       className="h-8 rounded-full px-3 text-xs"
-                      onClick={async () => {
-                        const calTheme =
-                          (themeRef.current as "dark" | "light") ?? "light";
-                        const cal = await getCalApi({
-                          namespace: `amajor-${calTheme}`,
-                        });
-                        cal("modal", {
-                          calLink: "jiaweing/amajor",
-                          config: { layout: "month_view", theme: calTheme },
-                        });
-                      }}
+                      onClick={bookCall}
                       size="sm"
                     >
                       <Plus className="mr-1 h-3 w-3" />
@@ -534,17 +525,7 @@ export default function Header({ products = [] }: HeaderProps) {
               {pathname === "/" ? (
                 <button
                   className="absolute top-0 left-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-foreground text-background shadow-lg duration-150 active:scale-95"
-                  onClick={async () => {
-                    const calTheme =
-                      (themeRef.current as "dark" | "light") ?? "light";
-                    const cal = await getCalApi({
-                      namespace: `amajor-${calTheme}`,
-                    });
-                    cal("modal", {
-                      calLink: "jiaweing/amajor",
-                      config: { layout: "month_view", theme: calTheme },
-                    });
-                  }}
+                  onClick={bookCall}
                   type="button"
                 >
                   <Plus className="h-6 w-6" />

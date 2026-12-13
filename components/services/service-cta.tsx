@@ -1,6 +1,6 @@
 "use client";
-import { getCalApi } from "@calcom/embed-react";
 import { Button } from "@/components/ui/button";
+import { openBooking } from "@/lib/booking";
 
 interface ServiceCtaProps {
   techName: string;
@@ -8,13 +8,7 @@ interface ServiceCtaProps {
 }
 
 export function ServiceCta({ techName, targetAudience }: ServiceCtaProps) {
-  const handleBookCall = async () => {
-    const cal = await getCalApi({ namespace: "amajor" });
-    cal("modal", {
-      calLink: "jiaweing/amajor",
-      config: { layout: "month_view" },
-    });
-  };
+  const handleBookCall = () => openBooking();
 
   return (
     <section className="relative overflow-hidden py-20" id="contact">

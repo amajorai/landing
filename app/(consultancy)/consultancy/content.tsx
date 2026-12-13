@@ -1,6 +1,5 @@
 "use client";
 
-import { getCalApi } from "@calcom/embed-react";
 import {
   BookOpen,
   Calendar,
@@ -19,6 +18,7 @@ import { DotGridBackground } from "@/components/ui/dot-grid-background";
 import { FadeIn } from "@/components/ui/fade-in";
 import { FrameMarks } from "@/components/ui/frame-marks";
 import { PageHeader } from "@/components/ui/page-header";
+import { openBooking } from "@/lib/booking";
 
 // ── Animated visuals ─────────────────────────────────────────────────────────
 
@@ -618,10 +618,7 @@ const faqItems = [
 // ── Page ─────────────────────────────────────────────────────────────────────
 
 export function ConsultancyContent() {
-  const openCal = async (calLink: string) => {
-    const cal = await getCalApi({ namespace: "amajor" });
-    cal("modal", { calLink, config: { layout: "month_view" } });
-  };
+  const openCal = (calLink: string) => openBooking({ calLink });
 
   return (
     <>

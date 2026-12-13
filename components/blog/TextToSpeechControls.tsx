@@ -2,7 +2,8 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import {
-  ChevronUp,
+  Check,
+  ChevronDown,
   Minus,
   Pause,
   Play,
@@ -15,6 +16,21 @@ import {
 import * as React from "react";
 import ElasticSlider from "@/components/ElasticSlider";
 import { Button } from "@/components/ui/button";
+import { focusDrawer } from "@/components/ui/credenza";
+import {
+  Drawer,
+  DrawerBody,
+  DrawerContent,
+  DrawerDescription,
+  DrawerHeader,
+  DrawerTitle,
+} from "@/components/ui/drawer";
+import {
+  DropDrawer,
+  DropDrawerContent,
+  DropDrawerItem,
+  DropDrawerTrigger,
+} from "@/components/ui/dropdrawer";
 import { Frame } from "@/components/ui/frame";
 import {
   Select,
@@ -23,6 +39,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { useIsMobile } from "@/hooks/use-mobile";
+import { cn } from "@/lib/utils";
 
 interface TextToSpeechControlsProps {
   text: string;
@@ -76,6 +94,7 @@ export function TextToSpeechControls({
   const [showFloatingPanel, setShowFloatingPanel] = React.useState(false);
   const controlsRef = React.useRef<HTMLDivElement | null>(null);
   const holdTimerRef = React.useRef<number | null>(null);
+  const heldRef = React.useRef(false);
 
   const handlePlayPause = () => {
     if (speaking && !paused) pause();
@@ -122,7 +141,11 @@ export function TextToSpeechControls({
   const beginHoldToOpen = React.useCallback(() => {
     if (holdTimerRef.current !== null)
       window.clearTimeout(holdTimerRef.current);
-    holdTimerRef.current = window.setTimeout(() => openFloatingPanel(), 450);
+    heldRef.current = false;
+    holdTimerRef.current = window.setTimeout(() => {
+      heldRef.current = true;
+      openFloatingPanel();
+    }, 450);
   }, [openFloatingPanel]);
 
   const cancelHoldToOpen = React.useCallback(() => {
@@ -204,25 +227,11 @@ export function TextToSpeechControls({
                 initial={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.15, ease: "easeOut" }}
               >
-                <Select
-                  onValueChange={(value) => {
-                    const voice = voices.find((v) => v.name === value);
-                    if (voice) setSelectedVoice(voice);
-                  }}
-                  value={selectedVoice?.name ?? ""}
-                >
-                  {/* A plain row of the frame, not a second box in it. */}
-                  <SelectTrigger className="w-full rounded-none bg-transparent px-0">
-                    <SelectValue placeholder="Select voice" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {displayVoices.map((voice) => (
-                      <SelectItem key={voice.name} value={voice.name}>
-                        {voice.name} ({voice.lang})
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+                <VoiceSelect
+                  onSelect={setSelectedVoice}
+                  selectedVoice={selectedVoice}
+                  voices={displayVoices}
+                />
 
                 <div className="grid grid-cols-2 gap-2">
                   <ElasticSlider
@@ -262,175 +271,219 @@ export function TextToSpeechControls({
         </Frame>
       </div>
 
-      {shouldShowFloatingTrigger && (
+      {/* Phones: a play button floats once the player scrolls away; holding it
+          opens the full controls as a bottom drawer. */}
+      {shouldShowFloatingTrigger && !showFloatingPanel && (
         <div className="fixed bottom-20 left-4 z-40 md:hidden">
           <AnimatePresence mode="wait">
-            {showFloatingPanel ? (
-              <motion.div
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                className="w-[min(92vw,24rem)]"
-                exit={{ opacity: 0, y: 12, scale: 0.95 }}
-                initial={{ opacity: 0, y: 12, scale: 0.95 }}
-                transition={{ duration: 0.2, ease: "easeOut" }}
+            <motion.div
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 10, scale: 0.9 }}
+              initial={{ opacity: 0, y: 10, scale: 0.9 }}
+              transition={{ duration: 0.2, ease: "easeOut" }}
+            >
+              <Button
+                aria-label={speaking && !paused ? "Pause" : "Play"}
+                className="size-12 rounded-full shadow-lg"
+                onClick={() => {
+                  // A hold that opened the drawer is not also a tap
+                  if (heldRef.current) {
+                    heldRef.current = false;
+                    return;
+                  }
+                  handlePlayPause();
+                }}
+                onContextMenu={(e) => {
+                  e.preventDefault();
+                  openFloatingPanel();
+                }}
+                onPointerCancel={cancelHoldToOpen}
+                onPointerDown={beginHoldToOpen}
+                onPointerLeave={cancelHoldToOpen}
+                onPointerUp={cancelHoldToOpen}
+                size="icon"
               >
-                <Frame className="border bg-muted/95 p-2 backdrop-blur supports-[backdrop-filter]:bg-muted/70">
-                  <div className="mb-2 flex items-center justify-between">
-                    <p className="font-medium text-muted-foreground text-xs uppercase tracking-wide">
-                      Speech controls
-                    </p>
-                    <Button
-                      onClick={closeFloatingPanel}
-                      size="icon"
-                      variant="ghost"
-                    >
-                      <ChevronUp className="size-4" />
-                    </Button>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Button
-                      className="size-9 rounded-full"
-                      onClick={handlePlayPause}
-                      size="icon"
-                    >
-                      {speaking && !paused ? (
-                        <Pause className="size-4" />
-                      ) : (
-                        <Play className="size-4" />
-                      )}
-                    </Button>
-                    <Button
-                      className="size-8"
-                      disabled={!isActive}
-                      onClick={cancel}
-                      size="icon"
-                      variant="ghost"
-                    >
-                      <Square className="size-3.5" />
-                    </Button>
-                    <div className="min-w-0 flex-1">
-                      <ElasticSlider
-                        defaultValue={progress}
-                        isStepped={false}
-                        leftIcon={null}
-                        maxValue={100}
-                        onChange={(v) => seek(v)}
-                        onCommit={(v) => seek(v)}
-                        renderValue={(v) => (
-                          <span>
-                            {formatTime((v / 100) * totalSeconds)} /{" "}
-                            {formatTime(totalSeconds)}
-                          </span>
-                        )}
-                        rightIcon={null}
-                        startingValue={0}
-                        stepSize={0.1}
-                      />
-                    </div>
-                    <Button
-                      className={`size-8 transition-colors ${showSettings ? "bg-accent text-accent-foreground" : ""}`}
-                      onClick={() => setShowSettings((s) => !s)}
-                      size="icon"
-                      variant="ghost"
-                    >
-                      <Settings2 className="size-4" />
-                    </Button>
-                  </div>
-
-                  <AnimatePresence mode="wait">
-                    {showSettings && (
-                      <motion.div
-                        animate={{ opacity: 1, y: 0 }}
-                        className="mt-3 space-y-3"
-                        exit={{ opacity: 0, y: -8 }}
-                        initial={{ opacity: 0, y: -8 }}
-                        transition={{ duration: 0.15, ease: "easeOut" }}
-                      >
-                        <Select
-                          onValueChange={(value) => {
-                            const voice = voices.find((v) => v.name === value);
-                            if (voice) setSelectedVoice(voice);
-                          }}
-                          value={selectedVoice?.name ?? ""}
-                        >
-                          <SelectTrigger className="w-full rounded-none bg-transparent px-0">
-                            <SelectValue placeholder="Select voice" />
-                          </SelectTrigger>
-                          <SelectContent>
-                            {displayVoices.map((voice) => (
-                              <SelectItem key={voice.name} value={voice.name}>
-                                {voice.name} ({voice.lang})
-                              </SelectItem>
-                            ))}
-                          </SelectContent>
-                        </Select>
-
-                        <div className="grid grid-cols-2 gap-2">
-                          <ElasticSlider
-                            defaultValue={volume * 100}
-                            isStepped={false}
-                            leftIcon={
-                              <VolumeX className="size-3.5 text-muted-foreground" />
-                            }
-                            maxValue={100}
-                            onCommit={(v) => setVolume(v / 100)}
-                            renderValue={(v) => <span>{Math.round(v)}%</span>}
-                            rightIcon={
-                              <Volume2 className="size-3.5 text-muted-foreground" />
-                            }
-                            startingValue={0}
-                            stepSize={1}
-                          />
-                          <ElasticSlider
-                            defaultValue={rate}
-                            isStepped={true}
-                            leftIcon={
-                              <Minus className="size-3.5 text-muted-foreground" />
-                            }
-                            maxValue={2}
-                            onCommit={(v) => setRate(v)}
-                            renderValue={(v) => <span>{v.toFixed(1)}×</span>}
-                            rightIcon={
-                              <Plus className="size-3.5 text-muted-foreground" />
-                            }
-                            startingValue={0.5}
-                            stepSize={0.1}
-                          />
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </Frame>
-              </motion.div>
-            ) : (
-              <motion.div
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: 10, scale: 0.9 }}
-                initial={{ opacity: 0, y: 10, scale: 0.9 }}
-                transition={{ duration: 0.2, ease: "easeOut" }}
-              >
-                <Button
-                  className="size-12 rounded-full shadow-lg"
-                  onClick={handlePlayPause}
-                  onContextMenu={(e) => {
-                    e.preventDefault();
-                    openFloatingPanel();
-                  }}
-                  onPointerCancel={cancelHoldToOpen}
-                  onPointerDown={beginHoldToOpen}
-                  onPointerUp={cancelHoldToOpen}
-                  size="icon"
-                >
-                  {speaking && !paused ? (
-                    <Pause className="size-5" />
-                  ) : (
-                    <Play className="size-5" />
-                  )}
-                </Button>
-              </motion.div>
-            )}
+                {speaking && !paused ? (
+                  <Pause className="size-5" />
+                ) : (
+                  <Play className="size-5" />
+                )}
+              </Button>
+            </motion.div>
           </AnimatePresence>
         </div>
       )}
+
+      <Drawer
+        onOpenChange={(open) => {
+          if (open) openFloatingPanel();
+          else closeFloatingPanel();
+        }}
+        open={isMobile && showFloatingPanel}
+      >
+        <DrawerContent
+          className="z-[240] outline-none"
+          onOpenAutoFocus={focusDrawer}
+          overlayClassName="z-[240]"
+        >
+          <DrawerHeader className="pb-2">
+            <DrawerTitle>Speech controls</DrawerTitle>
+            <DrawerDescription className="sr-only">
+              Play, pause, voice, volume and speed for reading this post aloud.
+            </DrawerDescription>
+          </DrawerHeader>
+          <DrawerBody className="scroll-fade-effect-y space-y-4 px-4 pb-4">
+            <div className="flex items-center gap-2">
+              <Button
+                aria-label={speaking && !paused ? "Pause" : "Play"}
+                className="size-10 rounded-full"
+                onClick={handlePlayPause}
+                size="icon"
+              >
+                {speaking && !paused ? (
+                  <Pause className="size-4" />
+                ) : (
+                  <Play className="size-4" />
+                )}
+              </Button>
+              <Button
+                aria-label="Stop"
+                className="size-9"
+                disabled={!isActive}
+                onClick={cancel}
+                size="icon"
+                variant="ghost"
+              >
+                <Square className="size-3.5" />
+              </Button>
+              <div className="min-w-0 flex-1" data-vaul-no-drag="">
+                <ElasticSlider
+                  defaultValue={progress}
+                  isStepped={false}
+                  leftIcon={null}
+                  maxValue={100}
+                  onChange={(v) => seek(v)}
+                  onCommit={(v) => seek(v)}
+                  renderValue={(v) => (
+                    <span>
+                      {formatTime((v / 100) * totalSeconds)} /{" "}
+                      {formatTime(totalSeconds)}
+                    </span>
+                  )}
+                  rightIcon={null}
+                  startingValue={0}
+                  stepSize={0.1}
+                />
+              </div>
+            </div>
+
+            <VoiceSelect
+              nested
+              onSelect={setSelectedVoice}
+              selectedVoice={selectedVoice}
+              voices={displayVoices}
+            />
+
+            <div className="grid grid-cols-2 gap-2" data-vaul-no-drag="">
+              <ElasticSlider
+                defaultValue={volume * 100}
+                isStepped={false}
+                leftIcon={<VolumeX className="size-3.5 text-muted-foreground" />}
+                maxValue={100}
+                onCommit={(v) => setVolume(v / 100)}
+                renderValue={(v) => <span>{Math.round(v)}%</span>}
+                rightIcon={<Volume2 className="size-3.5 text-muted-foreground" />}
+                startingValue={0}
+                stepSize={1}
+              />
+              <ElasticSlider
+                defaultValue={rate}
+                isStepped={true}
+                leftIcon={<Minus className="size-3.5 text-muted-foreground" />}
+                maxValue={2}
+                onCommit={(v) => setRate(v)}
+                renderValue={(v) => <span>{v.toFixed(1)}×</span>}
+                rightIcon={<Plus className="size-3.5 text-muted-foreground" />}
+                startingValue={0.5}
+                stepSize={0.1}
+              />
+            </div>
+          </DrawerBody>
+        </DrawerContent>
+      </Drawer>
     </>
+  );
+}
+
+/** Voice picker: a select on desktop and iPad, a bottom drawer on phones. */
+function VoiceSelect({
+  voices,
+  selectedVoice,
+  onSelect,
+  nested,
+}: {
+  voices: SpeechSynthesisVoice[];
+  selectedVoice: SpeechSynthesisVoice | null;
+  onSelect: (voice: SpeechSynthesisVoice) => void;
+  /** Opened from inside the speech controls drawer. */
+  nested?: boolean;
+}) {
+  const isMobile = useIsMobile();
+  const pick = (name: string) => {
+    const voice = voices.find((v) => v.name === name);
+    if (voice) onSelect(voice);
+  };
+
+  if (!isMobile) {
+    return (
+      <Select onValueChange={pick} value={selectedVoice?.name ?? ""}>
+        {/* A plain row of the frame, not a second box in it. */}
+        <SelectTrigger className="w-full rounded-none bg-transparent px-0">
+          <SelectValue placeholder="Select voice" />
+        </SelectTrigger>
+        <SelectContent>
+          {voices.map((voice) => (
+            <SelectItem key={voice.name} value={voice.name}>
+              {voice.name} ({voice.lang})
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+    );
+  }
+
+  return (
+    <DropDrawer nested={nested}>
+      <DropDrawerTrigger asChild>
+        <button
+          className="flex h-9 w-full items-center justify-between gap-1.5 whitespace-nowrap py-2 text-left font-medium text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/30"
+          type="button"
+        >
+          <span
+            className={cn(
+              "truncate",
+              !selectedVoice && "text-muted-foreground"
+            )}
+          >
+            {selectedVoice
+              ? `${selectedVoice.name} (${selectedVoice.lang})`
+              : "Select voice"}
+          </span>
+          <ChevronDown className="size-4 shrink-0 text-muted-foreground" />
+        </button>
+      </DropDrawerTrigger>
+      <DropDrawerContent title="Voice">
+        {voices.map((voice) => (
+          <DropDrawerItem key={voice.name} onSelect={() => pick(voice.name)}>
+            <span className="min-w-0 flex-1 truncate">
+              {voice.name} ({voice.lang})
+            </span>
+            {selectedVoice?.name === voice.name ? (
+              <Check className="text-foreground" />
+            ) : null}
+          </DropDrawerItem>
+        ))}
+      </DropDrawerContent>
+    </DropDrawer>
   );
 }

@@ -1,6 +1,5 @@
 "use client";
 
-import { getCalApi } from "@calcom/embed-react";
 import {
   AtSign,
   BookOpen,
@@ -31,6 +30,7 @@ import {
   CommandList,
   CommandShortcut,
 } from "@/components/ui/command";
+import { openBooking as openBookingCalendar } from "@/lib/booking";
 
 // import { offeringsConfig } from "@/lib/offerings-config";
 // import { servicesConfig } from "@/lib/services-config";
@@ -165,14 +165,10 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
     [onOpenChange]
   );
 
-  const openBooking = useCallback(async () => {
+  const openBooking = useCallback(() => {
     onOpenChange(false);
     const calTheme = (resolvedTheme as "dark" | "light") ?? "light";
-    const cal = await getCalApi({ namespace: `amajor-${calTheme}` });
-    cal("modal", {
-      calLink: "jiaweing/amajor",
-      config: { layout: "month_view", theme: calTheme },
-    });
+    openBookingCalendar({ namespace: `amajor-${calTheme}`, theme: calTheme });
   }, [onOpenChange, resolvedTheme]);
 
   const runTheme = useCallback(

@@ -2,6 +2,7 @@
 
 import { Tooltip as TooltipPrimitive } from "radix-ui";
 import type * as React from "react";
+import { createContext, useContext, useRef, useState } from "react";
 
 import { cn } from "@/lib/utils";
 
@@ -18,16 +19,71 @@ function TooltipProvider({
   );
 }
 
+// Lets a trigger open its tooltip on tap: touch screens have no hover.
+const TooltipOpenContext = createContext<((open: boolean) => void) | null>(
+  null
+);
+
 function Tooltip({
+  open: openProp,
+  defaultOpen,
+  onOpenChange,
   ...props
 }: React.ComponentProps<typeof TooltipPrimitive.Root>) {
-  return <TooltipPrimitive.Root data-slot="tooltip" {...props} />;
+  const [uncontrolledOpen, setUncontrolledOpen] = useState(
+    defaultOpen ?? false
+  );
+  const open = openProp ?? uncontrolledOpen;
+  const setOpen = (next: boolean) => {
+    if (openProp === undefined) {
+      setUncontrolledOpen(next);
+    }
+    onOpenChange?.(next);
+  };
+
+  return (
+    <TooltipOpenContext.Provider value={setOpen}>
+      <TooltipPrimitive.Root
+        data-slot="tooltip"
+        onOpenChange={setOpen}
+        open={open}
+        {...props}
+      />
+    </TooltipOpenContext.Provider>
+  );
 }
 
 function TooltipTrigger({
+  onPointerDown,
+  onClick,
   ...props
 }: React.ComponentProps<typeof TooltipPrimitive.Trigger>) {
-  return <TooltipPrimitive.Trigger data-slot="tooltip-trigger" {...props} />;
+  const setOpen = useContext(TooltipOpenContext);
+  const pointerType = useRef("mouse");
+
+  return (
+    <TooltipPrimitive.Trigger
+      data-slot="tooltip-trigger"
+      onClick={(event) => {
+        onClick?.(event);
+        const target = event.currentTarget as Element;
+        // A tap on a link follows it; on anything else it shows the tooltip.
+        // Radix closes tooltips on click, so open again on the next frame.
+        if (
+          setOpen &&
+          pointerType.current !== "mouse" &&
+          !target.closest("a[href]")
+        ) {
+          requestAnimationFrame(() => setOpen(true));
+        }
+      }}
+      onPointerDown={(event) => {
+        pointerType.current = event.pointerType;
+        onPointerDown?.(event);
+      }}
+      {...props}
+    />
+  );
 }
 
 function TooltipContent({

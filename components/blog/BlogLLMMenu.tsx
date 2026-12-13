@@ -5,11 +5,11 @@ import Image from "next/image";
 import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+  DropDrawer,
+  DropDrawerContent,
+  DropDrawerItem,
+  DropDrawerTrigger,
+} from "@/components/ui/dropdrawer";
 
 interface BlogLLMMenuProps {
   postTitle: string;
@@ -77,8 +77,8 @@ export function BlogLLMMenu({
   };
 
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
+    <DropDrawer>
+      <DropDrawerTrigger asChild>
         <Button
           aria-label="Copy page"
           className="h-8 px-2 text-muted-foreground hover:text-foreground"
@@ -91,35 +91,35 @@ export function BlogLLMMenu({
             <Copy className="size-3.5" />
           )}
         </Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-56">
-        <DropdownMenuItem onClick={copyMarkdown}>
+      </DropDrawerTrigger>
+      <DropDrawerContent align="end" className="w-56" title="Copy page">
+        <DropDrawerItem onClick={copyMarkdown}>
           <Copy className="mr-2 size-4" />
           Copy Markdown
-        </DropdownMenuItem>
-        <DropdownMenuItem onClick={openMarkdown}>
+        </DropDrawerItem>
+        <DropDrawerItem onClick={openMarkdown}>
           <ExternalLink className="mr-2 size-4" />
           Open Markdown
-        </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => openLLM("https://chatgpt.com/?q=")}>
+        </DropDrawerItem>
+        <DropDrawerItem onClick={() => openLLM("https://chatgpt.com/?q=")}>
           <LLMLogo alt="OpenAI" src="/logos/openai.svg" />
           Open in ChatGPT
-        </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => openLLM("https://claude.ai/new?q=")}>
+        </DropDrawerItem>
+        <DropDrawerItem onClick={() => openLLM("https://claude.ai/new?q=")}>
           <LLMLogo alt="Claude" colored src="/logos/claude-ai-icon.svg" />
           Open in Claude
-        </DropdownMenuItem>
-        <DropdownMenuItem
+        </DropDrawerItem>
+        <DropDrawerItem
           onClick={() => openLLM("https://gemini.google.com/app?prompt=")}
         >
           <LLMLogo alt="Gemini" colored src="/logos/gemini.svg" />
           Open in Gemini
-        </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => openLLM("https://t3.chat/?q=")}>
+        </DropDrawerItem>
+        <DropDrawerItem onClick={() => openLLM("https://t3.chat/?q=")}>
           <LLMLogo alt="T3 Chat" src="/logos/t3.svg" />
           Open in T3 Chat
-        </DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
+        </DropDrawerItem>
+      </DropDrawerContent>
+    </DropDrawer>
   );
 }

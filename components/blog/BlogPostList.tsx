@@ -3,7 +3,7 @@
 import { format } from "date-fns";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { BlogPostHoverCard } from "@/components/blog/BlogPostHoverCard";
 import { PostTags } from "@/components/blog/PostTags";
 import { FadeIn } from "@/components/ui/fade-in";
@@ -21,7 +21,24 @@ interface BlogPostListProps {
 export function BlogPostList({ posts }: BlogPostListProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const [searchQuery, setSearchQuery] = useState(searchParams.get("q") || "");
+  const urlQuery = searchParams.get("q") ?? "";
+  const [searchQuery, setSearchQuery] = useState(urlQuery);
+  const searchDebounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // The last search this list wrote to the address. When the address changes
+  // any other way (Back, Forward, a link), the box follows the address, so the
+  // box and the list always match the URL.
+  const writtenQueryRef = useRef(urlQuery);
+
+  useEffect(() => {
+    if (urlQuery === writtenQueryRef.current) {
+      return;
+    }
+    if (searchDebounceRef.current) {
+      clearTimeout(searchDebounceRef.current);
+    }
+    writtenQueryRef.current = urlQuery;
+    setSearchQuery(urlQuery);
+  }, [urlQuery]);
 
   // All unique tags sorted alphabetically
   const allTags = useMemo(() => {
@@ -121,7 +138,18 @@ export function BlogPostList({ posts }: BlogPostListProps) {
       ? selectedTags.filter((t) => t !== tag)
       : [...selectedTags, tag];
 
-    const params = new URLSearchParams(searchParams);
+    // Read the live address: a search still waiting to be written must not
+    // drop the tags, and a tag tap must not drop that search.
+    const params = new URLSearchParams(window.location.search);
+    if (searchQuery.trim()) {
+      params.set("q", searchQuery);
+    } else {
+      params.delete("q");
+    }
+    if (searchDebounceRef.current) {
+      clearTimeout(searchDebounceRef.current);
+    }
+    writtenQueryRef.current = params.get("q") ?? "";
     if (newTags.length > 0) {
       params.set("tags", newTags.join(","));
     } else {
@@ -130,20 +158,22 @@ export function BlogPostList({ posts }: BlogPostListProps) {
     router.push(`?${params.toString()}`, { scroll: false });
   };
 
-  const searchDebounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  // Update search query in URL (debounced)
+  // Keep the search in the URL (debounced). It replaces the entry rather than
+  // adding one per pause in typing, so Back leaves the search in one step.
   const handleSearchChange = (value: string) => {
     setSearchQuery(value);
-    if (searchDebounceRef.current) clearTimeout(searchDebounceRef.current);
+    if (searchDebounceRef.current) {
+      clearTimeout(searchDebounceRef.current);
+    }
     searchDebounceRef.current = setTimeout(() => {
-      const params = new URLSearchParams(searchParams);
+      const params = new URLSearchParams(window.location.search);
       if (value.trim()) {
         params.set("q", value);
       } else {
         params.delete("q");
       }
-      router.push(`?${params.toString()}`, { scroll: false });
+      writtenQueryRef.current = params.get("q") ?? "";
+      router.replace(`?${params.toString()}`, { scroll: false });
     }, 300);
   };
 

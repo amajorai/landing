@@ -166,7 +166,7 @@ export default function TeamSection() {
       </div>
 
       <FadeIn duration={0.4}>
-        <div className="relative border-border border-b border-dashed">
+        <div className="relative">
           <div className="relative border-border border-b border-dashed p-6 pb-16">
             <div className="mx-auto max-w-2xl space-y-4">
               <div className="flex items-center gap-4">

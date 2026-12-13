@@ -93,7 +93,7 @@ export const revalidate = 3600;
 function ReferralBanner() {
   return (
     <Link
-      className="group flex items-center justify-between border-border border-t border-dashed px-6 py-4 transition-colors duration-200 hover:bg-muted/10"
+      className="group flex items-center justify-between px-6 py-4 transition-colors duration-200 hover:bg-muted/10"
       href="/referral"
     >
       <div>
@@ -114,6 +114,11 @@ export default function AgencyPage() {
 
   return (
     <>
+      <script
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(agencyFaqSchema) }}
+        type="application/ld+json"
+      />
+
       <div className="relative">
         {/* The first frame line under the hero. */}
         <FrameMarks edges={["bottom"]} />
@@ -183,10 +188,6 @@ export default function AgencyPage() {
         <ReferralBanner />
       </FadeIn>
 
-      <script
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(agencyFaqSchema) }}
-        type="application/ld+json"
-      />
     </>
   );
 }

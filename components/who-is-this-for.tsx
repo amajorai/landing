@@ -477,13 +477,13 @@ export default function WhoIsThisFor() {
         </p>
       </div>
 
-      <div className="relative grid grid-cols-1 border-border border-t border-l border-dashed md:grid-cols-3">
+      <div className="relative grid grid-cols-1 overflow-hidden border-border border-t border-dashed md:grid-cols-3">
         {AUDIENCES.map((audience) => {
           const Icon = audience.icon;
           return (
             <div
               className={[
-                "group relative overflow-hidden border-border border-r border-b border-dashed p-8 transition-colors hover:bg-muted/20 md:p-10",
+                "group relative -mr-px -mb-px overflow-hidden border-border border-r border-b border-dashed p-8 transition-colors hover:bg-muted/20 md:p-10",
                 audience.className,
               ].join(" ")}
               key={audience.label}

@@ -687,10 +687,10 @@ export function ConsultancyContent() {
           <FadeIn delay={0.5} duration={0.5}>
             <div className="relative border-border border-t border-dashed">
               <FrameMarks edges={["top"]} />
-              <div className="relative grid grid-cols-2 border-border border-t border-dashed">
+              <div className="relative grid grid-cols-2">
                 {/* Free ticket */}
                 <div
-                  className="group cursor-pointer border-border border-r border-b border-dashed p-5 transition-colors duration-200 hover:bg-accent/50"
+                  className="group cursor-pointer border-border border-r border-dashed p-5 transition-colors duration-200 hover:bg-accent/50"
                   onClick={() => openCal("jiaweing/amajor")}
                   onKeyDown={(e) => {
                     if (e.key === "Enter" || e.key === " ")
@@ -731,7 +731,7 @@ export function ConsultancyContent() {
 
                 {/* $100 ticket */}
                 <div
-                  className="group cursor-pointer border-border border-b border-dashed p-5 transition-colors duration-200 hover:bg-accent/50"
+                  className="group cursor-pointer p-5 transition-colors duration-200 hover:bg-accent/50"
                   onClick={() => openCal("jiaweing/amajor-paid")}
                   onKeyDown={(e) => {
                     if (e.key === "Enter" || e.key === " ")
@@ -786,13 +786,13 @@ export function ConsultancyContent() {
               One session. Four things you leave with.
             </h2>
           </div>
-          <div className="relative grid grid-cols-1 border-border border-y border-dashed md:grid-cols-2">
+          <div className="relative grid grid-cols-1 overflow-hidden border-border border-t border-dashed md:grid-cols-2">
             {deliverables.map((d, i) => {
               const Icon = d.icon;
               return (
                 <div
                   className={[
-                    "flex flex-col border-border border-r border-b border-dashed p-6",
+                    "-mr-px -mb-px flex flex-col border-border border-r border-b border-dashed p-6",
                     i % 2 === 1 ? "md:border-r-0" : "",
                   ].join(" ")}
                   key={d.title}
@@ -824,8 +824,8 @@ export function ConsultancyContent() {
               Two ways to book. Same session.
             </h2>
           </div>
-          <div className="relative grid grid-cols-1 border-border border-y border-dashed md:grid-cols-2">
-            <div className="flex flex-col gap-4 border-border border-r border-b border-dashed p-6 md:p-10">
+          <div className="relative grid grid-cols-1 overflow-hidden border-border border-t border-dashed md:grid-cols-2">
+            <div className="-mr-px -mb-px flex flex-col gap-4 border-border border-r border-b border-dashed p-6 md:p-10">
               <div>
                 <p className="font-medium text-[10px] text-muted-foreground/50 uppercase tracking-widest">
                   Free
@@ -847,7 +847,7 @@ export function ConsultancyContent() {
               </Button>
             </div>
 
-            <div className="relative flex flex-col gap-4 border-border border-r border-b border-dashed p-6 md:p-10">
+            <div className="relative -mr-px -mb-px flex flex-col gap-4 border-border border-r border-b border-dashed p-6 md:p-10">
               <DotGridBackground
                 className="text-zinc-950 opacity-[0.04] dark:text-white dark:opacity-[0.07]"
                 dotRadius={1}
@@ -899,7 +899,7 @@ export function ConsultancyContent() {
               </p>
             </div>
           </div>
-          <div className="relative grid grid-cols-1 border-border border-y border-dashed md:grid-cols-3">
+          <div className="relative grid grid-cols-1 overflow-hidden border-border border-t border-dashed md:grid-cols-3">
             {[
               {
                 stat: "Decosmic",
@@ -933,7 +933,7 @@ export function ConsultancyContent() {
             ].map((c, i) => (
               <a
                 className={[
-                  "flex flex-col gap-2 border-border border-r border-b border-dashed p-6 transition-colors duration-150 hover:bg-muted/10",
+                  "-mr-px -mb-px flex flex-col gap-2 border-border border-r border-b border-dashed p-6 transition-colors duration-150 hover:bg-muted/10",
                   i === 2 ? "md:border-r-0" : "",
                 ].join(" ")}
                 href={c.href}
@@ -980,11 +980,11 @@ export function ConsultancyContent() {
               Simple. Three steps.
             </h2>
           </div>
-          <div className="relative grid grid-cols-1 border-border border-y border-dashed md:grid-cols-3">
+          <div className="relative grid grid-cols-1 overflow-hidden border-border border-t border-dashed md:grid-cols-3">
             {steps.map((step, index) => (
               <div
                 className={[
-                  "flex flex-col space-y-3 border-border border-r border-b border-dashed p-6",
+                  "-mr-px -mb-px flex flex-col space-y-3 border-border border-r border-b border-dashed p-6",
                   index === steps.length - 1 ? "md:border-r-0" : "",
                 ].join(" ")}
                 key={index}
@@ -1020,7 +1020,7 @@ export function ConsultancyContent() {
               these questions.
             </p>
           </div>
-          <div className="relative border-border border-y border-dashed">
+          <div className="relative border-border border-t border-dashed">
             <div className="mx-auto max-w-5xl px-6 py-8">
               <FaqAccordion items={faqItems} />
             </div>

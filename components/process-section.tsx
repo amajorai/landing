@@ -310,11 +310,11 @@ export default function ProcessSection() {
       </div>
 
       <FadeIn duration={0.4}>
-        <div className="relative grid grid-cols-1 border-border border-y border-dashed md:grid-cols-3">
+        <div className="relative grid grid-cols-1 overflow-hidden border-border border-t border-dashed md:grid-cols-3">
           {steps.map((step, index) => (
             <div
               className={[
-                "flex flex-col space-y-3 border-border border-r border-b border-dashed p-6",
+                "-mr-px -mb-px flex flex-col space-y-3 border-border border-r border-b border-dashed p-6",
                 index === steps.length - 1 ? "md:border-r-0" : "",
               ].join(" ")}
               key={index}

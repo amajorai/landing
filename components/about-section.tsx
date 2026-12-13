@@ -224,9 +224,9 @@ export default function ContentSection() {
       </div>
 
       <FadeIn delay={0.2} duration={0.5}>
-        <div className="relative mt-6 grid grid-cols-1 border-border border-t border-l border-dashed md:grid-cols-2">
+        <div className="relative mt-6 grid grid-cols-1 overflow-hidden border-border border-t border-dashed md:grid-cols-2">
           {/* Description */}
-          <div className="col-span-1 space-y-4 border-border border-r border-b border-dashed p-6 md:col-span-2 md:p-10">
+          <div className="col-span-1 -mr-px -mb-px space-y-4 border-border border-r border-b border-dashed p-6 md:col-span-2 md:p-10">
             <p className="text-muted-foreground">
               A Major is a Singapore-based software agency. We build websites,
               mobile and desktop apps, browser extensions, and enterprise
@@ -256,7 +256,7 @@ export default function ContentSection() {
           </div>
 
           {/* Activity feed */}
-          <div className="col-span-1 border-border border-r border-b border-dashed p-6 md:p-10">
+          <div className="col-span-1 -mr-px -mb-px border-border border-r border-b border-dashed p-6 md:p-10">
             <p className="mb-3 text-[9px] text-muted-foreground/50 uppercase tracking-widest">
               Example activity
             </p>
@@ -264,7 +264,7 @@ export default function ContentSection() {
           </div>
 
           {/* Architecture diagram */}
-          <div className="col-span-1 border-border border-r border-b border-dashed p-6 md:p-10">
+          <div className="col-span-1 -mr-px -mb-px border-border border-r border-b border-dashed p-6 md:p-10">
             <p className="mb-3 text-[9px] text-muted-foreground/50 uppercase tracking-widest">
               How we ship
             </p>

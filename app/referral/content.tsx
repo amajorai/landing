@@ -483,10 +483,10 @@ export default function ReferralContent() {
               <FadeIn delay={0.5} duration={0.5}>
                 <div className="relative border-border border-t border-dashed">
                   <FrameMarks edges={["top"]} />
-                  <div className="relative grid grid-cols-2 border-border border-t border-l border-dashed md:grid-cols-4">
+                  <div className="relative grid grid-cols-2 overflow-hidden md:grid-cols-4">
                     {details.map((d, i) => (
                       <div
-                        className="border-border border-r border-b border-dashed p-5"
+                        className="-mr-px -mb-px border-border border-r border-b border-dashed p-5"
                         key={i}
                       >
                         <p className="mb-1 font-mono text-[9px] text-muted-foreground/50 uppercase tracking-widest">
@@ -523,11 +523,11 @@ export default function ReferralContent() {
           </div>
 
           <FadeIn duration={0.4}>
-            <div className="relative grid grid-cols-1 border-border border-y border-dashed md:grid-cols-3">
+            <div className="relative grid grid-cols-1 overflow-hidden border-border border-t border-dashed md:grid-cols-3">
               {steps.map((step, index) => (
                 <div
                   className={[
-                    "flex flex-col space-y-3 border-border border-r border-b border-dashed p-6",
+                    "-mr-px -mb-px flex flex-col space-y-3 border-border border-r border-b border-dashed p-6",
                     index === steps.length - 1 ? "md:border-r-0" : "",
                   ].join(" ")}
                   key={index}
@@ -582,8 +582,8 @@ export default function ReferralContent() {
             </div>
           </div>
 
-          <div className="relative grid grid-cols-1 border-border border-y border-dashed md:grid-cols-2">
-            <div className="border-border border-r border-b border-dashed p-6">
+          <div className="relative grid grid-cols-1 overflow-hidden border-border border-t border-dashed md:grid-cols-2">
+            <div className="-mr-px -mb-px border-border border-r border-b border-dashed p-6">
               <p className="mb-3 font-mono text-[9px] text-muted-foreground/50 uppercase tracking-widest">
                 Qualifying projects
               </p>
@@ -600,7 +600,7 @@ export default function ReferralContent() {
                 ]}
               />
             </div>
-            <div className="border-border border-b border-dashed p-6">
+            <div className="-mb-px border-border border-b border-dashed p-6">
               <p className="mb-3 font-mono text-[9px] text-muted-foreground/50 uppercase tracking-widest">
                 The fine print
               </p>
@@ -644,7 +644,7 @@ export default function ReferralContent() {
             </p>
           </div>
 
-          <div className="relative border-border border-y border-dashed">
+          <div className="relative border-border border-t border-dashed">
             <div className="mx-auto max-w-5xl px-6 py-8">
               <FaqAccordion items={faqItems} />
             </div>

@@ -173,10 +173,7 @@ export function BlogPostList({ posts }: BlogPostListProps) {
         params.delete("q");
       }
       writtenQueryRef.current = params.get("q") ?? "";
-      const query = params.toString();
-      router.replace(query ? `?${query}` : window.location.pathname, {
-        scroll: false,
-      });
+      router.replace(`?${params.toString()}`, { scroll: false });
     }, 300);
   };
 

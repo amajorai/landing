@@ -866,8 +866,8 @@ export function ConsultancyContent() {
                 </p>
               </div>
               <p className="text-muted-foreground text-sm leading-relaxed">
-                Same 30-minute session. Book any open slot. No payment, no
-                catch.
+                Same 30-minute session. Book any time that suits you. No
+                payment, no catch.
               </p>
               <Button
                 className="mt-auto w-full rounded-full"
@@ -1120,7 +1120,7 @@ export function ConsultancyContent() {
                 Start here before you spend anything on AI.
               </h2>
               <p className="mt-4 text-muted-foreground">
-                Free slots available. Or pay $100 and get $50 back when you show
+                Book a free session, or pay $100 and get $50 back when you show
                 up.
               </p>
               <div className="mx-auto mt-6 max-w-sm">

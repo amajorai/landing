@@ -1357,7 +1357,7 @@ export const servicesConfig: ServiceConfig[] = [
       },
     ],
     overview:
-      "Python is the world's most popular programming language , powering everything from web APIs and data pipelines to machine learning models and automation scripts. Its readability, vast ecosystem (PyPI has 500K+ packages), and first-class support for AI/ML make it indispensable for modern backend development. At A\u00a0Major, we use Python for FastAPI microservices, Django applications, data engineering workflows, and LLM integrations.\n\nPython's strength is versatility. The same language that serves your REST API can train your ML model, process your data pipeline, and automate your infrastructure. We bring production engineering discipline to Python projects , type hints, async I/O, containerised deployments, and comprehensive test suites.",
+      "Python is the world's most popular programming language, powering everything from web APIs and data pipelines to machine learning models and automation scripts. Its readability, vast ecosystem (PyPI has 500K+ packages), and first-class support for AI/ML make it indispensable for modern backend development. At A\u00a0Major, we use Python for FastAPI microservices, Django applications, data engineering workflows, and LLM integrations.\n\nPython's strength is versatility. The same language that serves your REST API can train your ML model, process your data pipeline, and automate your infrastructure. We bring production engineering discipline to Python projects, type hints, async I/O, containerised deployments, and comprehensive test suites.",
     challenges: [
       {
         title: "GIL and concurrency limitations",
@@ -1876,7 +1876,7 @@ export const servicesConfig: ServiceConfig[] = [
       {
         question: "Do I need a Mac for iOS development?",
         answer:
-          "Yes. Xcode , Apple's IDE and the only way to compile, sign, and submit iOS apps , runs exclusively on macOS. A Mac is required for development, testing, and App Store submission.",
+          "Yes. Xcode, Apple's IDE and the only way to compile, sign, and submit iOS apps, runs exclusively on macOS. A Mac is required for development, testing, and App Store submission.",
       },
     ],
     quickstart:
@@ -2197,7 +2197,7 @@ export const servicesConfig: ServiceConfig[] = [
     category: "frontend",
     tagline: "Type-safe routing, data, and tables for any framework",
     description:
-      "TanStack's suite of headless, framework-agnostic libraries , Router, Start, Query, Table, and Form , gives us fully type-safe, production-proven primitives we use across React, Vue, and Solid projects.",
+      "TanStack's suite of headless, framework-agnostic libraries, Router, Start, Query, Table, and Form, gives us fully type-safe, production-proven primitives we use across React, Vue, and Solid projects.",
     accentColor: "red",
     visualizationKey: "tanstack",
     logo: "/logos/services/tanstack.svg",
@@ -2224,7 +2224,7 @@ export const servicesConfig: ServiceConfig[] = [
         icon: "Layout",
         title: "TanStack Table",
         description:
-          "Headless table logic , sorting, filtering, pagination, virtualisation , fully controlled.",
+          "Headless table logic, sorting, filtering, pagination, virtualisation, fully controlled.",
       },
       {
         icon: "FileText",
@@ -2829,7 +2829,7 @@ export const servicesConfig: ServiceConfig[] = [
     ],
     subTechs: [{ slug: "react" }, { slug: "nextjs" }],
     overview:
-      "Convex is a reactive backend-as-a-service that eliminates the gap between your database and your UI. Queries automatically re-execute when their underlying data changes, pushing live updates to every connected client without polling or WebSocket plumbing. At A\u00a0Major, we use Convex for real-time applications where live data is a core requirement , collaborative tools, dashboards, and chat-based products.\n\nConvex provides a fully managed stack: a transactional document database, serverless functions, file storage, and cron scheduling , all accessible via a TypeScript API with end-to-end type safety. No infrastructure to manage, no connection pools to tune, and no cache invalidation logic to write.",
+      "Convex is a reactive backend-as-a-service that eliminates the gap between your database and your UI. Queries automatically re-execute when their underlying data changes, pushing live updates to every connected client without polling or WebSocket plumbing. At A\u00a0Major, we use Convex for real-time applications where live data is a core requirement, collaborative tools, dashboards, and chat-based products.\n\nConvex provides a fully managed stack: a transactional document database, serverless functions, file storage, and cron scheduling, all accessible via a TypeScript API with end-to-end type safety. No infrastructure to manage, no connection pools to tune, and no cache invalidation logic to write.",
     challenges: [
       {
         title: "Vendor lock-in considerations",
@@ -3175,7 +3175,7 @@ export const servicesConfig: ServiceConfig[] = [
       {
         question: "Better Auth vs Clerk: which should I use?",
         answer:
-          "Clerk provides a hosted, zero-config auth solution with prebuilt UI components , great for getting started fast. Better Auth gives you full control, no vendor lock-in, and no per-user pricing , better for projects where you want to own your auth infrastructure.",
+          "Clerk provides a hosted, zero-config auth solution with prebuilt UI components, great for getting started fast. Better Auth gives you full control, no vendor lock-in, and no per-user pricing, better for projects where you want to own your auth infrastructure.",
       },
       {
         question: "Does Better Auth support social login?",
@@ -3385,7 +3385,7 @@ export const servicesConfig: ServiceConfig[] = [
       {
         title: "Schema migrations in production",
         description:
-          "ALTER TABLE on large tables can lock reads and writes. Safe migration strategies , like creating indexes concurrently and using expand-contract patterns , prevent downtime.",
+          "ALTER TABLE on large tables can lock reads and writes. Safe migration strategies, like creating indexes concurrently and using expand-contract patterns, prevent downtime.",
       },
       {
         title: "Query performance tuning",
@@ -3802,7 +3802,7 @@ export const servicesConfig: ServiceConfig[] = [
     pageType: "tech",
     targetAudience: "developers",
     overview:
-      "SQLite is the most widely deployed database engine in the world , embedded in every smartphone, browser, and operating system. It's a zero-configuration, serverless, single-file SQL database that's perfect for local-first apps, edge deployments, and development environments.\n\nWith libSQL (Turso) and Cloudflare D1, SQLite now scales to global replication with edge-local reads, branching, and zero cold starts. It's no longer just for prototyping , modern SQLite powers production workloads at the edge with sub-millisecond query latency.",
+      "SQLite is the most widely deployed database engine in the world, embedded in every smartphone, browser, and operating system. It's a zero-configuration, serverless, single-file SQL database that's perfect for local-first apps, edge deployments, and development environments.\n\nWith libSQL (Turso) and Cloudflare D1, SQLite now scales to global replication with edge-local reads, branching, and zero cold starts. It's no longer just for prototyping, modern SQLite powers production workloads at the edge with sub-millisecond query latency.",
     challenges: [
       {
         title: "Write concurrency limitations",
@@ -4002,7 +4002,7 @@ export const servicesConfig: ServiceConfig[] = [
       {
         question: "Clerk vs Better Auth: which should I choose?",
         answer:
-          "Clerk is a hosted solution with prebuilt UI, a dashboard, and zero auth code to write , ideal for shipping fast. Better Auth is self-hosted with no per-user pricing , better when you want full control and lower costs at scale.",
+          "Clerk is a hosted solution with prebuilt UI, a dashboard, and zero auth code to write, ideal for shipping fast. Better Auth is self-hosted with no per-user pricing, better when you want full control and lower costs at scale.",
       },
       {
         question: "Can I use Clerk with React Native / Expo?",
@@ -4070,7 +4070,7 @@ export const servicesConfig: ServiceConfig[] = [
     pageType: "tech",
     targetAudience: "developers",
     overview:
-      "Polar is a merchant of record platform built specifically for developers , handling payments, subscriptions, usage-based billing, VAT/sales tax, and international compliance so you don't have to. It's designed for SaaS products, developer tools, and open-source monetization.\n\nAs a merchant of record, Polar handles the legal and tax complexity of selling globally , you receive payouts, they handle invoicing, refunds, chargebacks, and tax remittance in 100+ countries. Their API and webhook system integrates cleanly into any TypeScript backend.",
+      "Polar is a merchant of record platform built specifically for developers, handling payments, subscriptions, usage-based billing, VAT/sales tax, and international compliance so you don't have to. It's designed for SaaS products, developer tools, and open-source monetization.\n\nAs a merchant of record, Polar handles the legal and tax complexity of selling globally, you receive payouts, they handle invoicing, refunds, chargebacks, and tax remittance in 100+ countries. Their API and webhook system integrates cleanly into any TypeScript backend.",
     challenges: [
       {
         title: "Merchant of record trade-offs",
@@ -4639,7 +4639,7 @@ export const servicesConfig: ServiceConfig[] = [
     ],
     subTechs: [{ slug: "laravel" }, { slug: "mysql" }, { slug: "wordpress" }],
     overview:
-      "PHP powers over 75% of websites with a known server-side language , from WordPress to Laravel to Symfony. Modern PHP 8.x features typed properties, enums, fibers, match expressions, and attributes that make it a genuinely capable backend language. At A\u00a0Major, we build modern PHP applications that leverage the language's strengths , rapid development, a massive hosting ecosystem, and battle-tested frameworks.\n\nPHP's maturity is its superpower. Composer has 400K+ packages, hosting is available everywhere from shared servers to Kubernetes, and the developer talent pool is enormous. With OPcache, JIT compilation, and async runtimes like Swoole, modern PHP performance rivals Node.js.",
+      "PHP powers over 75% of websites with a known server-side language, from WordPress to Laravel to Symfony. Modern PHP 8.x features typed properties, enums, fibers, match expressions, and attributes that make it a genuinely capable backend language. At A\u00a0Major, we build modern PHP applications that leverage the language's strengths, rapid development, a massive hosting ecosystem, and battle-tested frameworks.\n\nPHP's maturity is its superpower. Composer has 400K+ packages, hosting is available everywhere from shared servers to Kubernetes, and the developer talent pool is enormous. With OPcache, JIT compilation, and async runtimes like Swoole, modern PHP performance rivals Node.js.",
     challenges: [
       {
         title: "Legacy code and reputation",
@@ -4931,7 +4931,7 @@ export const servicesConfig: ServiceConfig[] = [
     ],
     subTechs: [{ slug: "python" }, { slug: "postgresql" }],
     overview:
-      "FastAPI is the fastest-growing Python web framework, built for modern async API development. Define your endpoints with Python type hints and get automatic request validation, OpenAPI documentation, and high-performance async I/O , all from a single function signature. At A\u00a0Major, we use FastAPI for microservices, AI/ML inference endpoints, and any API where performance and developer speed both matter.\n\nFastAPI runs on Starlette (ASGI) and Pydantic, combining async request handling with runtime data validation. It's the natural choice for Python services that need to handle concurrent I/O efficiently , database queries, external API calls, and LLM inference in parallel.",
+      "FastAPI is the fastest-growing Python web framework, built for modern async API development. Define your endpoints with Python type hints and get automatic request validation, OpenAPI documentation, and high-performance async I/O, all from a single function signature. At A\u00a0Major, we use FastAPI for microservices, AI/ML inference endpoints, and any API where performance and developer speed both matter.\n\nFastAPI runs on Starlette (ASGI) and Pydantic, combining async request handling with runtime data validation. It's the natural choice for Python services that need to handle concurrent I/O efficiently, database queries, external API calls, and LLM inference in parallel.",
     challenges: [
       {
         title: "No built-in ORM or database layer",
@@ -5555,7 +5555,7 @@ export const servicesConfig: ServiceConfig[] = [
       },
       {
         title: "Payload Templates",
-        url: "https://payloadcms.com/templates",
+        url: "https://github.com/payloadcms/payload/tree/main/templates",
         type: "tutorial",
       },
       {
@@ -5644,7 +5644,7 @@ export const servicesConfig: ServiceConfig[] = [
     ],
     subTechs: [{ slug: "nodejs" }, { slug: "nextjs" }],
     overview:
-      "Ghost is an open-source publishing platform purpose-built for professional content creators, bloggers, and media businesses. Unlike WordPress, Ghost was designed from the ground up for modern publishing , with a clean editor, built-in memberships, newsletter delivery, and a headless Content API. It handles the full creator workflow: write content, grow your audience, monetize with paid subscriptions, and send newsletters , all in one platform. We build custom Ghost themes, set up headless Ghost + Next.js frontends, and integrate Ghost with your existing tools and workflows.",
+      "Ghost is an open-source publishing platform purpose-built for professional content creators, bloggers, and media businesses. Unlike WordPress, Ghost was designed from the ground up for modern publishing, with a clean editor, built-in memberships, newsletter delivery, and a headless Content API. It handles the full creator workflow: write content, grow your audience, monetize with paid subscriptions, and send newsletters, all in one platform. We build custom Ghost themes, set up headless Ghost + Next.js frontends, and integrate Ghost with your existing tools and workflows.",
     challenges: [
       {
         title: "Limited plugin ecosystem",
@@ -5866,7 +5866,7 @@ export const servicesConfig: ServiceConfig[] = [
       {
         question: "Strapi vs Payload: which should I choose?",
         answer:
-          "Strapi has a visual schema builder and larger plugin ecosystem , great for teams with non-technical admins. Payload is TypeScript-native with config-as-code , ideal for developer-led teams. We recommend Strapi when editors need to modify content types themselves.",
+          "Strapi has a visual schema builder and larger plugin ecosystem, great for teams with non-technical admins. Payload is TypeScript-native with config-as-code, ideal for developer-led teams. We recommend Strapi when editors need to modify content types themselves.",
       },
       {
         question: "Can Strapi handle a large content site?",
@@ -6192,7 +6192,7 @@ export const servicesConfig: ServiceConfig[] = [
         icon: "Database",
         title: "Database-first approach",
         description:
-          "Directus wraps your existing SQL database , Postgres, MySQL, SQLite, or others , with zero schema duplication.",
+          "Directus wraps your existing SQL database, Postgres, MySQL, SQLite, or others, with zero schema duplication.",
       },
       {
         icon: "Globe",
@@ -6303,7 +6303,7 @@ export const servicesConfig: ServiceConfig[] = [
       {
         question: "Directus vs Strapi: which should I choose?",
         answer:
-          "Strapi is a traditional headless CMS , great for content management. Directus is a data platform , it wraps any SQL database and works for content, internal tools, and data management. Choose Directus when you need to work with existing databases or build beyond just content.",
+          "Strapi is a traditional headless CMS, great for content management. Directus is a data platform, it wraps any SQL database and works for content, internal tools, and data management. Choose Directus when you need to work with existing databases or build beyond just content.",
       },
       {
         question: "Can Directus work with my existing database?",
@@ -6506,7 +6506,7 @@ export const servicesConfig: ServiceConfig[] = [
     pageType: "tech",
     targetAudience: "developers",
     overview:
-      "shadcn/ui is a collection of accessible, customizable React components built on Radix UI primitives and styled with Tailwind CSS. Unlike traditional component libraries, shadcn/ui copies components directly into your codebase , you own and control every line of code.\n\nThis approach gives you full customization freedom without fighting library abstractions. Components are accessible by default (via Radix), beautifully styled with Tailwind, and composable , use them as-is or modify them to match your exact design system. The registry system makes adding new components a single CLI command.",
+      "shadcn/ui is a collection of accessible, customizable React components built on Radix UI primitives and styled with Tailwind CSS. Unlike traditional component libraries, shadcn/ui copies components directly into your codebase, you own and control every line of code.\n\nThis approach gives you full customization freedom without fighting library abstractions. Components are accessible by default (via Radix), beautifully styled with Tailwind, and composable, use them as-is or modify them to match your exact design system. The registry system makes adding new components a single CLI command.",
     challenges: [
       {
         title: "Component customization overhead",
@@ -6905,7 +6905,7 @@ export const servicesConfig: ServiceConfig[] = [
       { slug: "drizzle" },
     ],
     overview:
-      "Cloudflare Workers runs your code in 300+ data centres worldwide with zero cold starts and sub-millisecond startup latency. Your JavaScript, TypeScript, Rust, or WASM code executes at the edge , closest to your users , with access to KV (key-value), R2 (object storage), D1 (SQLite), Durable Objects (stateful coordination), and Queues from the same runtime. At A\u00a0Major, we build edge-first APIs, middleware, and full-stack applications on Cloudflare Workers.\n\nThe Workers platform is uniquely powerful for latency-sensitive applications. Unlike traditional serverless (Lambda), Workers have no cold starts and bill per-request at fractions of a cent. Combined with Hono or tRPC for routing, Drizzle for D1 queries, and R2 for file storage, Cloudflare Workers is a complete edge computing platform.",
+      "Cloudflare Workers runs your code in 300+ data centres worldwide with zero cold starts and sub-millisecond startup latency. Your JavaScript, TypeScript, Rust, or WASM code executes at the edge, closest to your users, with access to KV (key-value), R2 (object storage), D1 (SQLite), Durable Objects (stateful coordination), and Queues from the same runtime. At A\u00a0Major, we build edge-first APIs, middleware, and full-stack applications on Cloudflare Workers.\n\nThe Workers platform is uniquely powerful for latency-sensitive applications. Unlike traditional serverless (Lambda), Workers have no cold starts and bill per-request at fractions of a cent. Combined with Hono or tRPC for routing, Drizzle for D1 queries, and R2 for file storage, Cloudflare Workers is a complete edge computing platform.",
     challenges: [
       {
         title: "Execution time and memory limits",
@@ -7237,7 +7237,7 @@ export const servicesConfig: ServiceConfig[] = [
       },
       {
         title: "Electron Quick Start",
-        url: "https://www.electronjs.org/docs/latest/tutorial/quick-start",
+        url: "https://www.electronjs.org/docs/latest/tutorial/tutorial-first-app",
         type: "tutorial",
       },
       {
@@ -7805,7 +7805,7 @@ export const servicesConfig: ServiceConfig[] = [
       },
       {
         title: "Remix Discord",
-        url: "https://rmx.as/discord",
+        url: "https://remix.run/discord",
         type: "community",
       },
     ],
@@ -7945,7 +7945,7 @@ export const servicesConfig: ServiceConfig[] = [
       },
       {
         title: "TanStack Router Examples",
-        url: "https://tanstack.com/router/latest/docs/framework/react/examples",
+        url: "https://github.com/TanStack/router/tree/main/examples/react",
         type: "tutorial",
       },
       {
@@ -8536,7 +8536,7 @@ export const servicesConfig: ServiceConfig[] = [
       {
         question: "Unistyles vs NativeWind: which should I use?",
         answer:
-          "NativeWind brings Tailwind CSS utility classes to React Native , great if your team already knows Tailwind. Unistyles is a standalone design system with JSI performance, variants, and breakpoints , better for custom design systems. Choose based on your team's styling preference.",
+          "NativeWind brings Tailwind CSS utility classes to React Native, great if your team already knows Tailwind. Unistyles is a standalone design system with JSI performance, variants, and breakpoints, better for custom design systems. Choose based on your team's styling preference.",
       },
       {
         question: "Does Unistyles work with Expo?",
@@ -8602,7 +8602,7 @@ export const servicesConfig: ServiceConfig[] = [
     ],
     subTechs: [{ slug: "nodejs" }, { slug: "nextjs" }, { slug: "trpc" }],
     overview:
-      "oRPC combines the developer experience of tRPC with OpenAPI specification generation , define your procedures once and get type-safe client calls for internal consumers and a standards-compliant OpenAPI schema for external partners. At A\u00a0Major, we recommend oRPC for teams that want tRPC-style DX but also need to expose documented REST APIs.\n\noRPC supports Zod and Valibot for validation, generates OpenAPI 3.1 schemas automatically, and integrates with Next.js, Hono, and Fastify. Its React Query client provides typed query and mutation hooks , the same ergonomics as tRPC with broader interoperability.",
+      "oRPC combines the developer experience of tRPC with OpenAPI specification generation, define your procedures once and get type-safe client calls for internal consumers and a standards-compliant OpenAPI schema for external partners. At A\u00a0Major, we recommend oRPC for teams that want tRPC-style DX but also need to expose documented REST APIs.\n\noRPC supports Zod and Valibot for validation, generates OpenAPI 3.1 schemas automatically, and integrates with Next.js, Hono, and Fastify. Its React Query client provides typed query and mutation hooks, the same ergonomics as tRPC with broader interoperability.",
     challenges: [
       {
         title: "Early-stage ecosystem",
@@ -8943,7 +8943,7 @@ export const servicesConfig: ServiceConfig[] = [
       },
       {
         title: "wasm-pack (Rust → WASM)",
-        url: "https://rustwasm.github.io/wasm-pack/",
+        url: "https://github.com/wasm-bindgen/wasm-pack",
         type: "tool",
       },
       {
@@ -9038,7 +9038,7 @@ export const servicesConfig: ServiceConfig[] = [
     pageType: "tech",
     targetAudience: "developers",
     overview:
-      "ASP.NET Core MVC is the convention-over-configuration web framework in the .NET ecosystem , providing controllers, views, model binding, filters, and a well-understood MVC pattern for server-rendered web applications and REST APIs.\n\nIt's the mature choice for large .NET teams building enterprise applications , with EF Core for data access, ASP.NET Identity for authentication, and Swashbuckle for auto-generated OpenAPI documentation. Blazor components can be embedded in MVC views for adding interactive islands to existing server-rendered pages.",
+      "ASP.NET Core MVC is the convention-over-configuration web framework in the .NET ecosystem, providing controllers, views, model binding, filters, and a well-understood MVC pattern for server-rendered web applications and REST APIs.\n\nIt's the mature choice for large .NET teams building enterprise applications, with EF Core for data access, ASP.NET Identity for authentication, and Swashbuckle for auto-generated OpenAPI documentation. Blazor components can be embedded in MVC views for adding interactive islands to existing server-rendered pages.",
     challenges: [
       {
         title: "Monolithic architecture tendencies",
@@ -9681,7 +9681,7 @@ export const servicesConfig: ServiceConfig[] = [
         icon: "Layers",
         title: "Docker Compose stacks",
         description:
-          "Define your full stack , app, database, cache, and reverse proxy , in a single docker-compose.yml.",
+          "Define your full stack, app, database, cache, and reverse proxy, in a single docker-compose.yml.",
       },
       {
         icon: "GitBranch",
@@ -10113,7 +10113,7 @@ export const servicesConfig: ServiceConfig[] = [
     pageType: "tech",
     targetAudience: "developers",
     overview:
-      "Terminal User Interfaces (TUIs) bring dashboard-style interactivity to the terminal , tables, charts, input fields, and keyboard navigation without a web server. TUIs are built in Rust (Ratatui), Go (Bubble Tea), or Python (Textual) for internal tools, monitoring dashboards, and developer utilities.\n\nTUIs are ideal for power users who live in the terminal , system monitoring, log viewers, database browsers, and configuration tools that need rich interaction but not a web UI. They deploy as single binaries and work over SSH.",
+      "Terminal User Interfaces (TUIs) bring dashboard-style interactivity to the terminal, tables, charts, input fields, and keyboard navigation without a web server. TUIs are built in Rust (Ratatui), Go (Bubble Tea), or Python (Textual) for internal tools, monitoring dashboards, and developer utilities.\n\nTUIs are ideal for power users who live in the terminal, system monitoring, log viewers, database browsers, and configuration tools that need rich interaction but not a web UI. They deploy as single binaries and work over SSH.",
     challenges: [
       {
         title: "Terminal compatibility",
@@ -10739,7 +10739,7 @@ export const servicesConfig: ServiceConfig[] = [
       {
         question: "How much does Shopify cost?",
         answer:
-          "Shopify plans range from $39/month (Basic) to $399/month (Advanced). Shopify Plus , the enterprise tier , starts at $2,300/month. Transaction fees are 2.9% + 30¢ on Basic (lower on higher plans) using Shopify Payments. Additional costs include premium themes ($180–$350 one-time), apps ($5–$100+/month each), and custom development.",
+          "Shopify plans range from $39/month (Basic) to $399/month (Advanced). Shopify Plus, the enterprise tier, starts at $2,300/month. Transaction fees are 2.9% + 30¢ on Basic (lower on higher plans) using Shopify Payments. Additional costs include premium themes ($180–$350 one-time), apps ($5–$100+/month each), and custom development.",
       },
       {
         question: "Can I migrate from WooCommerce to Shopify?",
@@ -10811,7 +10811,7 @@ export const servicesConfig: ServiceConfig[] = [
     pageType: "cms",
     targetAudience: "businesses",
     overview:
-      "Webflow bridges the gap between design and development by letting designers build responsive, production-ready websites in a visual editor that generates clean, semantic HTML and CSS. It combines the creative freedom of tools like Figma with the publishing power of a CMS, and it's become the go-to platform for marketing sites, portfolios, and content-driven businesses that want to move fast without depending on developers for every change.\n\nWebflow's CMS is surprisingly capable: collections, reference fields, conditional visibility, and dynamic pages let you build complex content architectures visually. Its hosting is fast (backed by Fastly CDN), and the visual editor empowers marketing teams to update content, duplicate pages, and launch campaigns without code changes. For many businesses, Webflow is the right choice , it's faster than custom code and more capable than Squarespace.\n\nBut Webflow has real limits. Complex application logic, user authentication, dynamic server-side functionality, multi-language sites (without expensive workarounds), and large-scale e-commerce all push Webflow past its sweet spot. When you hit those walls, A\u00a0Major helps you migrate to a custom-built solution , Next.js, Astro, or a headless CMS, while preserving your design and SEO equity. We also build Webflow sites for businesses that fit the platform perfectly.",
+      "Webflow bridges the gap between design and development by letting designers build responsive, production-ready websites in a visual editor that generates clean, semantic HTML and CSS. It combines the creative freedom of tools like Figma with the publishing power of a CMS, and it's become the go-to platform for marketing sites, portfolios, and content-driven businesses that want to move fast without depending on developers for every change.\n\nWebflow's CMS is surprisingly capable: collections, reference fields, conditional visibility, and dynamic pages let you build complex content architectures visually. Its hosting is fast (backed by Fastly CDN), and the visual editor empowers marketing teams to update content, duplicate pages, and launch campaigns without code changes. For many businesses, Webflow is the right choice, it's faster than custom code and more capable than Squarespace.\n\nBut Webflow has real limits. Complex application logic, user authentication, dynamic server-side functionality, multi-language sites (without expensive workarounds), and large-scale e-commerce all push Webflow past its sweet spot. When you hit those walls, A\u00a0Major helps you migrate to a custom-built solution, Next.js, Astro, or a headless CMS, while preserving your design and SEO equity. We also build Webflow sites for businesses that fit the platform perfectly.",
     challenges: [
       {
         title: "Knowing when to leave Webflow",
@@ -11181,7 +11181,7 @@ export const servicesConfig: ServiceConfig[] = [
       {
         question: "How do I reduce my AWS bill?",
         answer:
-          "Start with right-sizing , most EC2 instances are over-provisioned. Use Savings Plans (up to 72% off on-demand pricing) for predictable workloads, Spot Instances for batch jobs, and S3 Intelligent Tiering for storage. Review unused resources monthly , orphaned EBS volumes, idle load balancers, and forgotten RDS instances are common cost leaks.",
+          "Start with right-sizing, most EC2 instances are over-provisioned. Use Savings Plans (up to 72% off on-demand pricing) for predictable workloads, Spot Instances for batch jobs, and S3 Intelligent Tiering for storage. Review unused resources monthly, orphaned EBS volumes, idle load balancers, and forgotten RDS instances are common cost leaks.",
       },
       {
         question: "Should I use managed services or self-host on EC2?",
@@ -11208,7 +11208,7 @@ export const servicesConfig: ServiceConfig[] = [
     tagline:
       "Google-scale infrastructure for data, AI, and modern applications",
     description:
-      "Google Cloud Platform combines world-class data analytics, AI/ML capabilities, and fully managed infrastructure. We build on GCP's strengths , Cloud Run, BigQuery, GKE, and Vertex AI , to deliver scalable, cost-efficient solutions.",
+      "Google Cloud Platform combines world-class data analytics, AI/ML capabilities, and fully managed infrastructure. We build on GCP's strengths, Cloud Run, BigQuery, GKE, and Vertex AI, to deliver scalable, cost-efficient solutions.",
     accentColor: "blue",
     visualizationKey: "gcp",
     logo: "/logos/services/google-cloud.svg",
@@ -11780,7 +11780,7 @@ export const servicesConfig: ServiceConfig[] = [
       {
         question: "Can Netlify handle high-traffic sites?",
         answer:
-          "Yes , Netlify serves pre-rendered pages from a global CDN, which handles traffic spikes effortlessly. Static content scales infinitely. The bottleneck is serverless functions , high-traffic dynamic features may need careful optimization or a dedicated backend service alongside Netlify's static hosting.",
+          "Yes, Netlify serves pre-rendered pages from a global CDN, which handles traffic spikes effortlessly. Static content scales infinitely. The bottleneck is serverless functions, high-traffic dynamic features may need careful optimization or a dedicated backend service alongside Netlify's static hosting.",
       },
     ],
     quickstart:
@@ -11990,7 +11990,7 @@ export const servicesConfig: ServiceConfig[] = [
     pageType: "tech",
     targetAudience: "developers",
     overview:
-      "GraphQL is a query language and runtime for APIs that lets clients specify exactly what data they need. Instead of hitting multiple REST endpoints and filtering out unwanted fields, a GraphQL client sends a single query describing the shape of the response, and the server returns exactly that shape. This eliminates over-fetching (getting too much data) and under-fetching (needing multiple requests), which is particularly valuable for mobile apps on slow networks and complex UIs that aggregate data from multiple sources.\n\nAt its core, GraphQL is a type system. You define a schema , types, queries, mutations, and subscriptions , that serves as the contract between frontend and backend. This schema is introspectable (clients can discover what's available), validated at build time (invalid queries fail before they reach production), and enables powerful code generation. Tools like GraphQL Code Generator and Relay Compiler generate TypeScript types and React hooks directly from your schema, providing end-to-end type safety with zero manual type definitions.\n\nThe challenge with GraphQL is that it moves complexity from the client to the server. Resolvers must handle N+1 query problems (DataLoader is essential), authorization must be enforced at the resolver level, and query complexity limits prevent malicious deeply-nested queries. For large organizations, Apollo Federation composes multiple team-owned subgraphs into a unified API gateway. A\u00a0Major designs GraphQL schemas, implements performant resolvers with proper batching, and sets up federation architectures for teams that need a flexible, strongly-typed API layer.",
+      "GraphQL is a query language and runtime for APIs that lets clients specify exactly what data they need. Instead of hitting multiple REST endpoints and filtering out unwanted fields, a GraphQL client sends a single query describing the shape of the response, and the server returns exactly that shape. This eliminates over-fetching (getting too much data) and under-fetching (needing multiple requests), which is particularly valuable for mobile apps on slow networks and complex UIs that aggregate data from multiple sources.\n\nAt its core, GraphQL is a type system. You define a schema, types, queries, mutations, and subscriptions, that serves as the contract between frontend and backend. This schema is introspectable (clients can discover what's available), validated at build time (invalid queries fail before they reach production), and enables powerful code generation. Tools like GraphQL Code Generator and Relay Compiler generate TypeScript types and React hooks directly from your schema, providing end-to-end type safety with zero manual type definitions.\n\nThe challenge with GraphQL is that it moves complexity from the client to the server. Resolvers must handle N+1 query problems (DataLoader is essential), authorization must be enforced at the resolver level, and query complexity limits prevent malicious deeply-nested queries. For large organizations, Apollo Federation composes multiple team-owned subgraphs into a unified API gateway. A\u00a0Major designs GraphQL schemas, implements performant resolvers with proper batching, and sets up federation architectures for teams that need a flexible, strongly-typed API layer.",
     challenges: [
       {
         title: "N+1 query problem",
@@ -12071,7 +12071,7 @@ export const servicesConfig: ServiceConfig[] = [
       {
         question: "Should I use Apollo or Relay on the client?",
         answer:
-          "Apollo Client is more approachable , flexible, works with any GraphQL server, and has a gentler learning curve. Relay is Facebook's client , more opinionated, tighter schema conventions (connections, node IDs), but produces optimal queries and handles pagination elegantly. For most teams, Apollo Client is the practical choice. Relay shines in large-scale apps with strict schema conventions.",
+          "Apollo Client is more approachable, flexible, works with any GraphQL server, and has a gentler learning curve. Relay is Facebook's client, more opinionated, tighter schema conventions (connections, node IDs), but produces optimal queries and handles pagination elegantly. For most teams, Apollo Client is the practical choice. Relay shines in large-scale apps with strict schema conventions.",
       },
       {
         question: "Can GraphQL replace REST entirely?",
@@ -12115,4 +12115,7 @@ export const databaseServices = servicesConfig.filter(
 export const authServices = servicesConfig.filter((s) => s.category === "auth");
 export const paymentsServices = servicesConfig.filter(
   (s) => s.category === "payments"
+);
+export const fullStackServices = servicesConfig.filter(
+  (s) => s.category === "full-stack"
 );

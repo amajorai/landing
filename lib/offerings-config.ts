@@ -972,7 +972,7 @@ const _allOfferings: OfferingConfig[] = [
       {
         question: "Do you do design-only projects?",
         answer:
-          "Yes. We offer standalone design services , from quick UI audits to full design system creation , delivered as Figma files with developer-ready specs.",
+          "Yes. We offer standalone design services, from quick UI audits to full design system creation, delivered as Figma files with developer-ready specs.",
       },
       {
         question: "How much does UI/UX design cost?",
@@ -1331,7 +1331,7 @@ const _allOfferings: OfferingConfig[] = [
     usefulLinks: [
       {
         title: "The Lean Startup",
-        url: "https://theleanstartup.com",
+        url: "https://en.wikipedia.org/wiki/The_Lean_Startup",
         type: "tutorial",
       },
       {
@@ -1549,7 +1549,7 @@ const _allOfferings: OfferingConfig[] = [
     ],
     subTechs: [{ slug: "react" }, { slug: "nextjs" }, { slug: "postgresql" }],
     overview:
-      "Digital transformation isn't about technology , it's about making your business more efficient by replacing manual, error-prone processes with software that automates the repetitive parts and gives you data to make better decisions. We've done this for professional services firms, manufacturers, and operations-heavy businesses , each with unique process requirements that off-the-shelf software can't handle.",
+      "Digital transformation isn't about technology, it's about making your business more efficient by replacing manual, error-prone processes with software that automates the repetitive parts and gives you data to make better decisions. We've done this for professional services firms, manufacturers, and operations-heavy businesses, each with unique process requirements that off-the-shelf software can't handle.",
     challenges: [
       {
         title: "Resistance to change",
@@ -1756,7 +1756,7 @@ const _allOfferings: OfferingConfig[] = [
       {
         question: "Can clients self-host the product?",
         answer:
-          "Yes. We can build deployment packages for client self-hosting , Docker containers, Kubernetes manifests, or cloud-specific templates , alongside the SaaS version.",
+          "Yes. We can build deployment packages for client self-hosting, Docker containers, Kubernetes manifests, or cloud-specific templates, alongside the SaaS version.",
       },
       {
         question: "How do you handle updates across all client instances?",
@@ -2233,7 +2233,7 @@ const _allOfferings: OfferingConfig[] = [
     ],
     subTechs: [{ slug: "react" }, { slug: "nodejs" }, { slug: "postgresql" }],
     overview:
-      "Education is undergoing a permanent digital transformation. Students expect on-demand access to courses, interactive content, and progress tracking from any device. Educators need tools that reduce administrative burden while providing actionable insights into student engagement and outcomes. And institutions need platforms that scale from dozens to thousands of learners without compromising performance or accessibility.\n\nOff-the-shelf LMS platforms like Moodle or Canvas cover basic needs, but they struggle with customization, branding, and integration with existing institutional systems. When your pedagogy doesn't fit into a template, you need custom EdTech , purpose-built for how your organization actually teaches and learns.\n\nA\u00a0Major builds education software that treats learner engagement as the primary design metric. We create platforms with intuitive course navigation, accessible content delivery, real-time progress tracking, and assessment systems that provide meaningful feedback , not just scores. From K-12 districts to corporate training departments, our EdTech solutions are built to make learning effective and administration effortless.",
+      "Education is undergoing a permanent digital transformation. Students expect on-demand access to courses, interactive content, and progress tracking from any device. Educators need tools that reduce administrative burden while providing actionable insights into student engagement and outcomes. And institutions need platforms that scale from dozens to thousands of learners without compromising performance or accessibility.\n\nOff-the-shelf LMS platforms like Moodle or Canvas cover basic needs, but they struggle with customization, branding, and integration with existing institutional systems. When your pedagogy doesn't fit into a template, you need custom EdTech, purpose-built for how your organization actually teaches and learns.\n\nA\u00a0Major builds education software that treats learner engagement as the primary design metric. We create platforms with intuitive course navigation, accessible content delivery, real-time progress tracking, and assessment systems that provide meaningful feedback, not just scores. From K-12 districts to corporate training departments, our EdTech solutions are built to make learning effective and administration effortless.",
     challenges: [
       {
         title: "Student engagement drops after initial enrollment",
@@ -2521,7 +2521,7 @@ const _allOfferings: OfferingConfig[] = [
     ],
     subTechs: [{ slug: "nodejs" }, { slug: "rest-api" }, { slug: "trpc" }],
     overview:
-      "APIs are the backbone of modern software. Every mobile app, SaaS product, and microservice architecture depends on well-designed APIs to function. But the difference between a good API and a bad one isn't just technical , it's business-critical. A poorly designed API creates integration friction, increases support burden, and slows down every team that depends on it. A well-designed API accelerates development, enables partnerships, and can become a product in its own right.\n\nAt A\u00a0Major, we build APIs with the same care we put into user-facing interfaces. That means consistent naming conventions, predictable error responses, comprehensive documentation, versioning strategies that don't break consumers, and performance that holds under load. Whether you're building an internal API for your microservices, a public API for third-party developers, or integrating with external services like Stripe and Twilio, we deliver APIs that are reliable, well-documented, and a pleasure to work with.\n\nWe work across REST, GraphQL, and tRPC , choosing the right protocol for your use case rather than defaulting to whatever's trendy.",
+      "APIs are the backbone of modern software. Every mobile app, SaaS product, and microservice architecture depends on well-designed APIs to function. But the difference between a good API and a bad one isn't just technical, it's business-critical. A poorly designed API creates integration friction, increases support burden, and slows down every team that depends on it. A well-designed API accelerates development, enables partnerships, and can become a product in its own right.\n\nAt A\u00a0Major, we build APIs with the same care we put into user-facing interfaces. That means consistent naming conventions, predictable error responses, comprehensive documentation, versioning strategies that don't break consumers, and performance that holds under load. Whether you're building an internal API for your microservices, a public API for third-party developers, or integrating with external services like Stripe and Twilio, we deliver APIs that are reliable, well-documented, and a pleasure to work with.\n\nWe work across REST, GraphQL, and tRPC, choosing the right protocol for your use case rather than defaulting to whatever's trendy.",
     challenges: [
       {
         title: "API design mistakes are expensive to fix",
@@ -2720,7 +2720,7 @@ const _allOfferings: OfferingConfig[] = [
       },
       {
         title: "Lean Startup Methodology",
-        url: "https://theleanstartup.com/principles",
+        url: "https://en.wikipedia.org/wiki/Lean_startup",
         type: "docs",
       },
       {
@@ -3380,7 +3380,7 @@ const _allOfferings: OfferingConfig[] = [
     pricingNote:
       "Basic FAQ chatbot from $1,500. Full RAG-powered knowledge assistant from $4,000. Ongoing hosting and improvement retainers from $500/month.",
     description:
-      "We build custom AI chatbots trained on your own content , product docs, FAQs, policies, and knowledge bases , that answer customer questions accurately, qualify leads, and reduce support volume. Built on proven RAG (Retrieval-Augmented Generation) architecture using Claude or GPT.",
+      "We build custom AI chatbots trained on your own content, product docs, FAQs, policies, and knowledge bases, that answer customer questions accurately, qualify leads, and reduce support volume. Built on proven RAG (Retrieval-Augmented Generation) architecture using Claude or GPT.",
     accentColor: "purple",
     visualizationKey: "ai-chatbot",
     logo: null,
@@ -3408,7 +3408,7 @@ const _allOfferings: OfferingConfig[] = [
         icon: "Database",
         title: "Knowledge base ingestion",
         description:
-          "We ingest your existing documentation , PDFs, Notion pages, Confluence docs, web pages , into a vector database for retrieval.",
+          "We ingest your existing documentation, PDFs, Notion pages, Confluence docs, web pages, into a vector database for retrieval.",
       },
       {
         icon: "Shield",
@@ -3502,7 +3502,7 @@ const _allOfferings: OfferingConfig[] = [
     pricingNote:
       "Brand messaging sprint (positioning + voice guide + messaging framework) from $2,500. Includes 2 rounds of refinement and a final brand messaging document.",
     description:
-      "We help early-stage companies and growing teams define what they stand for, who they're for, and how to talk about it. The output is a practical brand messaging framework , positioning statement, value proposition, tone of voice guide, and key message pillars , that keeps all your copy consistent.",
+      "We help early-stage companies and growing teams define what they stand for, who they're for, and how to talk about it. The output is a practical brand messaging framework, positioning statement, value proposition, tone of voice guide, and key message pillars, that keeps all your copy consistent.",
     accentColor: "rose",
     visualizationKey: "web-design",
     logo: null,
@@ -3691,7 +3691,7 @@ const _allOfferings: OfferingConfig[] = [
       },
       {
         tip: "Lead with the ask",
-        detail:           "Investors who know upfront what you're raising and at what stage pay closer attention. We put the ask on slide 2 , after the hook , not at the end.",
+        detail:           "Investors who know upfront what you're raising and at what stage pay closer attention. We put the ask on slide 2, after the hook, not at the end.",
       },
       {
         tip: "Show don't tell on traction",

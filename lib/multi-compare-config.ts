@@ -1326,7 +1326,7 @@ export const multiCompareConfig: MultiComparisonConfig[] = [
       },
       {
         title: "Hermes Agent",
-        url: "https://hermes-agent.org",
+        url: "https://github.com/NousResearch/hermes-agent",
         note: "~91K stars; Nous Research; closed self-improving learning loop; MCP server mode",
       },
       {

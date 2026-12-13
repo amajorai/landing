@@ -97,11 +97,7 @@ function DropDrawerTrigger(
   props: React.ComponentProps<typeof DropdownMenuTrigger>
 ) {
   const mobile = useDropDrawerMobile();
-  return mobile ? (
-    <DrawerTrigger data-slot="drop-drawer-trigger" {...props} />
-  ) : (
-    <DropdownMenuTrigger data-slot="drop-drawer-trigger" {...props} />
-  );
+  return mobile ? <DrawerTrigger {...props} /> : <DropdownMenuTrigger {...props} />;
 }
 
 function DropDrawerContent({
@@ -119,7 +115,6 @@ function DropDrawerContent({
     return (
       <DropdownMenuContent
         className={className}
-        data-slot="drop-drawer-content"
         {...props}
       >
         {children}
@@ -133,7 +128,6 @@ function DropDrawerContent({
     <DrawerContent
       aria-describedby={undefined}
       className="z-[240] outline-none"
-      data-slot="drop-drawer-content"
       onOpenAutoFocus={focusDrawer}
       overlayClassName="z-[240]"
     >
@@ -165,7 +159,6 @@ function DropDrawerItem({
     return (
       <DropdownMenuItem
         className={className}
-        data-slot="drop-drawer-item"
         disabled={disabled}
         inset={inset}
         onClick={onClick}
@@ -221,7 +214,6 @@ function DropDrawerLabel({
   ) : (
     <DropdownMenuLabel
       className={className}
-      data-slot="drop-drawer-label"
       inset={inset}
       {...props}
     />
@@ -242,7 +234,6 @@ function DropDrawerSeparator({
   ) : (
     <DropdownMenuSeparator
       className={className}
-      data-slot="drop-drawer-separator"
       {...props}
     />
   );
@@ -263,7 +254,6 @@ function DropDrawerGroup({
   ) : (
     <DropdownMenuGroup
       className={className}
-      data-slot="drop-drawer-group"
       {...props}
     />
   );

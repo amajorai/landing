@@ -217,7 +217,7 @@ function ComparisonGroup({ group }: { group: MultiComparisonGroup }) {
         <h3 className="mb-6 px-6 font-semibold text-lg">When to choose each</h3>
         <div
           className={cn(
-            "grid grid-cols-1 border-border border-t border-l border-dashed",
+            "grid grid-cols-1 overflow-hidden border-border border-t border-dashed",
             group.contestants.length >= 2 && "sm:grid-cols-2",
             group.contestants.length >= 3 && "lg:grid-cols-3"
           )}
@@ -228,7 +228,7 @@ function ComparisonGroup({ group }: { group: MultiComparisonGroup }) {
             );
             return (
               <div
-                className="border-border border-r border-b border-dashed p-6"
+                className="-mr-px border-border border-r border-b border-dashed p-6"
                 key={uc.contestant}
               >
                 <div className="mb-3 flex items-center gap-2">

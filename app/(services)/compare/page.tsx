@@ -96,10 +96,10 @@ export default function ComparePage() {
               </p>
             </div>
             <div className="-mx-6">
-              <div className="grid grid-cols-1 border-border border-t border-l border-dashed sm:grid-cols-2">
+              <div className="grid grid-cols-1 overflow-hidden border-border border-t border-dashed sm:grid-cols-2">
                 {compareConfig.map((comparison) => (
                   <Link
-                    className="group block border-border border-r border-b border-dashed p-6 transition-colors hover:bg-muted/30"
+                    className="group -mr-px block border-border border-r border-b border-dashed p-6 transition-colors hover:bg-muted/30"
                     href={`/compare/${comparison.slug}` as any}
                     key={comparison.slug}
                   >
@@ -152,12 +152,12 @@ export default function ComparePage() {
               </p>
             </div>
             <div className="-mx-6">
-              <div className="grid grid-cols-1 border-border border-t border-l border-dashed sm:grid-cols-2">
+              <div className="grid grid-cols-1 overflow-hidden border-border border-t border-dashed sm:grid-cols-2">
                 {multiCompareConfig
                   .filter((c) => c.category === "llm")
                   .map((c) => (
                     <Link
-                      className="group block border-border border-r border-b border-dashed p-6 transition-colors hover:bg-muted/30"
+                      className="group -mr-px block border-border border-r border-b border-dashed p-6 transition-colors hover:bg-muted/30"
                       href={`/compare/${c.slug}` as any}
                       key={c.slug}
                     >
@@ -194,12 +194,12 @@ export default function ComparePage() {
               </p>
             </div>
             <div className="-mx-6">
-              <div className="grid grid-cols-1 border-border border-t border-l border-dashed sm:grid-cols-2">
+              <div className="grid grid-cols-1 overflow-hidden border-border border-t border-dashed sm:grid-cols-2">
                 {multiCompareConfig
                   .filter((c) => c.category === "agent")
                   .map((c) => (
                     <Link
-                      className="group block border-border border-r border-b border-dashed p-6 transition-colors hover:bg-muted/30"
+                      className="group -mr-px block border-border border-r border-b border-dashed p-6 transition-colors hover:bg-muted/30"
                       href={`/compare/${c.slug}` as any}
                       key={c.slug}
                     >

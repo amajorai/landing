@@ -445,10 +445,10 @@ export function TechPageLayout({ service }: TechPageLayoutProps) {
         <FadeIn>
           <section className="-mx-6 scroll-mt-24" id="who-this-is-for">
             <h2 className="mb-6 px-6 font-semibold text-xl">Who this is for</h2>
-            <div className="grid grid-cols-1 border-border border-t border-l border-dashed sm:grid-cols-2">
+            <div className="grid grid-cols-1 overflow-hidden border-border border-t border-dashed sm:grid-cols-2">
               {(service.targetAudience === "businesses" ||
                 service.targetAudience === "both") && (
-                <div className="border-border border-r border-b border-dashed p-6">
+                <div className="-mr-px border-border border-r border-b border-dashed p-6">
                   <h3 className="mb-3 font-medium text-sm">
                     Business owners &amp; product teams
                   </h3>
@@ -462,7 +462,7 @@ export function TechPageLayout({ service }: TechPageLayoutProps) {
               )}
               {(service.targetAudience === "developers" ||
                 service.targetAudience === "both") && (
-                <div className="border-border border-r border-b border-dashed p-6">
+                <div className="-mr-px border-border border-r border-b border-dashed p-6">
                   <h3 className="mb-3 font-medium text-sm">
                     Engineering teams &amp; CTOs
                   </h3>
@@ -475,7 +475,7 @@ export function TechPageLayout({ service }: TechPageLayoutProps) {
                 </div>
               )}
               {service.targetAudience === "both" && (
-                <div className="border-border border-r border-b border-dashed p-6">
+                <div className="-mr-px border-border border-r border-b border-dashed p-6">
                   <h3 className="mb-3 font-medium text-sm">
                     Startups &amp; scale-ups
                   </h3>
@@ -488,7 +488,7 @@ export function TechPageLayout({ service }: TechPageLayoutProps) {
                   </p>
                 </div>
               )}
-              <div className="border-border border-r border-b border-dashed p-6">
+              <div className="-mr-px border-border border-r border-b border-dashed p-6">
                 <h3 className="mb-3 font-medium text-sm">Not the right fit?</h3>
                 <p className="text-muted-foreground text-sm leading-relaxed">
                   We&apos;re a focused agency. We take on projects where we can
@@ -511,10 +511,10 @@ export function TechPageLayout({ service }: TechPageLayoutProps) {
             >
               {challengesHeading}
             </h2>
-            <div className="grid grid-cols-1 border-border border-t border-l border-dashed sm:grid-cols-2">
+            <div className="grid grid-cols-1 overflow-hidden border-border border-t border-dashed sm:grid-cols-2">
               {service.challenges.map((challenge) => (
                 <div
-                  className="border-border border-r border-b border-dashed p-6"
+                  className="-mr-px border-border border-r border-b border-dashed p-6"
                   key={challenge.title}
                 >
                   <div className="mb-2 flex items-center gap-4">
@@ -573,12 +573,12 @@ export function TechPageLayout({ service }: TechPageLayoutProps) {
             >
               Useful resources
             </h2>
-            <div className="grid grid-cols-1 border-border border-t border-l border-dashed sm:grid-cols-2">
+            <div className="grid grid-cols-1 overflow-hidden border-border border-t border-dashed sm:grid-cols-2">
               {service.usefulLinks.map((link) => {
                 const Icon = linkTypeIcon[link.type] ?? Lightbulb;
                 return (
                   <a
-                    className="group flex items-center gap-4 border-border border-r border-b border-dashed p-5 transition-colors hover:bg-muted/30"
+                    className="group -mr-px flex items-center gap-4 border-border border-r border-b border-dashed p-5 transition-colors hover:bg-muted/30"
                     href={link.url}
                     key={link.url}
                     rel="noopener noreferrer"

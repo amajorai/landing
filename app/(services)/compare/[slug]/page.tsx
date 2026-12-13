@@ -244,18 +244,18 @@ export default async function ComparePage({
             <h2 className="mb-6 px-6 font-semibold text-xl">
               Head-to-head summary
             </h2>
-            <div className="grid grid-cols-3 border-border border-t border-l border-dashed">
-              <div className="border-border border-r border-b border-dashed p-6 text-center">
+            <div className="grid grid-cols-3 overflow-hidden border-border border-t border-dashed">
+              <div className="-mr-px border-border border-r border-b border-dashed p-6 text-center">
                 <div className="font-bold text-3xl">{winnerCount.a}</div>
                 <div className="mt-1 text-muted-foreground text-sm">
                   {comparison.nameA} wins
                 </div>
               </div>
-              <div className="border-border border-r border-b border-dashed p-6 text-center">
+              <div className="-mr-px border-border border-r border-b border-dashed p-6 text-center">
                 <div className="font-bold text-3xl">{winnerCount.tie}</div>
                 <div className="mt-1 text-muted-foreground text-sm">Ties</div>
               </div>
-              <div className="border-border border-r border-b border-dashed p-6 text-center">
+              <div className="-mr-px border-border border-r border-b border-dashed p-6 text-center">
                 <div className="font-bold text-3xl">{winnerCount.b}</div>
                 <div className="mt-1 text-muted-foreground text-sm">
                   {comparison.nameB} wins
@@ -338,8 +338,8 @@ export default async function ComparePage({
             <h2 className="mb-6 px-6 font-semibold text-xl">
               When to choose each
             </h2>
-            <div className="grid grid-cols-1 border-border border-t border-l border-dashed sm:grid-cols-2">
-              <div className="border-border border-r border-b border-dashed p-6">
+            <div className="grid grid-cols-1 overflow-hidden border-border border-t border-dashed sm:grid-cols-2">
+              <div className="-mr-px border-border border-r border-b border-dashed p-6">
                 <h3 className="mb-4 font-semibold text-sm">
                   Choose {comparison.nameA} when:
                 </h3>
@@ -355,7 +355,7 @@ export default async function ComparePage({
                   ))}
                 </ul>
               </div>
-              <div className="border-border border-r border-b border-dashed p-6">
+              <div className="-mr-px border-border border-r border-b border-dashed p-6">
                 <h3 className="mb-4 font-semibold text-sm">
                   Choose {comparison.nameB} when:
                 </h3>

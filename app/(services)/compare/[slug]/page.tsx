@@ -284,7 +284,7 @@ export default async function ComparePage({
                     className="grid grid-cols-1 border-border border-b border-dashed sm:grid-cols-3"
                     key={point.category}
                   >
-                    <div className="border-border border-b p-4 sm:border-r sm:border-b-0 sm:border-dashed">
+                    <div className="border-border border-b border-dashed p-4 sm:border-r sm:border-b-0">
                       <div className="flex items-center gap-2">
                         <WinIcon className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
                         <span className="font-medium text-sm">
@@ -293,7 +293,7 @@ export default async function ComparePage({
                       </div>
                     </div>
                     <div
-                      className={`border-border border-b p-4 text-sm sm:border-r sm:border-b-0 sm:border-dashed ${point.winner === "a" ? "text-foreground" : "text-muted-foreground"}`}
+                      className={`border-border border-b border-dashed p-4 text-sm sm:border-r sm:border-b-0 ${point.winner === "a" ? "text-foreground" : "text-muted-foreground"}`}
                     >
                       <div className="mb-1 font-medium text-muted-foreground/60 text-xs">
                         {comparison.nameA}

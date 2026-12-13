@@ -192,7 +192,7 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
       title="Search"
     >
       <CommandInput placeholder="Search pages and blog posts..." />
-      <CommandList className="relative z-10 -mt-4 max-h-none overflow-y-hidden rounded-2xl border-foreground/10 border-t border-b bg-popover bg-clip-padding [&_[cmdk-group-heading]]:px-4 [&_[cmdk-group]]:p-0 [&_[cmdk-item]]:rounded-none [&_[cmdk-item]]:px-4">
+      <CommandList className="max-h-none overflow-y-hidden border-foreground/10 border-t border-b bg-popover bg-clip-padding [&_[cmdk-group-heading]]:px-4 [&_[cmdk-group]]:p-0 [&_[cmdk-item]]:rounded-none [&_[cmdk-item]]:px-4">
         <ScrollFadeEffect className="max-h-[min(60vh,420px)]">
           <CommandEmpty>No results found.</CommandEmpty>
 

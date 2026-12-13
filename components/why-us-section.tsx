@@ -138,7 +138,7 @@ export default function StatsSection() {
 
       <div className="relative grid grid-cols-1 border-border border-t border-dashed md:grid-cols-2">
         {/* Left: stats + blockquote */}
-        <div className="border-border border-r border-dashed">
+        <div className="border-border border-dashed md:border-r">
           <div className="relative grid grid-cols-2">
             <div className="space-y-2 border-border border-r border-b border-dashed p-6">
               <AnimatedNumber suffix="+" value={7} />

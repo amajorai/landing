@@ -405,19 +405,19 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
       </CommandList>
       <div className="hidden items-center gap-4 px-4 py-2 text-muted-foreground sm:flex">
         <span className="flex items-center gap-1 text-muted-foreground text-xs">
-          <kbd className="rounded bg-popover px-1 py-0.5 font-mono text-[10px]">
+          <kbd className="rounded-sm bg-popover px-1 py-0.5 font-mono text-[10px]">
             ⌃B
           </kbd>
           Apply Now
         </span>
         <span className="flex items-center gap-1 text-muted-foreground text-xs">
-          <kbd className="rounded bg-popover px-1 py-0.5 font-mono text-[10px]">
+          <kbd className="rounded-sm bg-popover px-1 py-0.5 font-mono text-[10px]">
             ⌃.
           </kbd>
           New Project
         </span>
         <span className="flex items-center gap-1 text-muted-foreground text-xs">
-          <kbd className="rounded bg-popover px-1 py-0.5 font-mono text-[10px]">
+          <kbd className="rounded-sm bg-popover px-1 py-0.5 font-mono text-[10px]">
             ⌃,
           </kbd>
           Send Email

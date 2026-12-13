@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ProductLogo } from "@/components/product-logo";
 import { FadeIn } from "@/components/ui/fade-in";
-import { StarMark } from "@/components/ui/star-mark";
 
 // ── 1. Live activity feed ─────────────────────────────────────────────────────
 
@@ -216,12 +215,6 @@ function ArchDiagram() {
 export default function ContentSection() {
   return (
     <section className="relative scroll-mt-24 pt-10 md:pt-14" id="about">
-      <StarMark
-        style={{ bottom: 0, left: 0, transform: "translate(-50%, 50%)" }}
-      />
-      <StarMark
-        style={{ bottom: 0, right: 0, transform: "translate(50%, 50%)" }}
-      />
       <div className="mx-auto max-w-5xl px-6">
         <FadeIn duration={0.4}>
           <h2 className="relative z-10 font-medium text-2xl tracking-tighter">

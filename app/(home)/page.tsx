@@ -6,8 +6,8 @@ import { HomeHeroCta } from "@/components/home-hero-cta";
 // import { TriggerResize } from "@/components/trigger-resize";
 import { HomeProductPanel } from "@/components/home-product-panel";
 import PixelBlast from "@/components/PixelBlast";
-import { CrossMark } from "@/components/ui/cross-mark";
 import { FadeIn } from "@/components/ui/fade-in";
+import { FrameMarks } from "@/components/ui/frame-marks";
 import { PageHeader } from "@/components/ui/page-header";
 import {
   ALCHEMY_SHORT,
@@ -73,18 +73,7 @@ export default function RootPage() {
         duration={0.5}
       >
         <div className="relative grid grid-cols-1 border-border border-t border-l border-dashed sm:grid-cols-2">
-          <CrossMark
-            style={{ top: 0, left: 0, transform: "translate(-50%, -50%)" }}
-          />
-          <CrossMark
-            style={{ top: 0, right: 0, transform: "translate(50%, -50%)" }}
-          />
-          <CrossMark
-            style={{ bottom: 0, left: 0, transform: "translate(-50%, 50%)" }}
-          />
-          <CrossMark
-            style={{ bottom: 0, right: 0, transform: "translate(50%, 50%)" }}
-          />
+          <FrameMarks frame="home" />
 
           <HomeProductPanel
             href={RYU_URL}

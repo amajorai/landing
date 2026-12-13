@@ -233,7 +233,7 @@ function Preview({
   return (
     <div
       className={cn(
-        "flex aspect-[16/10] items-center justify-center rounded-2xl",
+        "flex aspect-[16/10] items-center justify-center rounded-lg",
         surface
       )}
     >
@@ -355,7 +355,7 @@ export default function BrandPage() {
             <Preview surface={product.surface}>
               <Image
                 alt={`${product.name} logo`}
-                className="size-20 rounded-[1.25rem] object-contain"
+                className="size-20 rounded-[22%] object-contain"
                 height={80}
                 src={product.logo}
                 unoptimized
@@ -439,7 +439,7 @@ export default function BrandPage() {
           />
         </AgencyCell>
         <AgencyCell wide>
-          <div className="am-accent am-accent-cta h-36 rounded-2xl" />
+          <div className="am-accent am-accent-cta h-36 rounded-lg" />
           <div className="mt-5 flex flex-wrap items-end justify-between gap-4">
             <div>
               <CellLabel>2026 accent</CellLabel>

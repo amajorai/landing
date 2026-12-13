@@ -5,12 +5,10 @@ import { FaqAccordion } from "@/components/faq-accordion";
 import FuzzyText from "@/components/reactbits/fuzzy-text";
 import SilkDynamic from "@/components/silk-dynamic";
 import { Button } from "@/components/ui/button";
-import { CornerMark } from "@/components/ui/corner-mark";
-import { CrossMark } from "@/components/ui/cross-mark";
 import { DotGridBackground } from "@/components/ui/dot-grid-background";
 import { FadeIn } from "@/components/ui/fade-in";
+import { FrameMarks } from "@/components/ui/frame-marks";
 import { PageHeader } from "@/components/ui/page-header";
-import { StarMark } from "@/components/ui/star-mark";
 
 // ── Step 1: Refer visual ─────────────────────────────────────────────────────
 
@@ -428,18 +426,6 @@ export default function ReferralContent() {
       <div>
         <FadeIn>
           <main className="relative pt-6 lg:pt-20">
-            <StarMark
-              style={{ top: 0, left: 0, transform: "translate(-50%, -50%)" }}
-            />
-            <StarMark
-              style={{ top: 0, right: 0, transform: "translate(50%, -50%)" }}
-            />
-            <StarMark
-              style={{ bottom: 0, left: 0, transform: "translate(-50%, 50%)" }}
-            />
-            <StarMark
-              style={{ bottom: 0, right: 0, transform: "translate(50%, 50%)" }}
-            />
             <section className="relative overflow-hidden bg-white dark:bg-transparent">
               <div
                 aria-hidden
@@ -496,11 +482,8 @@ export default function ReferralContent() {
             <section className="relative bg-background">
               <FadeIn delay={0.5} duration={0.5}>
                 <div className="relative border-border border-t border-dashed">
-                  <CornerMark corner="tl" size={10} />
-                  <CornerMark corner="tr" size={10} />
+                  <FrameMarks edges={["top"]} />
                   <div className="relative grid grid-cols-2 border-border border-t border-l border-dashed md:grid-cols-4">
-                    <CornerMark corner="bl" size={10} />
-                    <CornerMark corner="br" size={10} />
                     {details.map((d, i) => (
                       <div
                         className="border-border border-r border-b border-dashed p-5"
@@ -541,71 +524,6 @@ export default function ReferralContent() {
 
           <FadeIn duration={0.4}>
             <div className="relative grid grid-cols-1 border-border border-y border-dashed md:grid-cols-3">
-              <StarMark
-                style={{ top: 0, left: 0, transform: "translate(-50%, -50%)" }}
-              />
-              <StarMark
-                style={{ top: 0, right: 0, transform: "translate(50%, -50%)" }}
-              />
-              <StarMark
-                style={{
-                  bottom: 0,
-                  left: 0,
-                  transform: "translate(-50%, 50%)",
-                }}
-              />
-              <StarMark
-                style={{
-                  bottom: 0,
-                  right: 0,
-                  transform: "translate(50%, 50%)",
-                }}
-              />
-              {/* Column divider crosses */}
-              <div
-                className="hidden md:block"
-                style={{
-                  position: "absolute",
-                  top: 0,
-                  left: "33.333%",
-                  transform: "translate(-50%, 0)",
-                  width: 24,
-                  height: 13,
-                  overflow: "hidden",
-                }}
-              >
-                <CrossMark style={{ top: -11, left: 0 }} />
-              </div>
-              <div
-                className="hidden md:block"
-                style={{
-                  position: "absolute",
-                  top: 0,
-                  left: "66.667%",
-                  transform: "translate(-50%, 0)",
-                  width: 24,
-                  height: 13,
-                  overflow: "hidden",
-                }}
-              >
-                <CrossMark style={{ top: -11, left: 0 }} />
-              </div>
-              <CrossMark
-                className="hidden md:block"
-                style={{
-                  bottom: 0,
-                  left: "33.333%",
-                  transform: "translate(-50%, 50%)",
-                }}
-              />
-              <CrossMark
-                className="hidden md:block"
-                style={{
-                  bottom: 0,
-                  left: "66.667%",
-                  transform: "translate(-50%, 50%)",
-                }}
-              />
               {steps.map((step, index) => (
                 <div
                   className={[
@@ -665,18 +583,6 @@ export default function ReferralContent() {
           </div>
 
           <div className="relative grid grid-cols-1 border-border border-y border-dashed md:grid-cols-2">
-            <StarMark
-              style={{ top: 0, left: 0, transform: "translate(-50%, -50%)" }}
-            />
-            <StarMark
-              style={{ top: 0, right: 0, transform: "translate(50%, -50%)" }}
-            />
-            <StarMark
-              style={{ bottom: 0, left: 0, transform: "translate(-50%, 50%)" }}
-            />
-            <StarMark
-              style={{ bottom: 0, right: 0, transform: "translate(50%, 50%)" }}
-            />
             <div className="border-border border-r border-b border-dashed p-6">
               <p className="mb-3 font-mono text-[9px] text-muted-foreground/50 uppercase tracking-widest">
                 Qualifying projects
@@ -739,18 +645,6 @@ export default function ReferralContent() {
           </div>
 
           <div className="relative border-border border-y border-dashed">
-            <StarMark
-              style={{ top: 0, left: 0, transform: "translate(-50%, -50%)" }}
-            />
-            <StarMark
-              style={{ top: 0, right: 0, transform: "translate(50%, -50%)" }}
-            />
-            <StarMark
-              style={{ bottom: 0, left: 0, transform: "translate(-50%, 50%)" }}
-            />
-            <StarMark
-              style={{ bottom: 0, right: 0, transform: "translate(50%, 50%)" }}
-            />
             <div className="mx-auto max-w-5xl px-6 py-8">
               <FaqAccordion items={faqItems} />
             </div>
@@ -764,12 +658,6 @@ export default function ReferralContent() {
           className="relative scroll-mt-24 overflow-hidden py-20"
           id="apply"
         >
-          <StarMark
-            style={{ bottom: 0, left: 0, transform: "translate(-50%, 50%)" }}
-          />
-          <StarMark
-            style={{ bottom: 0, right: 0, transform: "translate(50%, 50%)" }}
-          />
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 z-0 opacity-30 [background:radial-gradient(125%_125%_at_50%_0%,transparent_40%,var(--color-amber-500),var(--color-white)_100%)] dark:opacity-100"

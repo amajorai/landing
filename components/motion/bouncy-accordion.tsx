@@ -61,7 +61,7 @@ export interface BouncyAccordionProps {
   className?: string;
   /** Classes for the root, items, triggers, icons, titles, chevrons and content. */
   classNames?: BouncyAccordionClassNames;
-  /** Corner radius in px for each group of rows, to match the site. Default: 28 */
+  /** Corner radius in px for each group of rows, to match the site. Default: 10 */
   radius?: number;
 }
 
@@ -225,9 +225,8 @@ function BouncyAccordionRow({
             "flex min-h-[54px] w-full items-center gap-4 px-5 text-left outline-none transition-colors",
             // An outline rather than a fill: the theme's muted colour is the
             // card colour, so a muted fill would not show on the card. Its
-            // radius is the card's 16px less the 2px inset, so it stays
-            // concentric with the card corners.
-            "rounded-[14px] focus-visible:outline-2 focus-visible:outline-muted-foreground focus-visible:outline-solid focus-visible:-outline-offset-2",
+            // radius is the card's, so the inset ring follows the card corners.
+            "rounded-lg focus-visible:outline-2 focus-visible:outline-muted-foreground focus-visible:outline-solid focus-visible:-outline-offset-2",
             "disabled:pointer-events-none",
             classNames?.trigger
           )}
@@ -323,7 +322,7 @@ export function BouncyAccordion({
   collapsible = true,
   className,
   classNames,
-  radius = 28,
+  radius = 10,
 }: BouncyAccordionProps) {
   const reduce = useReducedMotion();
   const baseId = useId();

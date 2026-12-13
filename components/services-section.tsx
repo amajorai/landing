@@ -30,7 +30,6 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
 import { FadeIn } from "@/components/ui/fade-in";
-import { StarMark } from "@/components/ui/star-mark";
 import { cn } from "@/lib/utils";
 
 const featureSlugMap: Record<string, string> = {
@@ -1603,19 +1602,6 @@ export default function FeaturesSection() {
 
       <FadeIn duration={0.4}>
         <div className="relative grid grid-cols-1 border-border border-t border-l border-dashed md:grid-cols-2">
-          {/* Side border stars */}
-          <StarMark
-            style={{ top: 0, left: 0, transform: "translate(-50%, -50%)" }}
-          />
-          <StarMark
-            style={{ top: 0, right: 0, transform: "translate(50%, -50%)" }}
-          />
-          <StarMark
-            style={{ bottom: 0, left: 0, transform: "translate(-50%, 50%)" }}
-          />
-          <StarMark
-            style={{ bottom: 0, right: 0, transform: "translate(50%, 50%)" }}
-          />
           {features.map((feature, index) => {
             const Icon = feature.icon;
             const isFullWidth = feature.className.includes("col-span-2");

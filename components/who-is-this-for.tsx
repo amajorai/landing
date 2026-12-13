@@ -10,7 +10,6 @@ import {
   Users,
 } from "lucide-react";
 import { useEffect, useState } from "react";
-import { StarMark } from "@/components/ui/star-mark";
 
 // ── Visuals ──────────────────────────────────────────────────────────────────
 
@@ -253,7 +252,7 @@ const BRAND_TOKENS = [
   {
     brand: "Bloom Studio",
     primary: "#8b5cf6",
-    radius: "12px",
+    radius: "10px",
     font: "Georgia",
   },
   { brand: "NorthEdge", primary: "#10b981", radius: "2px", font: "Mono" },
@@ -479,19 +478,6 @@ export default function WhoIsThisFor() {
       </div>
 
       <div className="relative grid grid-cols-1 border-border border-t border-l border-dashed md:grid-cols-3">
-        <StarMark
-          style={{ top: 0, left: 0, transform: "translate(-50%, -50%)" }}
-        />
-        <StarMark
-          style={{ top: 0, right: 0, transform: "translate(50%, -50%)" }}
-        />
-        <StarMark
-          style={{ bottom: 0, left: 0, transform: "translate(-50%, 50%)" }}
-        />
-        <StarMark
-          style={{ bottom: 0, right: 0, transform: "translate(50%, 50%)" }}
-        />
-
         {AUDIENCES.map((audience) => {
           const Icon = audience.icon;
           return (

@@ -3,7 +3,6 @@
 import { BadgeCheck, Globe } from "lucide-react";
 import { useEffect, useState } from "react";
 import { FadeIn } from "@/components/ui/fade-in";
-import { StarMark } from "@/components/ui/star-mark";
 import {
   Tooltip,
   TooltipContent,
@@ -168,12 +167,6 @@ export default function TeamSection() {
 
       <FadeIn duration={0.4}>
         <div className="relative border-border border-b border-dashed">
-          <StarMark
-            style={{ bottom: 0, left: 0, transform: "translate(-50%, 50%)" }}
-          />
-          <StarMark
-            style={{ bottom: 0, right: 0, transform: "translate(50%, 50%)" }}
-          />
           <div className="relative border-border border-b border-dashed p-6 pb-16">
             <div className="mx-auto max-w-2xl space-y-4">
               <div className="flex items-center gap-4">

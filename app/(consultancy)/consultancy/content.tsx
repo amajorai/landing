@@ -15,11 +15,10 @@ import { hyperspeedPresets } from "@/components/HyperSpeedPresets";
 import Hyperspeed from "@/components/hyperspeed-dynamic";
 import { ProductLogo } from "@/components/product-logo";
 import { Button } from "@/components/ui/button";
-import { CornerMark } from "@/components/ui/corner-mark";
 import { DotGridBackground } from "@/components/ui/dot-grid-background";
 import { FadeIn } from "@/components/ui/fade-in";
+import { FrameMarks } from "@/components/ui/frame-marks";
 import { PageHeader } from "@/components/ui/page-header";
-import { StarMark } from "@/components/ui/star-mark";
 
 // ── Animated visuals ─────────────────────────────────────────────────────────
 
@@ -687,13 +686,7 @@ export function ConsultancyContent() {
         <section className="relative bg-background">
           <FadeIn delay={0.5} duration={0.5}>
             <div className="relative border-border border-t border-dashed">
-              <CornerMark corner="tl" size={10} />
-              <CornerMark corner="tr" size={10} />
-              {/* Perforation notches */}
-              <div className="absolute -top-[7px] left-[calc(50%-7px)] z-10 size-3.5 rounded-full border border-border border-dashed bg-background" />
-              <div className="absolute -bottom-[7px] left-[calc(50%-7px)] z-10 size-3.5 rounded-full border border-border border-dashed bg-background" />
-              <CornerMark corner="bl" size={10} />
-              <CornerMark corner="br" size={10} />
+              <FrameMarks edges={["top"]} />
               <div className="relative grid grid-cols-2 border-border border-t border-dashed">
                 {/* Free ticket */}
                 <div
@@ -788,18 +781,6 @@ export function ConsultancyContent() {
           className="relative overflow-hidden pt-10 md:pt-14"
           id="deliverables"
         >
-          <StarMark
-            style={{ top: 0, left: 0, transform: "translate(-50%, -50%)" }}
-          />
-          <StarMark
-            style={{ top: 0, right: 0, transform: "translate(50%, -50%)" }}
-          />
-          <StarMark
-            style={{ bottom: 0, left: 0, transform: "translate(-50%, 50%)" }}
-          />
-          <StarMark
-            style={{ bottom: 0, right: 0, transform: "translate(50%, 50%)" }}
-          />
           <div className="mb-6 px-6">
             <h2 className="font-medium text-2xl tracking-tighter">
               One session. Four things you leave with.
@@ -838,18 +819,6 @@ export function ConsultancyContent() {
           className="relative overflow-hidden pt-10 md:pt-14"
           id="pricing"
         >
-          <StarMark
-            style={{ top: 0, left: 0, transform: "translate(-50%, -50%)" }}
-          />
-          <StarMark
-            style={{ top: 0, right: 0, transform: "translate(50%, -50%)" }}
-          />
-          <StarMark
-            style={{ bottom: 0, left: 0, transform: "translate(-50%, 50%)" }}
-          />
-          <StarMark
-            style={{ bottom: 0, right: 0, transform: "translate(50%, 50%)" }}
-          />
           <div className="mb-6 px-6">
             <h2 className="font-medium text-2xl tracking-tighter">
               Two ways to book. Same session.
@@ -918,18 +887,6 @@ export function ConsultancyContent() {
           className="relative overflow-hidden pt-10 md:pt-14"
           id="credibility"
         >
-          <StarMark
-            style={{ top: 0, left: 0, transform: "translate(-50%, -50%)" }}
-          />
-          <StarMark
-            style={{ top: 0, right: 0, transform: "translate(50%, -50%)" }}
-          />
-          <StarMark
-            style={{ bottom: 0, left: 0, transform: "translate(-50%, 50%)" }}
-          />
-          <StarMark
-            style={{ bottom: 0, right: 0, transform: "translate(50%, 50%)" }}
-          />
           <div className="mx-auto mb-6 max-w-5xl px-6">
             <div className="relative z-10 max-w-xl space-y-3">
               <h2 className="font-medium text-2xl tracking-tighter">
@@ -1018,18 +975,6 @@ export function ConsultancyContent() {
           className="relative overflow-hidden pt-10 md:pt-14"
           id="process"
         >
-          <StarMark
-            style={{ top: 0, left: 0, transform: "translate(-50%, -50%)" }}
-          />
-          <StarMark
-            style={{ top: 0, right: 0, transform: "translate(50%, -50%)" }}
-          />
-          <StarMark
-            style={{ bottom: 0, left: 0, transform: "translate(-50%, 50%)" }}
-          />
-          <StarMark
-            style={{ bottom: 0, right: 0, transform: "translate(50%, 50%)" }}
-          />
           <div className="mb-6 px-6">
             <h2 className="font-medium text-2xl tracking-tighter">
               Simple. Three steps.
@@ -1064,18 +1009,6 @@ export function ConsultancyContent() {
       {/* ── FAQ ──────────────────────────────────────────────── */}
       <FadeIn>
         <section className="relative pt-10 md:pt-14" id="faq">
-          <StarMark
-            style={{ top: 0, left: 0, transform: "translate(-50%, -50%)" }}
-          />
-          <StarMark
-            style={{ top: 0, right: 0, transform: "translate(50%, -50%)" }}
-          />
-          <StarMark
-            style={{ bottom: 0, left: 0, transform: "translate(-50%, 50%)" }}
-          />
-          <StarMark
-            style={{ bottom: 0, right: 0, transform: "translate(50%, 50%)" }}
-          />
           <div className="mx-auto mb-2 max-w-5xl px-6">
             <h2 className="font-medium text-2xl tracking-tighter">
               Things people usually ask
@@ -1098,18 +1031,6 @@ export function ConsultancyContent() {
       {/* ── CTA ──────────────────────────────────────────────── */}
       <FadeIn>
         <section className="relative overflow-hidden py-20" id="book">
-          <StarMark
-            style={{ top: 0, left: 0, transform: "translate(-50%, -50%)" }}
-          />
-          <StarMark
-            style={{ top: 0, right: 0, transform: "translate(50%, -50%)" }}
-          />
-          <StarMark
-            style={{ bottom: 0, left: 0, transform: "translate(-50%, 50%)" }}
-          />
-          <StarMark
-            style={{ bottom: 0, right: 0, transform: "translate(50%, 50%)" }}
-          />
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 z-0 opacity-30 [background:radial-gradient(125%_125%_at_50%_0%,transparent_40%,var(--color-pink-600),var(--color-white)_100%)] dark:opacity-100"

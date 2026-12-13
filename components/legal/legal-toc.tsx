@@ -35,7 +35,7 @@ export function LegalInlineToc({ headings }: { headings: TocHeading[] }) {
       className="mb-4"
       classNames={{
         item: "bg-foreground/[0.04] dark:bg-white/[0.05]",
-        trigger: "min-h-[46px] cursor-pointer rounded-2xl",
+        trigger: "min-h-[46px] cursor-pointer rounded-lg",
         title:
           "font-medium text-muted-foreground text-sm transition-colors hover:text-foreground",
         description: "text-foreground",
@@ -53,7 +53,7 @@ export function LegalInlineToc({ headings }: { headings: TocHeading[] }) {
           ),
         },
       ]}
-      radius={18}
+      radius={10}
     />
   );
 }

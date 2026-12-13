@@ -13,6 +13,7 @@ import ProcessSection from "@/components/process-section";
 import FeaturesSection from "@/components/services-section";
 import TeamSection from "@/components/team";
 import { FadeIn } from "@/components/ui/fade-in";
+import { FrameMarks } from "@/components/ui/frame-marks";
 import WhoIsThisFor from "@/components/who-is-this-for";
 import StatsSection from "@/components/why-us-section";
 import { getCachedContributions } from "@/lib/get-cached-contributions";
@@ -113,7 +114,9 @@ export default function AgencyPage() {
 
   return (
     <>
-      <div>
+      <div className="relative">
+        {/* The first frame line under the hero. */}
+        <FrameMarks edges={["bottom"]} />
         <FadeIn>
           <HeroSection />
         </FadeIn>

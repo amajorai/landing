@@ -10,7 +10,6 @@ import {
 import { Check } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { DotGridBackground } from "@/components/ui/dot-grid-background";
-import { StarMark } from "@/components/ui/star-mark";
 
 const PERKS = [
   "Fixed scope, no billing surprises",
@@ -138,19 +137,6 @@ export default function StatsSection() {
       </div>
 
       <div className="relative grid grid-cols-1 border-border border-y border-dashed md:grid-cols-2">
-        {/* Side border stars */}
-        <StarMark
-          style={{ top: 0, left: 0, transform: "translate(-50%, -50%)" }}
-        />
-        <StarMark
-          style={{ top: 0, right: 0, transform: "translate(50%, -50%)" }}
-        />
-        <StarMark
-          style={{ bottom: 0, left: 0, transform: "translate(-50%, 50%)" }}
-        />
-        <StarMark
-          style={{ bottom: 0, right: 0, transform: "translate(50%, 50%)" }}
-        />
         {/* Left: stats + blockquote */}
         <div className="border-border border-r border-dashed">
           <div className="relative grid grid-cols-2">

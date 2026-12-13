@@ -6,7 +6,6 @@ import { Button } from "@/components/ui/button";
 import { DotGridBackground } from "@/components/ui/dot-grid-background";
 import { FadeIn } from "@/components/ui/fade-in";
 import { PageHeader } from "@/components/ui/page-header";
-import { StarMark } from "@/components/ui/star-mark";
 
 export default function HeroSection() {
   const handleBookCall = async () => {
@@ -20,18 +19,6 @@ export default function HeroSection() {
   return (
     <>
       <main className="relative pt-6 lg:pt-20">
-        <StarMark
-          style={{ top: 0, left: 0, transform: "translate(-50%, -50%)" }}
-        />
-        <StarMark
-          style={{ top: 0, right: 0, transform: "translate(50%, -50%)" }}
-        />
-        <StarMark
-          style={{ bottom: 0, left: 0, transform: "translate(-50%, 50%)" }}
-        />
-        <StarMark
-          style={{ bottom: 0, right: 0, transform: "translate(50%, 50%)" }}
-        />
         <section className="relative overflow-hidden bg-white dark:bg-transparent">
           {/* Prism WebGL background - only behind text area, dark mode only */}
           <div

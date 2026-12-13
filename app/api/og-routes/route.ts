@@ -14,7 +14,6 @@ export function GET() {
     "/services",
     "/consultancy",
     "/compare",
-    "/agency",
     "/referral",
     ...posts.map((post) => `/blog/${post.slug}`),
     ...Array.from(

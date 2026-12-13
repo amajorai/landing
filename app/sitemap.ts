@@ -14,7 +14,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const routes: MetadataRoute.Sitemap = [
     { url: baseUrl },
     { url: `${baseUrl}/services` },
-    { url: `${baseUrl}/agency` },
     { url: `${baseUrl}/blog` },
     { url: `${baseUrl}/consultancy` },
     { url: `${baseUrl}/compare` },

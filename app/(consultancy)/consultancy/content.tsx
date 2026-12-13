@@ -624,17 +624,6 @@ export function ConsultancyContent() {
     cal("modal", { calLink, config: { layout: "month_view" } });
   };
 
-  const now = new Date();
-  const currentMonth = now.toLocaleDateString("en-GB", {
-    month: "long",
-    year: "numeric",
-  });
-  const prevDate = new Date(now.getFullYear(), now.getMonth() - 1);
-  const lastMonth = prevDate.toLocaleDateString("en-GB", {
-    month: "long",
-    year: "numeric",
-  });
-
   return (
     <>
       {/* ── Hero ─────────────────────────────────────────────── */}
@@ -787,22 +776,6 @@ export function ConsultancyContent() {
                     </span>
                   </div>
                 </div>
-              </div>
-              <div className="relative flex flex-col gap-2 border-border border-t border-dashed py-4 text-center">
-                <span className="inline-flex items-center justify-center gap-2 text-sm">
-                  <span className="relative flex size-2">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-500 opacity-75" />
-                    <span className="relative inline-flex size-2 rounded-full bg-green-500" />
-                  </span>
-                  <span className="font-medium text-foreground">
-                    Slots open in {currentMonth}
-                  </span>
-                </span>
-                <span className="text-muted-foreground text-sm">
-                  <span className="font-medium text-muted-foreground/60 line-through">
-                    {lastMonth} fully booked
-                  </span>
-                </span>
               </div>
             </div>
           </FadeIn>

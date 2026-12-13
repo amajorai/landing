@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { FaqAccordion } from "@/components/faq-accordion";
 import FuzzyText from "@/components/reactbits/fuzzy-text";
@@ -795,24 +794,6 @@ export default function ReferralContent() {
             </div>
           </div>
         </section>
-      </FadeIn>
-
-      <FadeIn>
-        <Link
-          className="group flex items-center justify-between border-border border-t border-dashed px-6 py-4 transition-colors duration-200 hover:bg-muted/10"
-          href="/agency"
-        >
-          <div>
-            <p className="font-medium text-sm">Need something built?</p>
-            <p className="text-muted-foreground text-xs">
-              We build websites, apps, and enterprise systems with AI at the
-              core.
-            </p>
-          </div>
-          <span className="font-medium text-muted-foreground text-xs transition-colors duration-200 group-hover:text-foreground">
-            A Major Agency →
-          </span>
-        </Link>
       </FadeIn>
     </>
   );

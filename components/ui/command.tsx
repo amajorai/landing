@@ -95,7 +95,7 @@ function CommandDialog({
               card is the only rounded box. */}
           <Command
             className={cn(
-              "min-h-0 flex-1 overflow-hidden *:data-[slot=command-input-wrapper]:shrink-0 [&_[cmdk-list-sizer]>[data-orientation]]:max-h-none [&_[cmdk-list-sizer]>[data-orientation]]:min-h-0 [&_[cmdk-list-sizer]>[data-orientation]]:flex-1 [&_[cmdk-list-sizer]>[data-orientation]]:overscroll-contain [&_[cmdk-list-sizer]]:flex [&_[cmdk-list-sizer]]:min-h-0 [&_[cmdk-list-sizer]]:flex-1 [&_[cmdk-list-sizer]]:flex-col [&_[data-slot=command-list]]:mt-0 [&_[data-slot=command-list]]:flex [&_[data-slot=command-list]]:max-h-none [&_[data-slot=command-list]]:min-h-0 [&_[data-slot=command-list]]:flex-1 [&_[data-slot=command-list]]:flex-col [&_[data-slot=command-list]]:rounded-none [&_[data-slot=command-list]]:border-b-0 [&_[data-slot=input-group]]:h-12 [&_[data-slot=input-group]]:pb-0",
+              "min-h-0 flex-1 overflow-hidden *:data-[slot=command-input-wrapper]:shrink-0 [&_[cmdk-list-sizer]>[data-orientation]]:max-h-none [&_[cmdk-list-sizer]>[data-orientation]]:min-h-0 [&_[cmdk-list-sizer]>[data-orientation]]:flex-1 [&_[cmdk-list-sizer]>[data-orientation]]:overscroll-contain [&_[cmdk-list-sizer]]:flex [&_[cmdk-list-sizer]]:min-h-0 [&_[cmdk-list-sizer]]:flex-1 [&_[cmdk-list-sizer]]:flex-col [&_[data-slot=command-list]]:flex [&_[data-slot=command-list]]:max-h-none [&_[data-slot=command-list]]:min-h-0 [&_[data-slot=command-list]]:flex-1 [&_[data-slot=command-list]]:flex-col [&_[data-slot=command-list]]:border-b-0",
               commandClassName
             )}
             filter={filter}
@@ -114,11 +114,16 @@ function CommandDialog({
         <DialogDescription>{description}</DialogDescription>
       </DialogHeader>
       <DialogContent
-        className={cn("top-1/2 -translate-y-1/2 rounded-4xl! p-0", className)}
+        className={cn(
+          "top-1/2 -translate-y-1/2 overflow-hidden rounded-4xl! p-0",
+          className
+        )}
         showCloseButton={showCloseButton}
       >
+        {/* The dialog is the only rounded box: it clips the search box and
+            the results, which stay square inside it. */}
         <Command
-          className={cn("overflow-hidden", commandClassName)}
+          className={cn("rounded-none", commandClassName)}
           filter={filter}
         >
           {children}
@@ -134,7 +139,7 @@ function CommandInput({
 }: React.ComponentProps<typeof CommandPrimitive.Input>) {
   return (
     <div data-slot="command-input-wrapper">
-      <InputGroup className="h-16 rounded-none bg-transparent pb-3">
+      <InputGroup className="h-12 rounded-none bg-transparent">
         <CommandPrimitive.Input
           className={cn(
             "w-full text-sm outline-hidden disabled:cursor-not-allowed disabled:opacity-50",

@@ -382,25 +382,27 @@ export function DownloadButton({
           )}
           style={{ clipPath: clip, opacity: fillOpacity }}
         >
-          {/* Fine stripes drifting through the fill while it works. */}
-          {reduce ? null : (
-            <motion.span
-              animate={
-                phase === "downloading"
-                  ? { x: [0, -STRIPE], opacity: 1 }
-                  : { x: 0, opacity: 0 }
-              }
-              className="absolute inset-y-0 -right-4 -left-4"
-              initial={false}
-              style={{
-                backgroundImage:
-                  "repeating-linear-gradient(-45deg, transparent 0 6px, color-mix(in oklab, currentColor 12%, transparent) 6px 8px)",
-              }}
-              transition={
-                phase === "downloading" ? { x: DRIFT, opacity: FADE } : FADE
-              }
-            />
-          )}
+          {/* Fine stripes drifting through the fill while it works. The layer
+              is always in the tree, so the page the server sends matches the
+              one the browser builds; with reduced motion it stays hidden. */}
+          <motion.span
+            animate={
+              phase === "downloading" && !reduce
+                ? { x: [0, -STRIPE], opacity: 1 }
+                : { x: 0, opacity: 0 }
+            }
+            className="absolute inset-y-0 -right-4 -left-4"
+            initial={false}
+            style={{
+              backgroundImage:
+                "repeating-linear-gradient(-45deg, transparent 0 6px, color-mix(in oklab, currentColor 12%, transparent) 6px 8px)",
+            }}
+            transition={
+              phase === "downloading" && !reduce
+                ? { x: DRIFT, opacity: FADE }
+                : FADE
+            }
+          />
           {/* The bright leading edge, riding the front of the fill. */}
           <motion.span className="absolute inset-0" style={{ x: edgeX }}>
             <motion.span

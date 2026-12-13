@@ -412,6 +412,7 @@ export default function Header({ products = [] }: HeaderProps) {
                 {isConsultancyRealm && (
                   <FadeIn duration={0.4} viewOptions={{ margin: "0px" }}>
                     <Button
+                      aria-label="Book Session"
                       className="h-8 rounded-full px-3 text-xs"
                       onClick={async () => {
                         const calTheme =
@@ -427,7 +428,8 @@ export default function Header({ products = [] }: HeaderProps) {
                       size="sm"
                     >
                       <Plus className="mr-1 h-3 w-3" />
-                      Book Session
+                      Book
+                      <span className="hidden sm:inline">&nbsp;Session</span>
                     </Button>
                   </FadeIn>
                 )}

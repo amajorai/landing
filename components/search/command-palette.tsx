@@ -73,6 +73,18 @@ const PAGES = [
     icon: FileText,
     description: "What we believe",
   },
+  {
+    name: "Brand Story",
+    href: "/story",
+    icon: FileText,
+    description: "Every composition needs a key",
+  },
+  {
+    name: "Brand Kit",
+    href: "/brand",
+    icon: FileText,
+    description: "Logos, colour and type",
+  },
 ];
 
 const ACTIONS = [
@@ -173,13 +185,13 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
   return (
     <CommandDialog
       commandClassName="p-0"
-      description="Search pages, services, tech stack, and blog posts"
+      description="Search pages and blog posts"
       filter={searchFilter}
       onOpenChange={onOpenChange}
       open={open}
       title="Search"
     >
-      <CommandInput placeholder="Search pages, services, blog posts..." />
+      <CommandInput placeholder="Search pages and blog posts..." />
       <CommandList className="relative z-10 -mt-4 max-h-none overflow-y-hidden rounded-2xl border-foreground/10 border-t border-b bg-popover bg-clip-padding [&_[cmdk-group-heading]]:px-4 [&_[cmdk-group]]:p-0 [&_[cmdk-item]]:rounded-none [&_[cmdk-item]]:px-4">
         <ScrollFadeEffect className="max-h-[min(60vh,420px)]">
           <CommandEmpty>No results found.</CommandEmpty>

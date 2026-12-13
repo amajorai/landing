@@ -1,6 +1,7 @@
 import { Minus, TrendingDown, TrendingUp } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { CompareBreadcrumb } from "@/components/compare/compare-breadcrumb";
 import { CompareLogo } from "@/components/compare/compare-logo";
 import { MultiComparisonPage } from "@/components/compare/multi-comparison-page";
 import type { TocHeading } from "@/components/content/TableOfContents";
@@ -225,6 +226,10 @@ export default async function ComparePage({
                   Comparison
                 </span>
               }
+            />
+
+            <CompareBreadcrumb
+              name={`${comparison.nameA} vs ${comparison.nameB}`}
             />
 
             <div className="max-w-2xl space-y-4 text-muted-foreground leading-relaxed">

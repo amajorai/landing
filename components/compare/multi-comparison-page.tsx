@@ -1,15 +1,18 @@
 import { Bot, Brain } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { CompareBreadcrumb } from "@/components/compare/compare-breadcrumb";
 import type { TocHeading } from "@/components/content/TableOfContents";
 import { FaqAccordion } from "@/components/faq-accordion";
 import { ServiceCta } from "@/components/services/service-cta";
 import { FadeIn } from "@/components/ui/fade-in";
 import { PageHeader } from "@/components/ui/page-header";
 import { PageToc } from "@/components/ui/page-toc";
-import type {
-  MultiComparisonConfig,
-  MultiComparisonGroup,
+import { getComparisonBySlug } from "@/lib/compare-config";
+import {
+  getMultiComparisonBySlug,
+  type MultiComparisonConfig,
+  type MultiComparisonGroup,
 } from "@/lib/multi-compare-config";
 import { cn } from "@/lib/utils";
 
@@ -199,7 +202,7 @@ function ComparisonGroup({ group }: { group: MultiComparisonGroup }) {
                       }`}
                       key={id}
                     >
-                      {point.values[id] ?? "—"}
+                      {point.values[id] ?? "n/a"}
                     </td>
                   ))}
                 </tr>
@@ -213,10 +216,11 @@ function ComparisonGroup({ group }: { group: MultiComparisonGroup }) {
       <div className="-mx-6">
         <h3 className="mb-6 px-6 font-semibold text-lg">When to choose each</h3>
         <div
-          className="grid border-border border-t border-l border-dashed"
-          style={{
-            gridTemplateColumns: `repeat(${Math.min(group.contestants.length, 3)}, minmax(0, 1fr))`,
-          }}
+          className={cn(
+            "grid grid-cols-1 border-border border-t border-l border-dashed",
+            group.contestants.length >= 2 && "sm:grid-cols-2",
+            group.contestants.length >= 3 && "lg:grid-cols-3"
+          )}
         >
           {group.useCases.map((uc) => {
             const contestant = group.contestants.find(
@@ -279,6 +283,25 @@ export function MultiComparisonPage({
       : []),
   ];
 
+  // Related pages show their real title; a slug with no page is left out.
+  const related = config.relatedSlugs.flatMap((slug) => {
+    const multi = getMultiComparisonBySlug(slug);
+    if (multi) {
+      return [{ slug, title: multi.title, tagline: multi.tagline }];
+    }
+    const single = getComparisonBySlug(slug);
+    if (single) {
+      return [
+        {
+          slug,
+          title: `${single.nameA} vs ${single.nameB}`,
+          tagline: single.tagline,
+        },
+      ];
+    }
+    return [];
+  });
+
   return (
     <div className="mx-auto max-w-5xl space-y-16">
       <PageToc headings={tocHeadings} />
@@ -291,6 +314,7 @@ export function MultiComparisonPage({
             line2={config.tagline}
             tag={<CategoryBadge category={config.category} />}
           />
+          <CompareBreadcrumb name={config.title} />
           <p className="max-w-2xl text-muted-foreground leading-relaxed">
             {config.overview}
           </p>
@@ -376,24 +400,23 @@ export function MultiComparisonPage({
       )}
 
       {/* Related comparisons */}
-      {config.relatedSlugs.length > 0 && (
+      {related.length > 0 && (
         <FadeIn>
-          <section>
-            <h2 className="mb-2 font-semibold text-xl">Related comparisons</h2>
-            <p className="mb-6 text-muted-foreground text-sm">
-              Explore more technology comparisons.
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {config.relatedSlugs.map((slug) => (
+          <section id="related-comparisons">
+            <h2 className="mb-6 font-semibold text-xl">Related comparisons</h2>
+            <div className="grid grid-cols-1 border-border border-t border-l border-dashed sm:grid-cols-2">
+              {related.map((other) => (
                 <Link
-                  className="rounded-md border border-border border-dashed px-3 py-2 text-muted-foreground text-sm transition-colors hover:bg-muted/30 hover:text-foreground"
-                  href={`/compare/${slug}` as any}
-                  key={slug}
+                  className="group block border-border border-r border-b border-dashed p-4 transition-colors hover:bg-muted/30"
+                  href={`/compare/${other.slug}` as any}
+                  key={other.slug}
                 >
-                  {slug
-                    .split("-")
-                    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-                    .join(" ")}
+                  <span className="mb-2 block font-medium text-sm group-hover:text-foreground">
+                    {other.title}
+                  </span>
+                  <p className="line-clamp-2 text-muted-foreground text-xs leading-relaxed">
+                    {other.tagline}
+                  </p>
                 </Link>
               ))}
             </div>

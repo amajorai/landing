@@ -51,23 +51,25 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // The brand kit lives at /brand; the footer calls it "Brand Kit".
+      { source: "/brand-kit", destination: "/brand", permanent: true },
       // Products have no pages here any more. Old links go to each
       // product's own site, and the products index goes to the home grid.
-      { source: "/products", destination: "/", permanent: false },
+      { source: "/products", destination: "/", permanent: true },
       {
         source: "/products/ryu/:path*",
         destination: "https://ryuhq.com",
-        permanent: false,
+        permanent: true,
       },
       {
         source: "/products/backstage/:path*",
         destination: "https://backstage.amajor.ai",
-        permanent: false,
+        permanent: true,
       },
       {
         source: "/products/alchemy/:path*",
         destination: "https://alchemy.titan.tf",
-        permanent: false,
+        permanent: true,
       },
       ...[
         "/products/update-night/:path*",
@@ -77,19 +79,19 @@ const nextConfig: NextConfig = {
       ].map((source) => ({
         source,
         destination: "https://updatenight.com",
-        permanent: false,
+        permanent: true,
       })),
-      { source: "/products/:path*", destination: "/", permanent: false },
+      { source: "/products/:path*", destination: "/", permanent: true },
       // Backstage's brand kit now lives on its own site.
       {
         source: "/brand/backstage/:file*",
         destination: "https://backstage.amajor.ai/brand",
-        permanent: false,
+        permanent: true,
       },
       {
         source: "/brand/backstage-logo.:ext(svg|png)",
         destination: "/brand/backstage-icon.:ext",
-        permanent: false,
+        permanent: true,
       },
     ];
   },

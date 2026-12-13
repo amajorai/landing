@@ -10,7 +10,11 @@ import { ServiceLogo } from "@/components/services/service-logo";
 import { FadeIn } from "@/components/ui/fade-in";
 import { PageHeader } from "@/components/ui/page-header";
 import { PageToc } from "@/components/ui/page-toc";
-import { compareConfig, getComparisonBySlug } from "@/lib/compare-config";
+import {
+  type ComparisonConfig,
+  compareConfig,
+  getComparisonBySlug,
+} from "@/lib/compare-config";
 import { serializeJsonLd } from "@/lib/json-ld";
 import {
   generateBreadcrumbJsonLd,
@@ -22,7 +26,8 @@ import {
   getMultiComparisonBySlug,
   multiCompareConfig,
 } from "@/lib/multi-compare-config";
-import { servicesConfig } from "@/lib/services-config";
+import { offeringsConfig } from "@/lib/offerings-config";
+import { type ServiceConfig, servicesConfig } from "@/lib/services-config";
 
 export function generateStaticParams() {
   return [
@@ -111,6 +116,38 @@ export default async function ComparePage({
     })),
   });
 
+  // relatedSlugs mixes service pages and other comparisons. Each slug links
+  // to the page that exists for it; a slug with no page is left out.
+  const relatedServices: {
+    slug: string;
+    name: string;
+    tagline: string;
+    service?: ServiceConfig;
+  }[] = [];
+  const relatedComparisons: ComparisonConfig[] = [];
+  for (const relSlug of comparison.relatedSlugs) {
+    const service = servicesConfig.find((s) => s.slug === relSlug);
+    const offering = offeringsConfig.find((o) => o.slug === relSlug);
+    const other =
+      relSlug === comparison.slug ? undefined : getComparisonBySlug(relSlug);
+    if (service) {
+      relatedServices.push({
+        slug: relSlug,
+        name: service.name,
+        tagline: service.tagline,
+        service,
+      });
+    } else if (offering) {
+      relatedServices.push({
+        slug: relSlug,
+        name: offering.name,
+        tagline: offering.tagline,
+      });
+    } else if (other) {
+      relatedComparisons.push(other);
+    }
+  }
+
   const winnerCount = { a: 0, b: 0, tie: 0 };
   for (const p of comparison.points) {
     if (p.winner) winnerCount[p.winner]++;
@@ -124,11 +161,20 @@ export default async function ComparePage({
     ...(comparison.faq.length > 0
       ? [{ id: "faq", text: "FAQ", level: 1 as const }]
       : []),
-    ...(comparison.relatedSlugs.length > 0
+    ...(relatedServices.length > 0
       ? [
           {
             id: "related-services",
             text: "Related services",
+            level: 1 as const,
+          },
+        ]
+      : []),
+    ...(relatedComparisons.length > 0
+      ? [
+          {
+            id: "related-comparisons",
+            text: "Related comparisons",
             level: 1 as const,
           },
         ]
@@ -346,7 +392,7 @@ export default async function ComparePage({
         )}
 
         {/* Related services */}
-        {comparison.relatedSlugs.length > 0 && (
+        {relatedServices.length > 0 && (
           <FadeIn>
             <section id="related-services">
               <h2 className="mb-2 font-semibold text-xl">Related services</h2>
@@ -355,39 +401,50 @@ export default async function ComparePage({
                 View our service pages for more detail.
               </p>
               <div className="grid grid-cols-2 border-border border-t border-l border-dashed sm:grid-cols-4">
-                {comparison.relatedSlugs.map((relSlug) => {
-                  const service = servicesConfig.find(
-                    (s) => s.slug === relSlug
-                  );
-                  return (
-                    <Link
-                      className="group block border-border border-r border-b border-dashed p-4 transition-colors hover:bg-muted/30"
-                      href={`/services/${relSlug}` as any}
-                      key={relSlug}
-                    >
-                      {service ? (
-                        <>
-                          <div className="mb-2 flex items-center gap-2">
-                            <ServiceLogo service={service} size={16} />
-                            <span className="font-medium text-sm group-hover:text-foreground">
-                              {service.name}
-                            </span>
-                          </div>
-                          <p className="line-clamp-2 text-muted-foreground text-xs leading-relaxed">
-                            {service.tagline}
-                          </p>
-                        </>
-                      ) : (
-                        <span className="font-medium text-sm group-hover:text-foreground">
-                          {relSlug
-                            .split("-")
-                            .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-                            .join(" ")}
-                        </span>
+                {relatedServices.map((related) => (
+                  <Link
+                    className="group block border-border border-r border-b border-dashed p-4 transition-colors hover:bg-muted/30"
+                    href={`/services/${related.slug}` as any}
+                    key={related.slug}
+                  >
+                    <div className="mb-2 flex items-center gap-2">
+                      {related.service && (
+                        <ServiceLogo service={related.service} size={16} />
                       )}
-                    </Link>
-                  );
-                })}
+                      <span className="font-medium text-sm group-hover:text-foreground">
+                        {related.name}
+                      </span>
+                    </div>
+                    <p className="line-clamp-2 text-muted-foreground text-xs leading-relaxed">
+                      {related.tagline}
+                    </p>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          </FadeIn>
+        )}
+
+        {/* Related comparisons */}
+        {relatedComparisons.length > 0 && (
+          <FadeIn>
+            <section id="related-comparisons">
+              <h2 className="mb-6 font-semibold text-xl">Related comparisons</h2>
+              <div className="grid grid-cols-1 border-border border-t border-l border-dashed sm:grid-cols-2">
+                {relatedComparisons.map((other) => (
+                  <Link
+                    className="group block border-border border-r border-b border-dashed p-4 transition-colors hover:bg-muted/30"
+                    href={`/compare/${other.slug}` as any}
+                    key={other.slug}
+                  >
+                    <span className="mb-2 block font-medium text-sm group-hover:text-foreground">
+                      {other.nameA} vs {other.nameB}
+                    </span>
+                    <p className="line-clamp-2 text-muted-foreground text-xs leading-relaxed">
+                      {other.tagline}
+                    </p>
+                  </Link>
+                ))}
               </div>
             </section>
           </FadeIn>

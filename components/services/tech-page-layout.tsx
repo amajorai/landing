@@ -309,6 +309,13 @@ function getRelatedOfferings(service: ServiceConfig) {
   return offeringsConfig.filter((o) => relevantSlugs.has(o.slug)).slice(0, 4);
 }
 
+// A related technology is shown only when it has a service page to open.
+function getLinkedSubTechs(service: ServiceConfig) {
+  return service.subTechs.filter((sub) =>
+    servicesConfig.some((s) => s.slug === sub.slug)
+  );
+}
+
 interface TechPageLayoutProps {
   service: ServiceConfig;
 }
@@ -343,7 +350,7 @@ function buildTocHeadings(service: ServiceConfig): TocHeading[] {
     headings.push({ id: "pricing", text: "Pricing guide", level: 1 });
   if (service.faq && service.faq.length > 0)
     headings.push({ id: "faq", text: "FAQ", level: 1 });
-  if (service.subTechs.length > 0)
+  if (getLinkedSubTechs(service).length > 0)
     headings.push({
       id: "related-technologies",
       text: "Related technologies",
@@ -636,7 +643,7 @@ export function TechPageLayout({ service }: TechPageLayoutProps) {
       )}
 
       {/* Sub-tech cards */}
-      {service.subTechs.length > 0 && (
+      {getLinkedSubTechs(service).length > 0 && (
         <FadeIn>
           <section>
             <h2
@@ -646,7 +653,7 @@ export function TechPageLayout({ service }: TechPageLayoutProps) {
               Related technologies
             </h2>
             <div className="grid grid-cols-1 border-border border-t border-l border-dashed sm:grid-cols-2 lg:grid-cols-3">
-              {service.subTechs.map((sub) => {
+              {getLinkedSubTechs(service).map((sub) => {
                 const relatedService = servicesConfig.find(
                   (s) => s.slug === sub.slug
                 );

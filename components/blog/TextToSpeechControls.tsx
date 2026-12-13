@@ -434,6 +434,11 @@ function VoiceSelect({
     if (voice) onSelect(voice);
   };
 
+  // No voices installed: nothing to pick, so no picker
+  if (voices.length === 0) {
+    return null;
+  }
+
   if (!isMobile) {
     return (
       <Select onValueChange={pick} value={selectedVoice?.name ?? ""}>

@@ -94,11 +94,11 @@ export function BlogLLMMenu({
       </DropDrawerTrigger>
       <DropDrawerContent align="end" className="w-56" title="Copy page">
         <DropDrawerItem onClick={copyMarkdown}>
-          <Copy className="mr-2 size-4" />
+          <Copy className="size-4" />
           Copy Markdown
         </DropDrawerItem>
         <DropDrawerItem onClick={openMarkdown}>
-          <ExternalLink className="mr-2 size-4" />
+          <ExternalLink className="size-4" />
           Open Markdown
         </DropDrawerItem>
         <DropDrawerItem onClick={() => openLLM("https://chatgpt.com/?q=")}>

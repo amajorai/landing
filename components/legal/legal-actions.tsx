@@ -64,15 +64,15 @@ export function LegalActions({
         </DropDrawerTrigger>
         <DropDrawerContent align="start" className="w-52" title="Open">
           <DropDrawerItem onClick={openMarkdown}>
-            <ExternalLink className="mr-2 size-4" />
+            <ExternalLink className="size-4" />
             Open Markdown
           </DropDrawerItem>
           <DropDrawerItem onClick={() => openIn("https://chatgpt.com/?q=")}>
-            <ExternalLink className="mr-2 size-4" />
+            <ExternalLink className="size-4" />
             Open in ChatGPT
           </DropDrawerItem>
           <DropDrawerItem onClick={() => openIn("https://claude.ai/new?q=")}>
-            <ExternalLink className="mr-2 size-4" />
+            <ExternalLink className="size-4" />
             Open in Claude
           </DropDrawerItem>
         </DropDrawerContent>

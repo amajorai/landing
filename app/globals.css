@@ -15,7 +15,7 @@
 @property --bottom-mask-height {
   syntax: "<length>";
   inherits: true;
-  initial-value: 64px;
+  initial-value: 0px;
 }
 @property --left-mask-width {
   syntax: "<length>";
@@ -25,7 +25,7 @@
 @property --right-mask-width {
   syntax: "<length>";
   inherits: true;
-  initial-value: 64px;
+  initial-value: 0px;
 }
 
 @keyframes show-top-mask {
@@ -33,7 +33,13 @@
     --top-mask-height: var(--mask-height);
   }
 }
+/* The bottom and right fades start in the keyframes, not the initial value:
+   a list too short to scroll has no scroll timeline, so it gets no fade and
+   its last item stays fully visible. */
 @keyframes hide-bottom-mask {
+  from {
+    --bottom-mask-height: var(--mask-height);
+  }
   to {
     --bottom-mask-height: 0px;
   }
@@ -44,6 +50,9 @@
   }
 }
 @keyframes hide-right-mask {
+  from {
+    --right-mask-width: var(--mask-width);
+  }
   to {
     --right-mask-width: 0px;
   }

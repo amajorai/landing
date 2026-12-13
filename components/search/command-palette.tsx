@@ -412,12 +412,6 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
         </span>
         <span className="flex items-center gap-1 text-muted-foreground text-xs">
           <kbd className="rounded-sm bg-popover px-1 py-0.5 font-mono text-[10px]">
-            ⌃.
-          </kbd>
-          New Project
-        </span>
-        <span className="flex items-center gap-1 text-muted-foreground text-xs">
-          <kbd className="rounded-sm bg-popover px-1 py-0.5 font-mono text-[10px]">
             ⌃,
           </kbd>
           Send Email

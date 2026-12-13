@@ -211,7 +211,10 @@ export function TextToSpeechControls({
                   }}
                   value={selectedVoice?.name ?? ""}
                 >
-                  <SelectTrigger className="w-full">
+                  {/* A plain row of the frame, not a second box in it. */}
+                  <SelectTrigger
+                    className="w-full rounded-none bg-transparent px-0"
+                  >
                     <SelectValue placeholder="Select voice" />
                   </SelectTrigger>
                   <SelectContent>
@@ -351,7 +354,9 @@ export function TextToSpeechControls({
                           }}
                           value={selectedVoice?.name ?? ""}
                         >
-                          <SelectTrigger className="w-full">
+                          <SelectTrigger
+                            className="w-full rounded-none bg-transparent px-0"
+                          >
                             <SelectValue placeholder="Select voice" />
                           </SelectTrigger>
                           <SelectContent>

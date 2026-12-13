@@ -82,6 +82,9 @@ export const metadata = generateMetadata({
     "digital agency Singapore",
     "enterprise software Singapore",
   ],
+  // Not linked from any page and not in the sitemap for now, so keep it out
+  // of search results too.
+  noIndex: true,
 });
 
 export const revalidate = 3600;

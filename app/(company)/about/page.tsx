@@ -103,12 +103,9 @@ export default function AboutPage() {
             Each one lives on its own site.
           </p>
           <p className="text-muted-foreground">
-            <Link
-              className="font-semibold text-accent-foreground underline-offset-2 hover:underline"
-              href="/agency"
-            >
+            <span className="font-semibold text-accent-foreground">
               {"A\u00a0Major Agency"}
-            </Link>{" "}
+            </span>{" "}
             builds websites, apps and AI agents for Singapore businesses and
             funded startups. It pays for the products and tests them in real
             work.

@@ -9,21 +9,6 @@ interface ServiceCtaProps {
 }
 
 export function ServiceCta({ techName, targetAudience }: ServiceCtaProps) {
-  const currentDate = new Date();
-  const nextMonthDate = new Date(
-    currentDate.getFullYear(),
-    currentDate.getMonth() + 1
-  );
-  const currentMonth = currentDate.toLocaleDateString("en-GB", {
-    month: "short",
-    year: "numeric",
-  });
-  const nextMonth = nextMonthDate.toLocaleDateString("en-GB", {
-    month: "short",
-    year: "numeric",
-  });
-  const spots = process.env.NEXT_PUBLIC_SPOTS_REMAINING ?? "1";
-
   const handleBookCall = async () => {
     const cal = await getCalApi({ namespace: "amajor" });
     cal("modal", {
@@ -70,26 +55,6 @@ export function ServiceCta({ techName, targetAudience }: ServiceCtaProps) {
           <div className="mx-auto mt-6 max-w-sm">
             <div className="flex justify-center">
               <Button onClick={handleBookCall}>Apply Now</Button>
-            </div>
-            <div className="mt-8 flex flex-col items-center gap-2">
-              <span className="inline-flex items-center justify-center gap-2 text-sm">
-                <span className="relative flex size-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-500 opacity-75" />
-                  <span className="relative inline-flex size-2 rounded-full bg-green-500" />
-                </span>
-                <span className="font-medium text-foreground">
-                  {spots} spot available in {nextMonth}
-                </span>
-              </span>
-              <span className="inline-flex items-center justify-center gap-2 text-muted-foreground text-sm">
-                <span className="font-medium text-muted-foreground/60 line-through">
-                  {currentMonth} fully booked
-                </span>
-              </span>
-              <p className="text-muted-foreground/70 text-xs">
-                We limit intake each month so every project gets the focus it
-                deserves.
-              </p>
             </div>
           </div>
         </div>

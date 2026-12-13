@@ -95,7 +95,7 @@ function CommandDialog({
               card is the only rounded box. */}
           <Command
             className={cn(
-              "min-h-0 flex-1 overflow-hidden *:data-[slot=command-input-wrapper]:shrink-0 [&_[data-slot=command-list]]:mt-0 [&_[data-slot=command-list]]:rounded-none [&_[data-slot=command-list]]:border-b-0 [&_[data-slot=input-group]]:h-12 [&_[data-slot=input-group]]:pb-0 [&_[cmdk-list-sizer]>[data-orientation]]:max-h-none [&_[cmdk-list-sizer]>[data-orientation]]:min-h-0 [&_[cmdk-list-sizer]>[data-orientation]]:flex-1 [&_[cmdk-list-sizer]>[data-orientation]]:overscroll-contain [&_[cmdk-list-sizer]]:flex [&_[cmdk-list-sizer]]:min-h-0 [&_[cmdk-list-sizer]]:flex-1 [&_[cmdk-list-sizer]]:flex-col [&_[data-slot=command-list]]:flex [&_[data-slot=command-list]]:max-h-none [&_[data-slot=command-list]]:min-h-0 [&_[data-slot=command-list]]:flex-1 [&_[data-slot=command-list]]:flex-col",
+              "min-h-0 flex-1 overflow-hidden *:data-[slot=command-input-wrapper]:shrink-0 [&_[cmdk-list-sizer]>[data-orientation]]:max-h-none [&_[cmdk-list-sizer]>[data-orientation]]:min-h-0 [&_[cmdk-list-sizer]>[data-orientation]]:flex-1 [&_[cmdk-list-sizer]>[data-orientation]]:overscroll-contain [&_[cmdk-list-sizer]]:flex [&_[cmdk-list-sizer]]:min-h-0 [&_[cmdk-list-sizer]]:flex-1 [&_[cmdk-list-sizer]]:flex-col [&_[data-slot=command-list]]:mt-0 [&_[data-slot=command-list]]:flex [&_[data-slot=command-list]]:max-h-none [&_[data-slot=command-list]]:min-h-0 [&_[data-slot=command-list]]:flex-1 [&_[data-slot=command-list]]:flex-col [&_[data-slot=command-list]]:rounded-none [&_[data-slot=command-list]]:border-b-0 [&_[data-slot=input-group]]:h-12 [&_[data-slot=input-group]]:pb-0",
               commandClassName
             )}
             filter={filter}

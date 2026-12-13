@@ -187,7 +187,6 @@ export default function AgencyPage() {
       <FadeIn>
         <ReferralBanner />
       </FadeIn>
-
     </>
   );
 }

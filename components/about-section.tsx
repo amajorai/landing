@@ -265,7 +265,7 @@ export default function ContentSection() {
           {/* Activity feed */}
           <div className="col-span-1 border-border border-r border-b border-dashed p-6 md:p-10">
             <p className="mb-3 text-[9px] text-muted-foreground/50 uppercase tracking-widest">
-              Live activity
+              Example activity
             </p>
             <ActivityFeed />
           </div>

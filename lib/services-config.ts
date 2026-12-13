@@ -3892,7 +3892,8 @@ export const servicesConfig: ServiceConfig[] = [
       "Clerk handles the entire authentication and user management surface: hosted UI components, social login, MFA, organisations, and a management dashboard, so you can focus on your product.",
     accentColor: "violet",
     visualizationKey: "clerk",
-    logo: "/logos/services/clerk-icon-dark.svg",
+    logo: "/logos/services/clerk-icon-light.svg",
+    logoDark: "/logos/services/clerk-icon-dark.svg",
     features: [
       {
         icon: "Shield",
@@ -4025,7 +4026,8 @@ export const servicesConfig: ServiceConfig[] = [
       "Polar is a merchant of record platform built for developers: one-time payments, subscriptions, usage-based billing, and open source funding. We integrate Polar into SaaS products and developer tools.",
     accentColor: "blue",
     visualizationKey: "polar",
-    logo: "/logos/services/polar-sh_dark.svg",
+    logo: "/logos/services/polar-sh_light.svg",
+    logoDark: "/logos/services/polar-sh_dark.svg",
     features: [
       {
         icon: "Package",
@@ -6329,6 +6331,7 @@ export const servicesConfig: ServiceConfig[] = [
     accentColor: "green",
     visualizationKey: "mongoose",
     logo: "/logos/services/mongoose.svg",
+    logoDark: "/logos/services/mongoose_dark.svg",
     features: [
       {
         icon: "FileText",
@@ -6725,7 +6728,8 @@ export const servicesConfig: ServiceConfig[] = [
       "Nx is a powerful build system with deep framework integration: generators, executors, computation caching, and affected-command detection. The right choice for large teams and complex monorepos.",
     accentColor: "blue",
     visualizationKey: "nx",
-    logo: "/logos/services/nx_dark.svg",
+    logo: "/logos/services/nx_light.svg",
+    logoDark: "/logos/services/nx_dark.svg",
     features: [
       {
         icon: "Zap",
@@ -9255,7 +9259,8 @@ export const servicesConfig: ServiceConfig[] = [
       "PlanetScale brings Vitess's battle-tested horizontal sharding to a developer-friendly serverless MySQL platform: branching workflows, non-blocking DDL, and connection pooling that handles millions of connections.",
     accentColor: "neutral",
     visualizationKey: "planetscale",
-    logo: "/logos/services/planetscale_dark.svg",
+    logo: "/logos/services/planetscale.svg",
+    logoDark: "/logos/services/planetscale_dark.svg",
     features: [
       {
         icon: "GitBranch",
@@ -9521,7 +9526,8 @@ export const servicesConfig: ServiceConfig[] = [
       "MySQL powers some of the largest applications on the web: WordPress, Shopify, Airbnb. We deploy and optimise MySQL for projects that need a proven relational database, especially in Laravel and PHP stacks.",
     accentColor: "blue",
     visualizationKey: "mysql",
-    logo: "/logos/services/mysql-icon-dark.svg",
+    logo: "/logos/services/mysql-icon-light.svg",
+    logoDark: "/logos/services/mysql-icon-dark.svg",
     features: [
       {
         icon: "Database",
@@ -9799,7 +9805,8 @@ export const servicesConfig: ServiceConfig[] = [
       "Amazon S3 and S3-compatible services (Cloudflare R2, Supabase Storage, MinIO) power file uploads, media delivery, and backup for your application: with presigned URLs, lifecycle policies, and CDN distribution.",
     accentColor: "amber",
     visualizationKey: "s3",
-    logo: "/logos/services/amazon-s3.svg",
+    logo: null,
+    lucideIcon: "CloudUpload",
     features: [
       {
         icon: "CloudUpload",

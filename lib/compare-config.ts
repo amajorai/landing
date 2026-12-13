@@ -709,7 +709,8 @@ export const compareConfig: ComparisonConfig[] = [
     nameA: "PostgreSQL",
     nameB: "MySQL",
     logoA: "/logos/services/postgresql.svg",
-    logoB: "/logos/services/mysql-icon-dark.svg",
+    logoB: "/logos/services/mysql-icon-light.svg",
+    logoDarkB: "/logos/services/mysql-icon-dark.svg",
     tagline:
       "The two giants of open-source SQL: which one should back your application",
     description:
@@ -904,7 +905,8 @@ export const compareConfig: ComparisonConfig[] = [
     slug: "vercel-vs-netlify",
     nameA: "Vercel",
     nameB: "Netlify",
-    logoA: "/logos/services/vercel_dark.svg",
+    logoA: "/logos/services/vercel.svg",
+    logoDarkA: "/logos/services/vercel_dark.svg",
     logoB: "/logos/services/netlify.svg",
     tagline:
       "The two dominant frontend clouds: what the platform decision actually affects",
@@ -1100,7 +1102,6 @@ export const compareConfig: ComparisonConfig[] = [
     nameB: "PostgreSQL",
     logoA: "/logos/services/mongodb-icon-dark.svg",
     logoB: "/logos/services/postgresql.svg",
-    logoDarkA: "/logos/services/mongodb-icon-light.svg",
     tagline:
       "Document flexibility vs relational power: the database decision that shapes your schema for years",
     description:
@@ -1196,9 +1197,9 @@ export const compareConfig: ComparisonConfig[] = [
     slug: "astro-vs-nextjs",
     nameA: "Astro",
     nameB: "Next.js",
-    logoA: "/logos/services/astro-icon-dark.svg",
+    logoA: "/logos/services/astro-icon-light.svg",
     logoB: "/logos/services/nextjs_icon_dark.svg",
-    logoDarkA: "/logos/services/astro-icon-light.svg",
+    logoDarkA: "/logos/services/astro-icon-dark.svg",
     tagline:
       "Zero-JS content sites vs full-stack React apps: the framework choice most teams get wrong",
     description:
@@ -1294,9 +1295,9 @@ export const compareConfig: ComparisonConfig[] = [
     slug: "clerk-vs-better-auth",
     nameA: "Clerk",
     nameB: "Better Auth",
-    logoA: "/logos/services/clerk-icon-dark.svg",
+    logoA: "/logos/services/clerk-icon-light.svg",
     logoB: "/logos/services/better-auth_dark.svg",
-    logoDarkA: "/logos/services/clerk-icon-light.svg",
+    logoDarkA: "/logos/services/clerk-icon-dark.svg",
     logoDarkB: "/logos/services/better-auth_light.svg",
     tagline:
       "Hosted auth-as-a-service vs self-hosted TypeScript library: the authentication decision",
@@ -1393,10 +1394,10 @@ export const compareConfig: ComparisonConfig[] = [
     slug: "express-vs-fastify",
     nameA: "Express",
     nameB: "Fastify",
-    logoA: "/logos/services/expressjs_dark.svg",
-    logoB: "/logos/services/fastify_dark.svg",
-    logoDarkA: "/logos/services/expressjs.svg",
-    logoDarkB: "/logos/services/fastify.svg",
+    logoA: "/logos/services/expressjs.svg",
+    logoB: "/logos/services/fastify.svg",
+    logoDarkA: "/logos/services/expressjs_dark.svg",
+    logoDarkB: "/logos/services/fastify_dark.svg",
     tagline:
       "The battle-tested default vs the modern default: picking your Node.js HTTP framework",
     description:
@@ -2490,8 +2491,8 @@ export const compareConfig: ComparisonConfig[] = [
     slug: "php-vs-nodejs",
     nameA: "PHP",
     nameB: "Node.js",
-    logoA: "/logos/services/php_dark.svg",
-    logoDarkA: "/logos/services/php.svg",
+    logoA: "/logos/services/php.svg",
+    logoDarkA: "/logos/services/php_dark.svg",
     logoB: "/logos/services/nodejs.svg",
     tagline:
       "The server-side veteran against the JavaScript runtime that ate the web",
@@ -2993,8 +2994,8 @@ export const compareConfig: ComparisonConfig[] = [
     slug: "payload-vs-contentful",
     nameA: "Payload CMS",
     nameB: "Contentful",
-    logoA: "/logos/services/payload_dark.svg",
-    logoDarkA: "/logos/services/payload.svg",
+    logoA: "/logos/services/payload.svg",
+    logoDarkA: "/logos/services/payload_dark.svg",
     logoB: "/logos/services/contentful.svg",
     logoDarkInvertB: true,
     tagline: "Code-first control vs polished SaaS: pick your priority",
@@ -3096,8 +3097,8 @@ export const compareConfig: ComparisonConfig[] = [
     nameA: "Stripe",
     nameB: "Polar",
     logoA: "/logos/services/stripe.svg",
-    logoB: "/logos/services/polar-sh_dark.svg",
-    logoDarkB: "/logos/services/polar-sh_light.svg",
+    logoB: "/logos/services/polar-sh_light.svg",
+    logoDarkB: "/logos/services/polar-sh_dark.svg",
     tagline: "Industrial-strength payments vs developer-native monetization",
     description:
       "Stripe is the dominant payment infrastructure for commercial products. Polar is an open-source monetization platform built specifically for developers and open-source maintainers who want subscriptions and licenses without Stripe's complexity.",
@@ -3395,8 +3396,8 @@ export const compareConfig: ComparisonConfig[] = [
     slug: "rust-vs-nodejs",
     nameA: "Rust",
     nameB: "Node.js",
-    logoA: "/logos/services/rust_dark.svg",
-    logoDarkA: "/logos/services/rust.svg",
+    logoA: "/logos/services/rust.svg",
+    logoDarkA: "/logos/services/rust_dark.svg",
     logoB: "/logos/services/nodejs.svg",
     tagline:
       "Systems-level performance vs pragmatic web development: knowing when each earns its place",

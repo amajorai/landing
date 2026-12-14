@@ -40,6 +40,8 @@ export function BlogPostList({ posts }: BlogPostListProps) {
     setSearchQuery(urlQuery);
   }, [urlQuery]);
 
+  const filterRowRef = useRef<HTMLDivElement>(null);
+
   // All unique tags sorted alphabetically
   const allTags = useMemo(() => {
     const tags = new Set<string>();
@@ -57,6 +59,30 @@ export function BlogPostList({ posts }: BlogPostListProps) {
     const tags = searchParams.get("tags");
     return tags ? tags.split(",").filter((tag) => allTags.includes(tag)) : [];
   }, [searchParams, allTags]);
+
+  // After Back, Forward or a reload, bring the first active filter into view
+  // inside the row. Only the row scrolls, never the page.
+  const firstSelectedTag = selectedTags[0];
+  useEffect(() => {
+    const row = filterRowRef.current;
+    if (!(row && firstSelectedTag)) {
+      return;
+    }
+    const chip = row.querySelector<HTMLElement>(
+      `[data-filter="${CSS.escape(firstSelectedTag)}"]`
+    );
+    if (!chip) {
+      return;
+    }
+    const left =
+      chip.getBoundingClientRect().left -
+      row.getBoundingClientRect().left +
+      row.scrollLeft;
+    const right = left + chip.offsetWidth;
+    if (left < row.scrollLeft || right > row.scrollLeft + row.clientWidth) {
+      row.scrollLeft = Math.max(0, left - 8);
+    }
+  }, [firstSelectedTag]);
 
   // Tag name -> notion color
   const tagColors = useMemo(() => {
@@ -158,6 +184,19 @@ export function BlogPostList({ posts }: BlogPostListProps) {
     router.push(`?${params.toString()}`, { scroll: false });
   };
 
+  // Drop the search and every tag in one history entry.
+  const clearFilters = () => {
+    if (searchDebounceRef.current) {
+      clearTimeout(searchDebounceRef.current);
+    }
+    const params = new URLSearchParams(window.location.search);
+    params.delete("q");
+    params.delete("tags");
+    writtenQueryRef.current = "";
+    setSearchQuery("");
+    router.push(`?${params.toString()}`, { scroll: false });
+  };
+
   // Keep the search in the URL (debounced). It replaces the entry rather than
   // adding one per pause in typing, so Back leaves the search in one step.
   const handleSearchChange = (value: string) => {
@@ -189,11 +228,16 @@ export function BlogPostList({ posts }: BlogPostListProps) {
             value={searchQuery}
           />
           {visibleTags.length > 0 && (
-            <div className="flex h-12 shrink-0 items-center gap-1 overflow-x-auto border-border border-t border-dashed px-2 [scrollbar-width:none] sm:max-w-[60%] sm:border-t-0 [&::-webkit-scrollbar]:hidden">
+            <div
+              className="scroll-fade-effect-x flex h-12 shrink-0 items-center gap-1 overflow-x-auto overscroll-x-contain border-border border-t border-dashed px-2 [scrollbar-width:none] sm:max-w-[60%] sm:border-t-0 [&::-webkit-scrollbar]:hidden"
+              data-slot="blog-filters"
+              ref={filterRowRef}
+            >
               {visibleTags.map((tag) => (
                 <Toggle
                   aria-label={`Filter by ${tag}`}
                   className="h-8 shrink-0 gap-1.5 px-3 text-xs"
+                  data-filter={tag}
                   key={tag}
                   onPressedChange={() => toggleTag(tag)}
                   pressed={selectedTags.includes(tag)}
@@ -216,10 +260,21 @@ export function BlogPostList({ posts }: BlogPostListProps) {
 
       {/* Posts List */}
       {groupedPosts.length === 0 ? (
-        !searchQuery &&
-        selectedTags.length === 0 && (
-          <p className="text-muted-foreground text-sm">No posts found.</p>
-        )
+        <p className="text-muted-foreground text-sm">
+          No posts found.
+          {(searchQuery.trim() || selectedTags.length > 0) && (
+            <>
+              {" "}
+              <button
+                className="text-foreground underline underline-offset-4 hover:no-underline"
+                onClick={clearFilters}
+                type="button"
+              >
+                Clear filters
+              </button>
+            </>
+          )}
+        </p>
       ) : (
         <div className="space-y-6 text-sm leading-relaxed">
           {groupedPosts.map((group, groupIndex) => (

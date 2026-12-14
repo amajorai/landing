@@ -173,8 +173,7 @@ export function useSpeechSynthesis(
         voice = savedVoice;
       } else if (current) {
         // Keep the shown voice, as this batch's object for it
-        voice =
-          availableVoices.find((v) => v.name === current.name) ?? current;
+        voice = availableVoices.find((v) => v.name === current.name) ?? current;
       } else {
         voice =
           availableVoices.find(

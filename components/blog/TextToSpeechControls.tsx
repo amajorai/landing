@@ -35,6 +35,9 @@ import { Frame } from "@/components/ui/frame";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { cn } from "@/lib/utils";
 
+/** An element whose content can scroll on the vertical axis. */
+const SCROLLABLE_OVERFLOW = /auto|scroll/;
+
 interface TextToSpeechControlsProps {
   text: string;
   speak: () => void;
@@ -381,11 +384,15 @@ export function TextToSpeechControls({
               <ElasticSlider
                 defaultValue={volume * 100}
                 isStepped={false}
-                leftIcon={<VolumeX className="size-3.5 text-muted-foreground" />}
+                leftIcon={
+                  <VolumeX className="size-3.5 text-muted-foreground" />
+                }
                 maxValue={100}
                 onCommit={(v) => setVolume(v / 100)}
                 renderValue={(v) => <span>{Math.round(v)}%</span>}
-                rightIcon={<Volume2 className="size-3.5 text-muted-foreground" />}
+                rightIcon={
+                  <Volume2 className="size-3.5 text-muted-foreground" />
+                }
                 startingValue={0}
                 stepSize={1}
               />
@@ -433,7 +440,9 @@ function VoiceSelect({
   };
 
   React.useEffect(() => {
-    if (!open) return;
+    if (!open) {
+      return;
+    }
     // Once the menu or drawer has mounted (and taken focus), centre the chosen
     // voice in the list, clear of the faded edges. Only the list scrolls,
     // never the page. On desktop it also takes focus, so the arrow keys
@@ -442,11 +451,13 @@ function VoiceSelect({
       const chosen = document.querySelector<HTMLElement>(
         '[data-voice-option][data-state="checked"]'
       );
-      if (!chosen) return;
+      if (!chosen) {
+        return;
+      }
       let list = chosen.parentElement;
       const scrolls = (el: HTMLElement) =>
         el.scrollHeight > el.clientHeight &&
-        /auto|scroll/.test(getComputedStyle(el).overflowY);
+        SCROLLABLE_OVERFLOW.test(getComputedStyle(el).overflowY);
       while (list && list !== document.body && !scrolls(list)) {
         list = list.parentElement;
       }
@@ -457,7 +468,9 @@ function VoiceSelect({
           list.scrollTop;
         list.scrollTop = top - (list.clientHeight - chosen.offsetHeight) / 2;
       }
-      if (!isMobile) chosen.focus({ preventScroll: true });
+      if (!isMobile) {
+        chosen.focus({ preventScroll: true });
+      }
     }, 60);
     return () => window.clearTimeout(timer);
   }, [open, isMobile]);

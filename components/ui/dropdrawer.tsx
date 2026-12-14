@@ -4,8 +4,8 @@
 // iPad, a bottom drawer on phones, with one API. Like Credenza, the choice is
 // latched while the menu is open, so rotating a phone never remounts it.
 
-import type * as React from "react";
 import { CheckIcon } from "lucide-react";
+import type * as React from "react";
 import { createContext, useContext, useState } from "react";
 import { focusDrawer } from "@/components/ui/credenza";
 import {
@@ -100,7 +100,11 @@ function DropDrawerTrigger(
   props: React.ComponentProps<typeof DropdownMenuTrigger>
 ) {
   const mobile = useDropDrawerMobile();
-  return mobile ? <DrawerTrigger {...props} /> : <DropdownMenuTrigger {...props} />;
+  return mobile ? (
+    <DrawerTrigger {...props} />
+  ) : (
+    <DropdownMenuTrigger {...props} />
+  );
 }
 
 function DropDrawerContent({
@@ -116,10 +120,7 @@ function DropDrawerContent({
 
   if (!mobile) {
     return (
-      <DropdownMenuContent
-        className={className}
-        {...props}
-      >
+      <DropdownMenuContent className={className} {...props}>
         {children}
       </DropdownMenuContent>
     );
@@ -309,11 +310,7 @@ function DropDrawerLabel({
       {...props}
     />
   ) : (
-    <DropdownMenuLabel
-      className={className}
-      inset={inset}
-      {...props}
-    />
+    <DropdownMenuLabel className={className} inset={inset} {...props} />
   );
 }
 
@@ -329,10 +326,7 @@ function DropDrawerSeparator({
       data-slot="drop-drawer-separator"
     />
   ) : (
-    <DropdownMenuSeparator
-      className={className}
-      {...props}
-    />
+    <DropdownMenuSeparator className={className} {...props} />
   );
 }
 
@@ -349,10 +343,7 @@ function DropDrawerGroup({
       {...props}
     />
   ) : (
-    <DropdownMenuGroup
-      className={className}
-      {...props}
-    />
+    <DropdownMenuGroup className={className} {...props} />
   );
 }
 

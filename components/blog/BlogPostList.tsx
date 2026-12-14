@@ -229,11 +229,9 @@ export function BlogPostList({ posts }: BlogPostListProps) {
           />
           {visibleTags.length > 0 && (
             <div
-              aria-label="Filter by tag"
               className="scroll-fade-effect-x flex h-12 shrink-0 items-center gap-1 overflow-x-auto overscroll-x-contain border-border border-t border-dashed px-2 [scrollbar-width:none] sm:max-w-[60%] sm:border-t-0 [&::-webkit-scrollbar]:hidden"
               data-slot="blog-filters"
               ref={filterRowRef}
-              role="group"
             >
               {visibleTags.map((tag) => (
                 <Toggle

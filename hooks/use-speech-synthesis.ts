@@ -157,15 +157,31 @@ export function useSpeechSynthesis(
     const loadVoices = () => {
       const availableVoices = window.speechSynthesis.getVoices();
       setVoices(availableVoices);
+      if (availableVoices.length === 0) return;
 
-      if (availableVoices.length > 0 && !selectedVoiceRef.current) {
-        const savedVoice = savedVoiceNameRef.current
-          ? availableVoices.find((v) => v.name === savedVoiceNameRef.current)
-          : null;
-        const englishVoice = availableVoices.find(
-          (v) => v.lang.startsWith("en") && v.localService
-        );
-        const voice = savedVoice ?? englishVoice ?? availableVoices[0];
+      // The voice picked last time wins whenever it is in the list. Chrome
+      // hands out voices in batches (local ones first, network ones such as
+      // "Google UK English" later), so a saved voice can arrive after a
+      // fallback was shown; it then replaces that fallback.
+      const savedName = savedVoiceNameRef.current;
+      const savedVoice = savedName
+        ? availableVoices.find((v) => v.name === savedName)
+        : undefined;
+      const current = selectedVoiceRef.current;
+      let voice: SpeechSynthesisVoice | undefined;
+      if (savedVoice) {
+        voice = savedVoice;
+      } else if (current) {
+        // Keep the shown voice, as this batch's object for it
+        voice =
+          availableVoices.find((v) => v.name === current.name) ?? current;
+      } else {
+        voice =
+          availableVoices.find(
+            (v) => v.lang.startsWith("en") && v.localService
+          ) ?? availableVoices[0];
+      }
+      if (voice !== current) {
         setSelectedVoiceState(voice);
         selectedVoiceRef.current = voice;
       }
@@ -402,6 +418,7 @@ export function useSpeechSynthesis(
   const setSelectedVoice = React.useCallback(
     (voice: SpeechSynthesisVoice) => {
       selectedVoiceRef.current = voice;
+      savedVoiceNameRef.current = voice.name;
       setSelectedVoiceState(voice);
       lsWrite(LS_VOICE, voice.name);
       if (speakingRef.current && !pausedRef.current) {

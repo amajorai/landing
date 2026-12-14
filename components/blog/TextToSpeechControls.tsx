@@ -2,7 +2,6 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import {
-  Check,
   ChevronDown,
   Minus,
   Pause,
@@ -28,17 +27,11 @@ import {
 import {
   DropDrawer,
   DropDrawerContent,
-  DropDrawerItem,
+  DropDrawerRadioGroup,
+  DropDrawerRadioItem,
   DropDrawerTrigger,
 } from "@/components/ui/dropdrawer";
 import { Frame } from "@/components/ui/frame";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { cn } from "@/lib/utils";
 
@@ -415,7 +408,11 @@ export function TextToSpeechControls({
   );
 }
 
-/** Voice picker: a select on desktop and iPad, a bottom drawer on phones. */
+/**
+ * Voice picker in the site's menu style: a dropdown on desktop and iPad, a
+ * bottom drawer on phones (half the screen at most, list scrolls inside). The
+ * chosen voice is marked and scrolled into view when the list opens.
+ */
 function VoiceSelect({
   voices,
   selectedVoice,
@@ -428,40 +425,45 @@ function VoiceSelect({
   /** Opened from inside the speech controls drawer. */
   nested?: boolean;
 }) {
+  const [open, setOpen] = React.useState(false);
   const isMobile = useIsMobile();
   const pick = (name: string) => {
     const voice = voices.find((v) => v.name === name);
     if (voice) onSelect(voice);
   };
 
+  React.useEffect(() => {
+    if (!open) return;
+    // Once the menu or drawer has mounted (and taken focus), bring the chosen voice into
+    // view. On desktop it also takes focus, so the arrow keys start there.
+    const timer = window.setTimeout(() => {
+      const chosen = document.querySelector<HTMLElement>(
+        '[data-voice-option][data-state="checked"]'
+      );
+      if (!chosen) return;
+      chosen.scrollIntoView({ block: "nearest" });
+      if (!isMobile) chosen.focus({ preventScroll: true });
+    }, 60);
+    return () => window.clearTimeout(timer);
+  }, [open, isMobile]);
+
   // No voices installed: nothing to pick, so no picker
   if (voices.length === 0) {
     return null;
   }
 
-  if (!isMobile) {
-    return (
-      <Select onValueChange={pick} value={selectedVoice?.name ?? ""}>
-        {/* A plain row of the frame, not a second box in it. */}
-        <SelectTrigger className="w-full rounded-none bg-transparent px-0">
-          <SelectValue placeholder="Select voice" />
-        </SelectTrigger>
-        <SelectContent>
-          {voices.map((voice) => (
-            <SelectItem key={voice.name} value={voice.name}>
-              {voice.name} ({voice.lang})
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
-    );
-  }
-
   return (
-    <DropDrawer nested={nested}>
+    <DropDrawer nested={nested} onOpenChange={setOpen} open={open}>
       <DropDrawerTrigger asChild>
+        {/* A plain row of the panel, not a second box in it */}
         <button
-          className="flex h-9 w-full items-center justify-between gap-1.5 whitespace-nowrap py-2 text-left font-medium text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/30"
+          aria-label={
+            selectedVoice
+              ? `Voice: ${selectedVoice.name} (${selectedVoice.lang})`
+              : "Voice"
+          }
+          className="flex h-9 w-full items-center justify-between gap-1.5 whitespace-nowrap py-2 text-left font-medium text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/30 [&[data-state=open]>svg]:rotate-180"
+          data-slot="voice-trigger"
           type="button"
         >
           <span
@@ -474,20 +476,30 @@ function VoiceSelect({
               ? `${selectedVoice.name} (${selectedVoice.lang})`
               : "Select voice"}
           </span>
-          <ChevronDown className="size-4 shrink-0 text-muted-foreground" />
+          <ChevronDown className="size-4 shrink-0 text-muted-foreground transition-transform duration-150" />
         </button>
       </DropDrawerTrigger>
-      <DropDrawerContent title="Voice">
-        {voices.map((voice) => (
-          <DropDrawerItem key={voice.name} onSelect={() => pick(voice.name)}>
-            <span className="min-w-0 flex-1 truncate">
-              {voice.name} ({voice.lang})
-            </span>
-            {selectedVoice?.name === voice.name ? (
-              <Check className="text-foreground" />
-            ) : null}
-          </DropDrawerItem>
-        ))}
+      <DropDrawerContent align="start" title="Voice">
+        {/* Desktop: the list scrolls inside the menu and fades at its edges
+            (on the list, so the menu keeps its outline and shadow). Phones:
+            the drawer body already scrolls and fades. */}
+        <DropDrawerRadioGroup
+          className="md:scroll-fade-effect-y md:max-h-72 md:overflow-y-auto md:overscroll-contain"
+          onValueChange={pick}
+          value={selectedVoice?.name ?? ""}
+        >
+          {voices.map((voice) => (
+            <DropDrawerRadioItem
+              data-voice-option=""
+              key={voice.name}
+              value={voice.name}
+            >
+              <span className="min-w-0 flex-1 truncate">
+                {voice.name} ({voice.lang})
+              </span>
+            </DropDrawerRadioItem>
+          ))}
+        </DropDrawerRadioGroup>
       </DropDrawerContent>
     </DropDrawer>
   );

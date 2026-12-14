@@ -434,14 +434,29 @@ function VoiceSelect({
 
   React.useEffect(() => {
     if (!open) return;
-    // Once the menu or drawer has mounted (and taken focus), bring the chosen voice into
-    // view. On desktop it also takes focus, so the arrow keys start there.
+    // Once the menu or drawer has mounted (and taken focus), centre the chosen
+    // voice in the list, clear of the faded edges. Only the list scrolls,
+    // never the page. On desktop it also takes focus, so the arrow keys
+    // start there.
     const timer = window.setTimeout(() => {
       const chosen = document.querySelector<HTMLElement>(
         '[data-voice-option][data-state="checked"]'
       );
       if (!chosen) return;
-      chosen.scrollIntoView({ block: "nearest" });
+      let list = chosen.parentElement;
+      const scrolls = (el: HTMLElement) =>
+        el.scrollHeight > el.clientHeight &&
+        /auto|scroll/.test(getComputedStyle(el).overflowY);
+      while (list && list !== document.body && !scrolls(list)) {
+        list = list.parentElement;
+      }
+      if (list && list !== document.body) {
+        const top =
+          chosen.getBoundingClientRect().top -
+          list.getBoundingClientRect().top +
+          list.scrollTop;
+        list.scrollTop = top - (list.clientHeight - chosen.offsetHeight) / 2;
+      }
       if (!isMobile) chosen.focus({ preventScroll: true });
     }, 60);
     return () => window.clearTimeout(timer);

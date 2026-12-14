@@ -2,6 +2,10 @@ import { createMDX } from "fumadocs-mdx/next";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // The commit Vercel builds, short, for error screens (lib/build-id.ts)
+  env: {
+    SITE_BUILD_ID: (process.env.VERCEL_GIT_COMMIT_SHA ?? "").slice(0, 7),
+  },
   turbopack: {},
   webpack(config) {
     config.resolve.fallback = { ...config.resolve.fallback, encoding: false };

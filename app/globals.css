@@ -313,6 +313,11 @@
     @apply bg-background text-foreground;
     overflow-x: hidden;
   }
+  /* "hidden" makes body a scroll box, which stops sticky children. Legal
+     pages need their contents rail to stick, so they clip instead. */
+  body:has([data-sticky-rail]) {
+    overflow-x: clip;
+  }
 
   :root {
     --expo-out: linear(

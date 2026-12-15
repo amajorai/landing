@@ -113,7 +113,11 @@ export async function LegalPage({ slug }: { slug: string }) {
           </div>
           <MDX components={legalComponents} />
         </article>
-        <aside aria-label="Contents" className="hidden lg:block">
+        <aside
+          aria-label="Contents"
+          className="hidden lg:block"
+          data-sticky-rail=""
+        >
           <div className="sticky top-24 pt-12">
             <LegalToc headings={headings} />
           </div>

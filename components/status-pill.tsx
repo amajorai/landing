@@ -1,4 +1,5 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { isThirdParty, linkTarget } from "@/lib/links";
 import { type ProductStatus, STATUS_LABEL } from "@/lib/status";
 import { cn } from "@/lib/utils";
 
@@ -108,11 +109,14 @@ export function LinkPill({
         className
       )}
       href={href}
-      rel="noopener noreferrer"
-      target="_blank"
+      {...linkTarget(href)}
     >
       {label}
-      <ArrowUpRight aria-hidden className="size-3" />
+      {isThirdParty(href) ? (
+        <ArrowUpRight aria-hidden className="size-3" />
+      ) : (
+        <ArrowRight aria-hidden className="size-3" />
+      )}
     </a>
   );
 }

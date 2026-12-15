@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import type { ReactNode } from "react";
 import { ProductLogo, type ProductLogoName } from "@/components/product-logo";
 import { LinkPill, type PillLink, StatusPill } from "@/components/status-pill";
@@ -17,7 +17,7 @@ interface HomeProductPanelProps {
   statusNote?: string;
   /** A link pill shown in place of a status, for a product that is live. */
   link?: PillLink;
-  /** The product's own site. It opens in a new tab. */
+  /** The product's own site. It opens in the same tab, so Back returns. */
   href: string;
   className?: string;
   /** Extra actions under the copy. Without them the whole panel is a link. */
@@ -46,9 +46,9 @@ function PanelBody({
         <span className="font-medium text-xl tracking-tighter">{name}</span>
         {status ? <StatusPill note={statusNote} status={status} /> : null}
         {link ? <LinkPill {...link} /> : null}
-        <ArrowUpRight
+        <ArrowRight
           aria-hidden
-          className="ml-auto size-4 text-muted-foreground/60 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground"
+          className="ml-auto size-4 text-muted-foreground/60 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-foreground"
         />
       </div>
       <p className="mt-4 font-medium text-muted-foreground text-xl tracking-tighter">
@@ -84,11 +84,9 @@ export function HomeProductPanel(props: HomeProductPanelProps) {
       <div className={base}>
         {dots}
         <a
-          aria-label={`${props.name} (opens in a new tab)`}
+          aria-label={props.name}
           className="absolute inset-0 z-[5]"
           href={props.href}
-          rel="noopener noreferrer"
-          target="_blank"
         />
         <div className="pointer-events-none relative z-10 [&_a]:pointer-events-auto [&_button]:pointer-events-auto">
           <PanelBody {...props} />
@@ -100,8 +98,6 @@ export function HomeProductPanel(props: HomeProductPanelProps) {
     <a
       className={base}
       href={props.href}
-      rel="noopener noreferrer"
-      target="_blank"
     >
       {dots}
       <PanelBody {...props} />

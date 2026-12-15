@@ -19,6 +19,7 @@ import { FadeIn } from "@/components/ui/fade-in";
 import { FrameMarks } from "@/components/ui/frame-marks";
 import { PageHeader } from "@/components/ui/page-header";
 import { openBooking } from "@/lib/booking";
+import { linkTarget } from "@/lib/links";
 
 // ── Animated visuals ─────────────────────────────────────────────────────────
 
@@ -935,10 +936,7 @@ export function ConsultancyContent() {
                 ].join(" ")}
                 href={c.href}
                 key={c.stat}
-                rel={
-                  c.href.startsWith("http") ? "noopener noreferrer" : undefined
-                }
-                target={c.href.startsWith("http") ? "_blank" : undefined}
+                {...linkTarget(c.href)}
               >
                 <div className="flex items-center gap-2">
                   {c.product ? (

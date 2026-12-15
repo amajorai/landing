@@ -238,8 +238,6 @@ export default function ContentSection() {
               <a
                 className="inline-flex items-center gap-1 font-semibold text-accent-foreground underline-offset-2 hover:underline"
                 href="https://ryuhq.com"
-                rel="noopener noreferrer"
-                target="_blank"
               >
                 <ProductLogo
                   alt="Ryu"

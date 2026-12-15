@@ -51,7 +51,9 @@ export function SveltekitVisualization() {
       const H = rect.height;
       const isDark = document.documentElement.classList.contains("dark");
 
-      const elapsed = ts - startRef.current;
+      // The first frame's timestamp can be slightly before the start time,
+      // which made the route index -1 and crashed the animation.
+      const elapsed = Math.max(0, ts - startRef.current);
       const cycle =
         (elapsed % (PHASE_DURATION * ROUTES.length)) / PHASE_DURATION;
       const routeIdx = Math.floor(cycle) % ROUTES.length;

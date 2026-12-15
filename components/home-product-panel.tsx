@@ -67,7 +67,7 @@ function PanelBody({
 /** One product on the home page grid: logo, name, status pill and one line. */
 export function HomeProductPanel(props: HomeProductPanelProps) {
   const base = cn(
-    "group relative flex flex-col justify-center overflow-hidden border-border border-r border-b border-dashed px-8 py-11 transition-colors duration-200 hover:bg-muted/10 sm:px-10",
+    "group relative flex flex-col justify-start overflow-hidden border-border border-r border-b border-dashed px-8 py-11 transition-colors duration-200 hover:bg-muted/10 sm:px-10",
     props.className
   );
   const dots = (

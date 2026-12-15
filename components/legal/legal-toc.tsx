@@ -28,7 +28,7 @@ export function LegalToc({ headings }: { headings: TocHeading[] }) {
   );
 }
 
-/** Below xl the contents fold under the title instead of floating. */
+/** Below lg the contents fold under the title instead of sitting in a rail. */
 export function LegalInlineToc({ headings }: { headings: TocHeading[] }) {
   return (
     <BouncyAccordion

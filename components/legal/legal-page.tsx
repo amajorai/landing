@@ -4,13 +4,15 @@ import { AgencyHero } from "@/components/company/agency-kit";
 import { Heading } from "@/components/content/mdx-client";
 import { mdxComponents } from "@/components/content/mdx-components";
 import { LegalActions } from "@/components/legal/legal-actions";
-import { LegalInlineToc } from "@/components/legal/legal-toc";
+import { LegalInlineToc, LegalToc } from "@/components/legal/legal-toc";
 import { getMarkdown, getPage, tocToHeadings } from "@/lib/content";
 import { siteConfig } from "@/lib/metadata";
 
 // Legal pages sit in the agency frame, like /about and /manifesto: the
 // agency hero with the page actions and a ticket strip of the key facts,
-// then one reading column with the contents folded under it. The legal
+// then one reading column. From lg up the contents sit in a sticky rail
+// beside the text, as on ryuhq.com/terms; below that they fold above the
+// text. The legal
 // wording comes unchanged from content/pages; each page's summary callout
 // is the hero's lead, so the callout itself is not drawn again.
 
@@ -104,11 +106,22 @@ export async function LegalPage({ slug }: { slug: string }) {
           { label: "Questions", value: "Email us", note: "hey@amajor.ai" },
         ]}
       />
-      <section className="px-6 pt-8 pb-16 md:px-10 md:pb-20">
-        <article className="mx-auto min-w-0 max-w-2xl">
-          <LegalInlineToc headings={headings} />
+      <section className="px-6 pt-8 pb-16 md:px-10 md:pb-20 lg:grid lg:grid-cols-[minmax(0,1fr)_13rem] lg:gap-10">
+        <article className="mx-auto min-w-0 max-w-2xl lg:mx-0">
+          <div className="lg:hidden">
+            <LegalInlineToc headings={headings} />
+          </div>
           <MDX components={legalComponents} />
         </article>
+        <aside
+          aria-label="Contents"
+          className="hidden lg:block"
+          data-sticky-rail=""
+        >
+          <div className="sticky top-24 pt-12">
+            <LegalToc headings={headings} />
+          </div>
+        </aside>
       </section>
     </>
   );

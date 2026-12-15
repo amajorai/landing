@@ -59,12 +59,19 @@ export function WorkflowAutomationVisualization() {
 
       const n = NODES.length;
       const nodeR = Math.min(W * 0.1, H * 0.18, 28);
-      const nodeSpacingX = (W - nodeR * 2) / (n - 1);
+      // Inset the row so labels wider than their circle (e.g. "Slack + Email")
+      // are not cut off at the canvas edge.
+      ctx.font = "7px var(--font-geist-sans, sans-serif)";
+      const widestSub = Math.max(
+        ...NODES.map((node) => ctx.measureText(node.sub).width)
+      );
+      const sideX = Math.max(nodeR, widestSub / 2 + 4);
+      const nodeSpacingX = (W - sideX * 2) / (n - 1);
       const cy = H * 0.5;
 
       // node positions
       const positions = NODES.map((_, i) => ({
-        x: nodeR + i * nodeSpacingX,
+        x: sideX + i * nodeSpacingX,
         y: cy,
       }));
 

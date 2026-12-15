@@ -80,7 +80,9 @@ export function SveltekitVisualization() {
       ctx.clearRect(0, 0, W, H);
 
       // ─── Layout ───────────────────────────────────────────────
-      const colW = Math.min(180, W * 0.38);
+      // Three columns with room for the arrows between them, so the boxes
+      // never overlap on narrow (phone) canvases.
+      const colW = Math.min(180, (W * 0.92 - 40) / 3);
       const col1X = W * 0.04;
       const col2X = W / 2 - colW / 2;
       const col3X = W - W * 0.04 - colW;
@@ -132,8 +134,10 @@ export function SveltekitVisualization() {
       ctx.fillStyle = textMuted;
       ctx.textAlign = "left";
       ctx.textBaseline = "middle";
-      const urlText =
-        route.url.length > 18 ? route.url.slice(0, 17) + "…" : route.url;
+      let urlText = route.url;
+      while (urlText.length > 1 && ctx.measureText(urlText).width > colW - 40) {
+        urlText = `${urlText.slice(0, -2)}…`;
+      }
       ctx.fillText(urlText, col1X + 32, urlBarY + 14);
 
       // ─── Column 3: file tree ──────────────────────────────────

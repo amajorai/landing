@@ -212,8 +212,6 @@ export default function TeamSection() {
                         <a
                           className="text-muted-foreground/30 transition-colors hover:text-foreground"
                           href="https://jiaweing.com"
-                          rel="noopener noreferrer"
-                          target="_blank"
                         >
                           <Globe className="size-3.5" />
                         </a>

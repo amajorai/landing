@@ -48,8 +48,6 @@ function ProductLink({ name, logo, href }: (typeof PRODUCTS)[number]) {
     <a
       className="inline-flex items-center gap-1 font-semibold text-accent-foreground underline-offset-2 hover:underline"
       href={href}
-      rel="noopener noreferrer"
-      target="_blank"
     >
       <ProductLogo
         alt=""

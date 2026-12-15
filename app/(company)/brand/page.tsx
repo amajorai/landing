@@ -1,4 +1,4 @@
-import { ArrowUpRight, Check, X } from "lucide-react";
+import { ArrowRight, Check, X } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -20,6 +20,7 @@ import {
   BACKSTAGE_STATUS_KIND,
   BACKSTAGE_URL,
 } from "@/lib/backstage";
+import { linkTarget } from "@/lib/links";
 import { generateMetadata as genMeta } from "@/lib/metadata";
 import { RYU_SHORT, RYU_STATUS_KIND, RYU_URL } from "@/lib/ryu";
 import type { ProductStatus } from "@/lib/status";
@@ -279,12 +280,6 @@ function AssetCells({ assets }: { assets: Asset[] }) {
   ));
 }
 
-function external(href: string) {
-  return href.startsWith("http")
-    ? { rel: "noopener noreferrer", target: "_blank" }
-    : {};
-}
-
 export default function BrandPage() {
   return (
     <>
@@ -377,10 +372,10 @@ export default function BrandPage() {
               <a
                 className="mt-3 inline-flex w-fit items-center gap-1 font-medium text-foreground text-xs underline-offset-4 hover:underline"
                 href={product.kit}
-                {...external(product.kit)}
+                {...linkTarget(product.kit)}
               >
                 {`Full kit on ${new URL(product.kit).host}/brand`}
-                <ArrowUpRight className="size-3.5" />
+                <ArrowRight className="size-3.5" />
               </a>
             ) : null}
             <div className="mt-auto flex flex-wrap items-center gap-1.5 pt-5">
@@ -395,10 +390,10 @@ export default function BrandPage() {
               <a
                 className="ml-auto inline-flex h-8 items-center gap-1 font-medium text-muted-foreground text-xs transition-colors hover:text-foreground"
                 href={product.site.href}
-                {...external(product.site.href)}
+                {...linkTarget(product.site.href)}
               >
                 {product.site.label}
-                <ArrowUpRight className="size-3.5" />
+                <ArrowRight className="size-3.5" />
               </a>
             </div>
           </AgencyCell>

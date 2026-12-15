@@ -11,6 +11,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { externalLinkHost } from "@/lib/favicon-urls";
+import { linkTarget } from "@/lib/links";
 import { cn } from "@/lib/utils";
 import { LinkFavicon } from "./link-favicon";
 import { CodeBlock, Heading } from "./mdx-client";
@@ -64,8 +65,7 @@ function Anchor({ href = "", children, ...props }: React.ComponentProps<"a">) {
     <a
       className={className}
       href={href}
-      rel="noopener noreferrer"
-      target="_blank"
+      {...linkTarget(href)}
       {...props}
     >
       {host && <LinkFavicon host={host} />}

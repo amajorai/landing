@@ -3,6 +3,8 @@ import { Effect, EffectComposer, EffectPass, RenderPass } from "postprocessing";
 import type React from "react";
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
+
+import { decoration } from "@/components/decoration";
 import "./PixelBlast.css";
 
 type PixelBlastVariant = "square" | "circle" | "triangle" | "diamond";
@@ -758,4 +760,4 @@ const PixelBlast: React.FC<PixelBlastProps> = ({
   );
 };
 
-export default PixelBlast;
+export default decoration(PixelBlast);

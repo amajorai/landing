@@ -3,6 +3,8 @@
 import { Mesh, Program, Renderer, Triangle } from "ogl";
 import { useEffect, useRef } from "react";
 
+import { decoration } from "@/components/decoration";
+
 interface PrismProps {
   height?: number;
   baseWidth?: number;
@@ -483,4 +485,4 @@ const Prism = ({
   );
 };
 
-export default Prism;
+export default decoration(Prism);

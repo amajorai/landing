@@ -26,6 +26,15 @@ const PALETTES = {
 const FONT =
   "'Allo Ext', var(--font-allo), ui-sans-serif, system-ui, sans-serif";
 
+// mermaid's SVG carries a <style> block and, in flowcharts, HTML labels
+// inside <foreignObject>; both must survive sanitizing
+const SANITIZE = {
+  USE_PROFILES: { svg: true, svgFilters: true, html: true },
+  ADD_TAGS: ["foreignobject"],
+  // Without this the labels are dropped and the boxes come out empty
+  HTML_INTEGRATION_POINTS: { foreignobject: true },
+};
+
 let counter = 0;
 
 // mermaid keeps global state and breaks when two renders overlap (theme
@@ -79,7 +88,8 @@ export function MermaidDiagram({ fallback }: { fallback: ReactNode }) {
         return;
       }
       try {
-        const { default: mermaid } = await import("mermaid");
+        const [{ default: mermaid }, { default: DOMPurify }] =
+          await Promise.all([import("mermaid"), import("dompurify")]);
         mermaid.initialize({
           startOnLoad: false,
           securityLevel: "strict",
@@ -135,7 +145,7 @@ export function MermaidDiagram({ fallback }: { fallback: ReactNode }) {
         if (cancelled) {
           return;
         }
-        setSvg(result.svg);
+        setSvg(DOMPurify.sanitize(result.svg, SANITIZE));
         setStatus("ready");
       } catch (error) {
         console.warn("Mermaid diagram could not be rendered", error);
@@ -169,7 +179,7 @@ export function MermaidDiagram({ fallback }: { fallback: ReactNode }) {
           style={{ minHeight: status === "ready" ? undefined : reserved }}
         >
           {status === "ready" ? (
-            // biome-ignore lint/security/noDangerouslySetInnerHtml: svg from mermaid with securityLevel strict
+            // biome-ignore lint/security/noDangerouslySetInnerHtml: mermaid svg, sanitized with DOMPurify
             <div dangerouslySetInnerHTML={{ __html: svg }} />
           ) : (
             <div className="w-full animate-pulse rounded-md bg-muted" />

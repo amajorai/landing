@@ -148,12 +148,23 @@ export function getMarkdown(entry: BlogEntry | PageEntry): Promise<string> {
   return entry.data.getText("processed");
 }
 
+/** Removes tags until none are left, so a nested tag cannot reassemble. */
+function stripTags(text: string): string {
+  let current = text;
+  let previous: string;
+  do {
+    previous = current;
+    current = current.replace(/<[^>]+>/g, "");
+  } while (current !== previous);
+  return current;
+}
+
 /** Plain text approximation of Markdown, for reading time and speech. */
 export function markdownToPlainText(markdown: string): string {
-  return markdown
+  const withoutCode = markdown
     .replace(/^---[\s\S]*?---\n/, "")
-    .replace(/```[\s\S]*?```/g, "")
-    .replace(/<[^>]+>/g, "")
+    .replace(/```[\s\S]*?```/g, "");
+  return stripTags(withoutCode)
     .replace(/!\[([^\]]*)\]\([^)]*\)/g, "")
     .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
     .replace(/^\s{0,3}#{1,6}\s+/gm, "")
